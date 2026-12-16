@@ -13,25 +13,26 @@ no classes needed for most elements.
 From a CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/princss@1/dist/princss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css">
 ```
 
 `@1` gets the latest 1.x version. For the readable, commented file, use
 `princss.css` instead. Both files are also on
-[unpkg](https://unpkg.com/princss@1/dist/princss.min.css).
+[unpkg](https://unpkg.com/@seemann/princss@1/dist/princss.min.css).
 
 With npm:
 
 ```shell
-npm install princss
+npm install @seemann/princss
 ```
 
 ```css
-@import "princss";
+@import "@seemann/princss";
 ```
 
 The import works with bundlers such as Vite. Without one, link
-`node_modules/princss/dist/princss.css` or copy the file into your project.
+`node_modules/@seemann/princss/dist/princss.css` or copy the file into your
+project.
 
 As a download: every [release](https://github.com/seemann/princss/releases)
 has `princss.css` and `princss.min.css` attached.
