@@ -22,17 +22,19 @@
     "cascade-layers"
   ],
   "files": [
-    "dist/princss.css"
+    "dist/princss.css",
+    "dist/princss.min.css"
   ],
   "style": "dist/princss.css",
   "exports": {
-    ".": "./dist/princss.css"
+    ".": "./dist/princss.css",
+    "./dist/*": "./dist/*"
   },
   "type": "module",
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "build:css": "vite build --config vite.package.config.js",
+    "build:css": "vite build --config vite.package.config.js && vite build --config vite.package.config.js --mode min",
     "preview": "vite preview",
     "lint": "stylelint \"src/**/*.css\"",
     "lint:fix": "stylelint \"src/**/*.css\" --fix",

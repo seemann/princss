@@ -13,12 +13,12 @@ no classes needed for most elements.
 From a CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/princss@1/dist/princss.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/princss@1/dist/princss.min.css">
 ```
 
-`@1` gets the latest 1.x version. For a minified file, use
-`princss.min.css` on jsDelivr, it is minified on request. The same file is on
-[unpkg](https://unpkg.com/princss@1/dist/princss.css).
+`@1` gets the latest 1.x version. For the readable, commented file, use
+`princss.css` instead. Both files are also on
+[unpkg](https://unpkg.com/princss@1/dist/princss.min.css).
 
 With npm:
 
@@ -32,6 +32,9 @@ npm install princss
 
 The import works with bundlers such as Vite. Without one, link
 `node_modules/princss/dist/princss.css` or copy the file into your project.
+
+As a download: every [release](https://github.com/seemann/princss/releases)
+has `princss.css` and `princss.min.css` attached.
 
 ## No classes needed
 
@@ -162,13 +165,14 @@ npm install
 | ---------------------------------- | ------------------- |
 | Start the demo with reload         | `npm start`         |
 | Build the demo into `site/`        | `npm run build`     |
-| Build `dist/princss.css` for npm   | `npm run build:css` |
+| Build `dist/princss(.min).css`     | `npm run build:css` |
 | Lint the CSS                       | `npm run lint`      |
 
 Tooling:
 
 - [Vite](https://vite.dev/) serves and builds the demo page and bundles
-  `src/index.css` into `dist/princss.css` without changing the CSS.
+  `src/index.css` into `dist/princss.css` and `dist/princss.min.css`
+  without rewriting the CSS for older browsers.
 - [Stylelint](https://stylelint.io/) with `stylelint-config-standard` and
   alphabetical property order.
 
