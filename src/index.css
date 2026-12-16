@@ -1,4 +1,4 @@
-/* princss
+/* princss | MIT License | https://github.com/seemann/princss
  *
  * Everything sits in the cascade layer `princss`. Your own styles outside a
  * layer always win, whatever their selector or load order. If you use layers

@@ -60,11 +60,14 @@
         <h2><span aria-hidden="true">🚀</span> Getting started</h2>
         <p>Add one stylesheet and your plain HTML is ready for the ball. No classes needed for most elements.</p>
 
-        <h3>Install</h3>
-        <pre tabindex="0"><code>npm install princss</code></pre>
+        <h3>From a CDN</h3>
+        <p>Link it in the <code>head</code> of your page, no install needed:</p>
+        <pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/princss@1/dist/princss.css"&gt;</code></pre>
 
-        <h3>Use it</h3>
-        <pre tabindex="0"><code>&lt;link rel="stylesheet" href="princss.css"&gt;</code></pre>
+        <h3>With npm</h3>
+        <pre tabindex="0"><code>npm install princss</code></pre>
+        <p>Then import it in your CSS if you use a bundler such as Vite:</p>
+        <pre tabindex="0"><code>@import "princss";</code></pre>
 
         <h3>Make it yours</h3>
         <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>

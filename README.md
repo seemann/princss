@@ -10,12 +10,28 @@ and visible keyboard focus via `:focus-visible`.
 Link the stylesheet in the `head` of your page. That's it: no build step and
 no classes needed for most elements.
 
+From a CDN:
+
 ```html
-<link rel="stylesheet" href="src/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/princss@1/dist/princss.css">
 ```
 
-`src/index.css` imports the parts from `src/css/`. Browsers load them
-directly, so you can copy the `src` folder into your project as it is.
+`@1` gets the latest 1.x version. For a minified file, use
+`princss.min.css` on jsDelivr, it is minified on request. The same file is on
+[unpkg](https://unpkg.com/princss@1/dist/princss.css).
+
+With npm:
+
+```shell
+npm install princss
+```
+
+```css
+@import "princss";
+```
+
+The import works with bundlers such as Vite. Without one, link
+`node_modules/princss/dist/princss.css` or copy the file into your project.
 
 ## No classes needed
 
@@ -130,8 +146,9 @@ breakpoint, like `.grid`.
 
 ## Demo
 
-`index.html` is the demo page and styleguide. Its own styles live in
-`demo/demo.css` and are not part of princss.
+See the [demo page and styleguide](https://seemann.github.io/princss/).
+Its source is `index.html`, its own styles live in `demo/demo.css` and are
+not part of princss.
 
 ## Development
 
@@ -141,14 +158,20 @@ Requirements: Node.js 22 (see `.nvmrc`). Install the dependencies first:
 npm install
 ```
 
-| Task                        | Command         |
-| --------------------------- | --------------- |
-| Start the demo with reload  | `npm start`     |
-| Build the demo into `dist/` | `npm run build` |
-| Lint the CSS                | `npm run lint`  |
+| Task                               | Command             |
+| ---------------------------------- | ------------------- |
+| Start the demo with reload         | `npm start`         |
+| Build the demo into `site/`        | `npm run build`     |
+| Build `dist/princss.css` for npm   | `npm run build:css` |
+| Lint the CSS                       | `npm run lint`      |
 
 Tooling:
 
-- [Vite](https://vite.dev/) serves and builds the demo page.
+- [Vite](https://vite.dev/) serves and builds the demo page and bundles
+  `src/index.css` into `dist/princss.css` without changing the CSS.
 - [Stylelint](https://stylelint.io/) with `stylelint-config-standard` and
   alphabetical property order.
+
+## License
+
+[MIT](LICENSE)
