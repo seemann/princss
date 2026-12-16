@@ -1,0 +1,30 @@
+/* Layout
+ *
+ * Mobile first, with two breakpoints (see README, Breakpoints):
+ * medium `(width >= 48rem)` and large `(width >= 64rem)`.
+ */
+
+.layout {
+  margin-inline: auto;
+  max-inline-size: var(--layout-max);
+  padding-inline: var(--space); /* 16px */
+}
+
+@media (width >= 48rem) { /* medium, 768px */
+  .layout {
+    padding-inline: calc(var(--space) * 2); /* 32px */
+  }
+}
+
+/**
+ * Grid
+ *
+ * Places items in as many columns as fit, each at least `--grid-min` wide
+ * (see variables.css). Set it on `:root`, a parent or the grid itself.
+ * On small screens this collapses to one column without a media query.
+ */
+.grid {
+  display: grid;
+  gap: var(--space); /* 16px */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr));
+}

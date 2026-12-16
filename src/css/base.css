@@ -1,0 +1,61 @@
+/* Base */
+
+/**
+ * The base font-size is set at 100%, which keeps the user's browser setting.
+ * So 1rem = 16px by default and grows when the user picks a larger font.
+ * `accent-color` colors checkboxes, radios, ranges and progress bars.
+ */
+html {
+  accent-color: var(--color-primary);
+  box-sizing: border-box;
+  font-size: 100%;
+
+  /* Keep mobile browsers from enlarging text on their own, e.g. when an
+   * iPhone is turned sideways. Safari only knows the prefixed property. */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  font-weight: 400;
+  line-height: var(--line-height);
+  margin: 0;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: inherit;
+}
+
+/* Focus
+ *
+ * Show a clear focus ring for keyboard users only.
+ */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Anchors */
+a {
+  color: var(--color-link);
+}
+
+a:focus-visible,
+a:hover {
+  text-decoration: none;
+}
+
+/* Horizontal rule */
+hr {
+  background-color: var(--color-text);
+  block-size: 1px;
+  border: 0;
+  margin-block: 0 var(--space); /* 16px */
+}

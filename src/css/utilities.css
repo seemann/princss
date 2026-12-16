@@ -1,0 +1,40 @@
+/* Utilities
+ *
+ * Small single-purpose classes. They are imported last so they win over
+ * component styles.
+ */
+
+/**
+ * Hide content visually but keep it available to screen readers.
+ */
+.visually-hidden:not(:focus, :active) {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* Text alignment */
+.text-start {
+  text-align: start;
+}
+
+/* Text is limited to `--measure`, so its box moves along with the text. */
+.text-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.text-end {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+/* Cut text off with an ellipsis after one line. */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,58 @@
+/* Variables
+ *
+ * Colors use `light-dark()`, so they follow the user's system setting by
+ * default. Set `color-scheme: light` or `color-scheme: dark` on `:root`
+ * (or any element) to force one scheme.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --color-primary: light-dark(#BF406A, #ED82A6);
+  --color-secondary: light-dark(#7A43B1, #AF86EA);
+
+  --color-bg: light-dark(#FFF2F6, #221D21);
+  --color-text: light-dark(#303841, #E6E8EB);
+  --color-on-primary: light-dark(#FFF, #221D21);
+  --color-on-secondary: light-dark(#FFF, #221D21);
+
+  --color-link: var(--color-primary);
+  --color-focus: var(--color-primary);
+
+  --font-body: system-ui, sans-serif;
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Body text size. Headings are multiples of it. */
+  --font-size: 1rem; /* 16px */
+  --line-height: 1.5;
+
+  /* Ratio between heading levels: Minor Third on small screens, Major
+   * Third from the medium breakpoint up. */
+  --scale: 1.2;
+
+  /* Spacing unit. Space between blocks and inside fields and buttons is
+   * a multiple of it (/ 2, * 1, * 2). Space that belongs to the text, like
+   * the padding of `code` or the offset of `sup`, uses `em` instead, so it
+   * grows with the font size. */
+  --space: 1rem; /* 16px */
+
+  /* Maximum line length of text, about 65 characters. */
+  --measure: 65ch;
+
+  /* Maximum content width of `.layout`. */
+  --layout-max: 70rem; /* 1120px */
+
+  /* Corners of fields and code, and of buttons. */
+  --radius: 0.25rem; /* 4px */
+  --radius-button: 100vmax;
+
+  /* Minimum column width of `.grid`. */
+  --grid-min: 15rem; /* 240px */
+}
+
+@media (width >= 48rem) { /* medium, 768px */
+  :root {
+    --scale: 1.25;
+  }
+}

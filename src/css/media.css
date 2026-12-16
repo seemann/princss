@@ -1,0 +1,35 @@
+/* Media
+ *
+ * Media never grows wider than its container and keeps its aspect ratio.
+ * Set `width` and `height` attributes on images to avoid layout shifts.
+ */
+
+img,
+picture,
+video,
+canvas {
+  block-size: auto;
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* SVGs stay inline, so icons can sit in text and buttons. */
+svg {
+  max-inline-size: 100%;
+}
+
+iframe {
+  border: 0;
+  max-inline-size: 100%;
+}
+
+/* Figure */
+figure {
+  margin: 0;
+  margin-block-end: var(--space); /* 16px */
+}
+
+figcaption {
+  font-size: 0.875em; /* 14px */
+  margin-block-start: calc(var(--space) / 2); /* 8px */
+}

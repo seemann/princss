@@ -1,0 +1,77 @@
+/* Form */
+
+/**
+ * Form controls don't inherit the font and come with a margin in all
+ * browsers.
+ */
+button,
+input,
+select,
+textarea,
+::file-selector-button {
+  font: inherit;
+  margin: 0;
+}
+
+/**
+ * Remove the native styling of search inputs in Safari and Chrome.
+ */
+[type='search'] {
+  appearance: textfield;
+}
+
+form {
+  margin-block-end: var(--space);
+}
+
+/* Fieldset */
+fieldset {
+  border: 0;
+  margin: 0;
+  margin-block-end: var(--space); /* 16px */
+  padding: 0;
+}
+
+/* Legend */
+legend {
+  display: block;
+  font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* like h4 */
+  font-weight: bold;
+  margin-block-end: var(--space); /* 16px */
+  padding: 0;
+}
+
+/* Label */
+label {
+  display: block;
+  margin-block-end: calc(var(--space) / 2); /* 8px */
+}
+
+/* Progress and meter
+ *
+ * Full width like the fields. Progress bars take the primary color from
+ * `accent-color` (see base.css); meters keep the browser's green, yellow
+ * and red, because those colors carry meaning.
+ */
+progress,
+meter {
+  display: block;
+  inline-size: 100%;
+}
+
+/* Disabled
+ *
+ * Show that disabled controls can't be used, including controls inside a
+ * disabled fieldset. Checkboxes and radios are already dimmed by the
+ * browser.
+ */
+:disabled {
+  cursor: not-allowed;
+}
+
+button:disabled,
+input:not([type='checkbox'], [type='radio']):disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.5;
+}

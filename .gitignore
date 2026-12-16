@@ -1,0 +1,12 @@
+# Ignore osx noise
+.DS_Store
+profile
+
+# Ignore node_modules
+/node_modules
+
+# Ignore dist
+/dist
+
+# Ignore vite cache
+.vite

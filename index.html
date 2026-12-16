@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small and simple CSS starting point so you can feel like a princess.">
+    <meta name="theme-color" content="#FFF2F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#221D21" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="./src/index.css">
+    <link rel="stylesheet" href="./demo/demo.css">
+    <title>princss · a small and simple CSS starting point</title>
+  </head>
+  <body>
+    <a class="button visually-hidden demo-skip" href="#content">Skip to content</a>
+
+    <header class="demo-header">
+      <div class="layout">
+        <a class="demo-logo" href="#top"><span aria-hidden="true">👸</span> princss</a>
+        <a class="demo-header-link" href="https://github.com/seemann/princss">GitHub</a>
+        <fieldset class="demo-theme">
+          <legend class="visually-hidden">Color scheme</legend>
+          <label><input type="radio" name="theme" id="theme-auto" value="auto" checked> Auto</label>
+          <label><input type="radio" name="theme" id="theme-light" value="light"> Light</label>
+          <label><input type="radio" name="theme" id="theme-dark" value="dark"> Dark</label>
+        </fieldset>
+      </div>
+    </header>
+
+    <section class="demo-hero" id="top" aria-labelledby="hero-title">
+      <div class="layout">
+        <div class="demo-hero-emoji" aria-hidden="true">👑</div>
+        <div>
+          <h1 id="hero-title">princss</h1>
+          <p>A small and simple CSS starting point so you can feel like a princess. Plain CSS, no build step, light and dark mode included.</p>
+          <div class="demo-hero-actions">
+            <a class="button" href="#start">Get started</a>
+            <pre tabindex="0"><code>npm install princss</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout demo-page">
+      <nav class="demo-nav" aria-label="Contents">
+        <ul>
+          <li><a href="#start"><span aria-hidden="true">🚀</span> Getting started</a></li>
+          <li><a href="#colors"><span aria-hidden="true">🎨</span> Colors</a></li>
+          <li><a href="#typography"><span aria-hidden="true">✍️</span> Typography</a></li>
+          <li><a href="#button"><span aria-hidden="true">🔘</span> Button</a></li>
+          <li><a href="#form"><span aria-hidden="true">📝</span> Form</a></li>
+          <li><a href="#table"><span aria-hidden="true">📊</span> Table</a></li>
+          <li><a href="#media"><span aria-hidden="true">🖼️</span> Media</a></li>
+          <li><a href="#layout"><span aria-hidden="true">📐</span> Layout</a></li>
+          <li><a href="#utilities"><span aria-hidden="true">🧰</span> Utilities</a></li>
+        </ul>
+      </nav>
+
+      <main id="content">
+      <section id="start" class="demo-section">
+        <h2><span aria-hidden="true">🚀</span> Getting started</h2>
+        <p>Add one stylesheet and your plain HTML is ready for the ball. No classes needed for most elements.</p>
+
+        <h3>Install</h3>
+        <pre tabindex="0"><code>npm install princss</code></pre>
+
+        <h3>Use it</h3>
+        <pre tabindex="0"><code>&lt;link rel="stylesheet" href="princss.css"&gt;</code></pre>
+
+        <h3>Make it yours</h3>
+        <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>
+        <pre tabindex="0"><code>:root {
+  --color-primary: light-dark(#7048E8, #B197FC);
+  --font-body: Georgia, serif;
+  --radius-button: 0;
+}</code></pre>
+      </section>
+
+      <section id="colors" class="demo-section">
+        <h2><span aria-hidden="true">🎨</span> Colors</h2>
+        <p>Colors follow the system setting. Set <code>color-scheme: light</code> or <code>dark</code> to force one. Try the switch at the top.</p>
+        <div class="demo-swatches">
+          <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-secondary)"><code>--color-secondary</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-bg)"><code>--color-bg</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-text)"><code>--color-text</code></div>
+        </div>
+      </section>
+
+      <section id="typography" class="demo-section">
+        <h2><span aria-hidden="true">✍️</span> Typography</h2>
+        <p>Headlines, text, quotes, code and lists work without any class.</p>
+
+        <h3>Headlines</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+        <h3>Text</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <p>Once upon a time there was a stylesheet that was <strong>small</strong>, <em>simple</em> and had <a href="#">beautiful links</a>.</p>
+            <blockquote>
+              <p>Mirror, mirror on the wall, who is the fairest of them all?</p>
+            </blockquote>
+            <hr>
+            <pre tabindex="0">Once upon a time,
+    in a land far away …</pre>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+        <h3>Inline</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <p>
+              <small>small</small> · <strong>strong</strong> · <em>em</em> · <s>s</s> · <u>u</u> ·
+              <del>del</del> · <ins>ins</ins> · <mark>mark</mark> · <abbr title="Internationalization">abbr</abbr> ·
+              <cite>cite</cite> · <q>q</q> · x<sub>sub</sub> · x<sup>sup</sup> · <time>20:00</time> ·
+              <kbd>Ctrl + S</kbd> · <code>code</code>
+            </p>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+        <h3>Details</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <details>
+              <summary>What did the frog ask for?</summary>
+              <p>A seat at the table, a bite from the golden plate and a kiss.</p>
+            </details>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+        <h3>Lists</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <ul>
+              <li>Glass slippers
+                <ul>
+                  <li>The left one</li>
+                  <li>The right one</li>
+                  <li>A spare, just in case</li>
+                </ul>
+              </li>
+              <li>A gown</li>
+              <li>A pumpkin</li>
+            </ul>
+
+            <ol>
+              <li>Kiss the frog
+                <ol>
+                  <li>Find the frog</li>
+                  <li>Close your eyes</li>
+                  <li>Hope for the best</li>
+                </ol>
+              </li>
+              <li>Marry the prince</li>
+              <li>Live happily ever after</li>
+            </ol>
+
+            <dl>
+              <dt>Cinderella</dt>
+              <dd>Left the ball at midnight.</dd>
+              <dt>Rapunzel</dt>
+              <dd>Let down her hair.</dd>
+              <dd>More than once.</dd>
+              <dt>Snow White</dt>
+              <dd>Should have skipped the apple.</dd>
+            </dl>
+
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="button" class="demo-section">
+        <h2><span aria-hidden="true">🔘</span> Button</h2>
+        <p>Buttons, submit and reset inputs and file inputs need no class. Reset buttons use the secondary color. Add <code>.button</code> to a link to make it look the same.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <button>Button</button>
+            <a class="button" href="#">Link</a>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+            <button disabled>Disabled</button>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="form" class="demo-section">
+        <h2><span aria-hidden="true">📝</span> Form</h2>
+        <p>Form controls need no class. Text fields and selects share one look. Put checkboxes and radios inside their label.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Inputs</legend>
+
+              <p>
+                <label for="text">Name</label>
+                <input id="text" name="text" type="text"/>
+              </p>
+
+              <p>
+                <label for="number">Number of dwarfs</label>
+                <input id="number" name="number" type="number"/>
+              </p>
+
+              <p>
+                <label for="email">Royal email</label>
+                <input id="email" name="email" type="email"/>
+              </p>
+
+              <p>
+                <label for="date">Date of the ball</label>
+                <input id="date" name="date" type="date"/>
+              </p>
+
+              <p>
+                <label for="file">Portrait</label>
+                <input id="file" name="file" type="file"/>
+              </p>
+
+              <p>
+                <label for="range">Magic power</label>
+                <input id="range" name="range" type="range"/>
+              </p>
+
+              <p>
+                <label for="password">Secret spell</label>
+                <input id="password" name="password" type="password"/>
+              </p>
+
+              <p>
+                <label for="placeholder">Prince</label>
+                <input id="placeholder" name="placeholder" placeholder="Charming" type="text"/>
+              </p>
+
+              <p>
+                <label for="disabled">Sleeping (disabled)</label>
+                <input id="disabled" name="disabled" placeholder="Disabled" type="text" disabled/>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Textarea</legend>
+
+              <p>
+                <label for="textarea">Letter to the fairy godmother</label>
+                <textarea id="textarea" name="textarea" placeholder="Dear godmother …" rows="4"></textarea>
+              </p>
+
+              <p>
+                <label for="textarea-disabled">Sealed letter (disabled)</label>
+                <textarea id="textarea-disabled" name="textarea-disabled" placeholder="Sealed with wax" rows="4" disabled></textarea>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Select</legend>
+
+              <p>
+                <label for="select">Favorite princess</label>
+                <select id="select" name="select">
+                  <option>Cinderella</option>
+                  <option>Snow White</option>
+                  <option>Rapunzel</option>
+                </select>
+              </p>
+
+              <p>
+                <label for="select-multiple">Invite to the ball</label>
+                <select id="select-multiple" name="select-multiple" multiple>
+                  <option>Cinderella</option>
+                  <option selected>Snow White</option>
+                  <option>Rapunzel</option>
+                  <option>Ariel</option>
+                </select>
+              </p>
+
+              <p>
+                <label for="select-disabled">Kingdom (disabled)</label>
+                <select id="select-disabled" name="select-disabled" disabled>
+                  <option>Beyond the seven mountains</option>
+                </select>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Progress and meter</legend>
+
+              <p>
+                <label for="progress">Straw spun into gold</label>
+                <progress id="progress" max="100" value="70">70 %</progress>
+              </p>
+
+              <p>
+                <label for="meter">Magic left in the wand</label>
+                <meter id="meter" min="0" max="100" low="30" high="80" optimum="100" value="60">60 %</meter>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Checkbox</legend>
+
+              <p>
+                <label>
+                  <input id="checkbox1" name="checkbox1" type="checkbox"/>
+                  Glass slippers packed
+                </label>
+              </p>
+
+              <p>
+                <label>
+                  <input id="checkbox2" name="checkbox2" type="checkbox" checked/>
+                  Crown polished
+                </label>
+              </p>
+
+              <p>
+                <label>
+                  <input id="checkbox3" name="checkbox3" type="checkbox" disabled/>
+                  Dragon tamed (disabled)
+                </label>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <fieldset>
+              <legend>Radio</legend>
+
+              <p>
+                <label>
+                  <input id="radio1" name="radio1" type="radio"/>
+                  By carriage
+                </label>
+              </p>
+
+              <p>
+                <label>
+                  <input id="radio2" name="radio1" type="radio" checked/>
+                  By pumpkin coach
+                </label>
+              </p>
+
+              <p>
+                <label>
+                  <input id="radio3" name="radio1" type="radio" disabled/>
+                  By dragon (disabled)
+                </label>
+              </p>
+            </fieldset>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="table" class="demo-section">
+        <h2><span aria-hidden="true">📊</span> Table</h2>
+        <p>Tables need no class. Wrap wide ones in <code>.table-scroll</code>.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+              <table>
+                <caption id="schedule-caption">Royal schedule</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Princess</th>
+                    <th scope="col">Castle</th>
+                    <th scope="col">Event</th>
+                    <th scope="col" class="text-end">Guests</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Cinderella</th>
+                    <td>Glass Palace</td>
+                    <td>Midnight ball</td>
+                    <td class="text-end">250</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Snow White</th>
+                    <td>Forest Cottage</td>
+                    <td>Apple tasting</td>
+                    <td class="text-end">7</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rapunzel</th>
+                    <td>Tall Tower</td>
+                    <td>Hair care workshop</td>
+                    <td class="text-end">12</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="media" class="demo-section">
+        <h2><span aria-hidden="true">🖼️</span> Media</h2>
+        <p>Images, videos, canvas and SVG never grow wider than their container.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <figure>
+              <img src="./sample.svg" alt="A crown on a pink cushion, surrounded by sparkles" width="1600" height="900">
+              <figcaption>A crown fit for a princess.</figcaption>
+            </figure>
+
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="layout" class="demo-section">
+        <h2><span aria-hidden="true">📐</span> Layout</h2>
+        <p><code>.layout</code> centers the page. <code>.grid</code> fits as many columns as there is room for. Breakpoints: <code>@media (width &gt;= 48rem)</code> and <code>@media (width &gt;= 64rem)</code>.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <div class="grid">
+              <figure>
+                <img src="./sample.svg" alt="" width="1600" height="900">
+                <figcaption>Cinderella</figcaption>
+              </figure>
+              <figure>
+                <img src="./sample.svg" alt="" width="1600" height="900">
+                <figcaption>Snow White</figcaption>
+              </figure>
+              <figure>
+                <img src="./sample.svg" alt="" width="1600" height="900">
+                <figcaption>Rapunzel</figcaption>
+              </figure>
+            </div>
+
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+
+      <section id="utilities" class="demo-section">
+        <h2><span aria-hidden="true">🧰</span> Utilities</h2>
+        <p>A few helpers for alignment, overflow and accessibility.</p>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <h3>Text alignment</h3>
+
+            <p class="text-start"><code>.text-start</code></p>
+            <p class="text-center"><code>.text-center</code></p>
+            <p class="text-end"><code>.text-end</code></p>
+
+            <h3>Truncate</h3>
+
+            <p class="truncate"><code>.truncate</code> The prince searched every house in the kingdom for the girl whose foot fit the glass slipper, and he did not rest until he had found her.</p>
+
+            <h3>Visually hidden</h3>
+
+            <p>
+              <button>
+                <span aria-hidden="true">👑</span><span class="visually-hidden">Crown the princess</span>
+              </button>
+              The button has a label for screen readers only, set with <code>.visually-hidden</code>.
+            </p>
+
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+      </section>
+      </main>
+    </div>
+
+    <footer class="demo-footer">
+      <div class="layout">Made with 👑 by <a href="https://github.com/seemann">Manuel Seemann</a> · <a href="https://github.com/seemann/princss">GitHub</a></div>
+    </footer>
+
+    <script>
+      // Show the HTML of each example in its code block, and tell screen
+      // readers which example each "HTML" toggle belongs to.
+      for (const example of document.querySelectorAll('.demo-example')) {
+        const lines = example.querySelector('.demo-example-preview').innerHTML.split('\n').filter((line) => line.trim());
+        const indent = Math.min(...lines.map((line) => line.search(/\S/)));
+        example.querySelector('.demo-example-code code').textContent = lines.map((line) => line.slice(indent)).join('\n');
+
+        let heading = example.querySelector('legend');
+        for (let el = example.previousElementSibling; !heading && el; el = el.previousElementSibling) {
+          if (/^H[23]$/.test(el.tagName)) heading = el;
+        }
+        const name = document.createElement('span');
+        name.className = 'visually-hidden';
+        name.textContent = ` for ${heading.textContent.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').trim()}`;
+        example.querySelector('.demo-example-code summary').append(name);
+      }
+
+      // Let the browser bar follow the chosen scheme: "auto" keeps both media
+      // variants, light or dark drops the media query from the matching tag.
+      const themeColors = document.querySelectorAll('meta[name="theme-color"]');
+      const media = [...themeColors].map((meta) => meta.media);
+      const applyThemeColor = (theme) => themeColors.forEach((meta, i) => {
+        meta.media = theme === 'auto' ? media[i] : media[i].includes(theme) ? 'all' : 'not all';
+      });
+
+      // Remember the chosen color scheme.
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved) {
+          document.getElementById(`theme-${saved}`).checked = true;
+          applyThemeColor(saved);
+        }
+        document.querySelector('.demo-theme').addEventListener('change', (event) => {
+          applyThemeColor(event.target.value);
+          localStorage.setItem('theme', event.target.value);
+        });
+      } catch {
+        // No storage (e.g. private mode): the switch still works, it just isn't remembered.
+      }
+    </script>
+  </body>
+</html>

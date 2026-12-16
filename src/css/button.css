@@ -1,0 +1,58 @@
+/* Button
+ *
+ * Buttons, submit and reset inputs and the button of file inputs are
+ * styled without a class. Add `.button` to a link to make it look the same.
+ */
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'],
+::file-selector-button,
+.button {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  color: var(--color-primary);
+  cursor: pointer;
+  display: inline-block;
+  font-size: var(--font-size);
+  font-weight: bolder;
+  line-height: var(--line-height);
+  padding-block: calc(var(--space) / 2); /* 8px */
+  padding-inline: var(--space); /* 16px */
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+::file-selector-button {
+  margin-inline-end: calc(var(--space) / 2); /* 8px */
+}
+
+:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:disabled),
+[type='file']:not(:disabled)::file-selector-button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+:is(button, [type='button'], [type='reset'], [type='submit'], .button):active:not(:disabled) {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+/* Reset clears the form, so it stands apart in the secondary color. */
+[type='reset'] {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+[type='reset']:is(:hover, :focus-visible):not(:disabled) {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+[type='reset']:active:not(:disabled) {
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
+}

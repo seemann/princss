@@ -1,0 +1,32 @@
+{
+  "name": "princss",
+  "title": "princss",
+  "description": "A small and simple CSS starting point so you can feel like a princess.",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "stylelint \"src/**/*.css\"",
+    "lint:fix": "stylelint \"src/**/*.css\" --fix"
+  },
+  "author": {
+    "name": "Manuel Seemann",
+    "url": "http://www.manuelseemann.de"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seemann/princss.git"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "devDependencies": {
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-order": "^9.0.0",
+    "vite": "^8.4.4"
+  }
+}
