@@ -149,7 +149,7 @@ breakpoint, like `.grid`.
 
 ## Demo
 
-See the [demo page and styleguide](https://seemann.github.io/princss/).
+See the [demo page and styleguide](https://princss.manuelseemann.de/).
 Its source is `index.html`, its own styles live in `demo/demo.css` and are
 not part of princss.
 
