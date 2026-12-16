@@ -5,8 +5,9 @@ profile
 # Ignore node_modules
 /node_modules
 
-# Ignore dist
+# Ignore build output: package in dist, demo in site
 /dist
+/site
 
 # Ignore vite cache
 .vite

@@ -1,27 +1,44 @@
 {
   "name": "princss",
-  "title": "princss",
   "description": "A small and simple CSS starting point so you can feel like a princess.",
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "stylelint \"src/**/*.css\"",
-    "lint:fix": "stylelint \"src/**/*.css\" --fix"
-  },
+  "version": "1.0.0",
+  "license": "MIT",
   "author": {
     "name": "Manuel Seemann",
-    "url": "http://www.manuelseemann.de"
+    "url": "https://www.manuelseemann.de"
   },
+  "homepage": "https://seemann.github.io/princss/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/seemann/princss.git"
   },
-  "private": true,
-  "engines": {
-    "node": ">=22.22.2"
+  "bugs": "https://github.com/seemann/princss/issues",
+  "keywords": [
+    "css",
+    "classless",
+    "css-framework",
+    "stylesheet",
+    "dark-mode",
+    "cascade-layers"
+  ],
+  "files": [
+    "dist/princss.css",
+    "dist/princss.min.css"
+  ],
+  "style": "dist/princss.css",
+  "exports": {
+    ".": "./dist/princss.css",
+    "./dist/*": "./dist/*"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "build:css": "vite build --config vite.package.config.js && vite build --config vite.package.config.js --mode min",
+    "preview": "vite preview",
+    "lint": "stylelint \"src/**/*.css\"",
+    "lint:fix": "stylelint \"src/**/*.css\" --fix",
+    "prepack": "npm run build:css"
   },
   "devDependencies": {
     "stylelint": "^18.2.0",

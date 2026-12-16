@@ -7,5 +7,6 @@ export default defineConfig({
     // Minify the CSS but don't rewrite it for older browsers. Without this,
     // the minifier replaces e.g. `light-dark()` with a custom property hack.
     cssTarget: 'esnext',
+    outDir: 'site',
   },
 });
