@@ -26,6 +26,11 @@ thead th {
   vertical-align: bottom;
 }
 
+/* A footer, e.g. with totals, is set apart like the header. */
+tfoot > tr:first-child > :is(th, td) {
+  border-block-start: 2px solid var(--color-primary);
+}
+
 /**
  * Wrap wide tables in `.table-scroll` so they scroll sideways on small
  * screens instead of breaking the layout.

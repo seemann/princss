@@ -31,7 +31,7 @@
         <div class="demo-hero-emoji" aria-hidden="true">👑</div>
         <div>
           <h1 id="hero-title">princss</h1>
-          <p>A small and simple CSS starting point so you can feel like a princess. Plain CSS, no build step, light and dark mode included.</p>
+          <p>A small and simple CSS starting point so you can feel like a princess. Plain CSS, no build step and no classes needed for most elements. Light and dark mode, right-to-left support and visible keyboard focus are included.</p>
           <div class="demo-hero-actions">
             <a class="button" href="#start">Get started</a>
             <pre tabindex="0"><code>npm install @seemann/princss</code></pre>
@@ -69,6 +69,9 @@
         <p>Then import it in your CSS if you use a bundler such as Vite:</p>
         <pre tabindex="0"><code>@import "@seemann/princss";</code></pre>
 
+        <h3>As a download</h3>
+        <p>Every <a href="https://github.com/seemann/princss/releases">release</a> has <code>princss.css</code> and <code>princss.min.css</code> attached.</p>
+
         <h3>Make it yours</h3>
         <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>
         <pre tabindex="0"><code>:root {
@@ -76,6 +79,8 @@
   --font-body: Georgia, serif;
   --radius-button: 0;
 }</code></pre>
+        <p>All of princss sits in the cascade layer <code>princss</code>, so your own styles always win, whatever their selector or load order. If you use cascade layers yourself, name princss first:</p>
+        <pre tabindex="0"><code>@layer princss, app;</code></pre>
       </section>
 
       <section id="colors" class="demo-section">
@@ -91,7 +96,7 @@
 
       <section id="typography" class="demo-section">
         <h2><span aria-hidden="true">✍️</span> Typography</h2>
-        <p>Headlines, text, quotes, code and lists work without any class.</p>
+        <p>Headings, text, quotes, code, lists and details need no class.</p>
 
         <h3>Headlines</h3>
         <div class="demo-example">
@@ -189,7 +194,7 @@
 
       <section id="button" class="demo-section">
         <h2><span aria-hidden="true">🔘</span> Button</h2>
-        <p>Buttons, submit and reset inputs and file inputs need no class. Reset buttons use the secondary color. Add <code>.button</code> to a link to make it look the same.</p>
+        <p>Buttons, submit and reset inputs and file inputs need no class. Reset buttons use the secondary color. Add <code>.button</code> to a link to make it look the same. Dialogs and popovers use the page colors.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button>Button</button>
@@ -197,6 +202,18 @@
             <input type="submit" value="Submit">
             <input type="reset" value="Reset">
             <button disabled>Disabled</button>
+          </div>
+          <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
+        </div>
+
+        <h3>Popover</h3>
+        <div class="demo-example">
+          <div class="demo-example-preview">
+            <button popovertarget="wish">Make a wish</button>
+            <div id="wish" popover>
+              <p>Your wish is granted. Be home by midnight.</p>
+              <button popovertarget="wish" popovertargetaction="hide">Close</button>
+            </div>
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
         </div>
@@ -426,6 +443,12 @@
                     <td class="text-end">12</td>
                   </tr>
                 </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" colspan="3">Total</th>
+                    <td class="text-end">269</td>
+                  </tr>
+                </tfoot>
               </table>
             </div>
 
@@ -453,7 +476,7 @@
 
       <section id="layout" class="demo-section">
         <h2><span aria-hidden="true">📐</span> Layout</h2>
-        <p><code>.layout</code> centers the page. <code>.grid</code> fits as many columns as there is room for. Breakpoints: <code>@media (width &gt;= 48rem)</code> and <code>@media (width &gt;= 64rem)</code>.</p>
+        <p><code>.layout</code> centers the page. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide. Styles are mobile first, with two breakpoints: <code>@media (width &gt;= 48rem)</code> and <code>@media (width &gt;= 64rem)</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <div class="grid">

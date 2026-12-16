@@ -24,11 +24,17 @@ form {
   margin-block-end: var(--space);
 }
 
-/* Fieldset */
+/**
+ * Fieldset
+ *
+ * A fieldset is never narrower than its widest control by default, so a
+ * date or file field could push it out of the page on small screens.
+ */
 fieldset {
   border: 0;
   margin: 0;
   margin-block-end: var(--space); /* 16px */
+  min-inline-size: 0;
   padding: 0;
 }
 
@@ -47,12 +53,13 @@ label {
   margin-block-end: calc(var(--space) / 2); /* 8px */
 }
 
-/* Progress and meter
+/* Range, progress and meter
  *
- * Full width like the fields. Progress bars take the primary color from
- * `accent-color` (see base.css); meters keep the browser's green, yellow
- * and red, because those colors carry meaning.
+ * Full width like the fields. Ranges and progress bars take the primary
+ * color from `accent-color` (see base.css); meters keep the browser's
+ * green, yellow and red, because those colors carry meaning.
  */
+[type='range'],
 progress,
 meter {
   display: block;

@@ -50,7 +50,11 @@ h6 {
 
 /* Paragraph */
 p {
-  margin-block-start: 0;
+  margin-block: 0 var(--space); /* 16px */
+}
+
+address {
+  margin-block-end: var(--space); /* 16px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */
@@ -159,7 +163,7 @@ code {
 }
 
 pre {
-  margin-block-start: 0;
+  margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
   padding: var(--space);
 }
@@ -192,16 +196,26 @@ details > :last-child {
   margin-block-end: 0;
 }
 
-/* Lists */
+/* Lists
+ *
+ * `menu` is a list of commands and looks like `ul`. Nested lists keep no
+ * space below, like in the browser default.
+ */
 ul,
 ol,
+menu,
 dl {
-  margin-block-start: 0;
+  margin-block: 0 var(--space); /* 16px */
+}
+
+:is(ul, ol, menu, dl) :is(ul, ol, menu) {
+  margin-block-end: 0;
 }
 
 ul,
-ol {
-  padding-inline-start: var(--space);
+ol,
+menu {
+  padding-inline-start: var(--space); /* 16px */
 }
 
 dt {

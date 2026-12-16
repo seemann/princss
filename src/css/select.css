@@ -35,6 +35,17 @@ select {
   }
 }
 
+/**
+ * Firefox ignores the line height of dropdowns, so they come out shorter
+ * than the other fields. Give them the same height: one line, the padding
+ * and the border.
+ */
+@supports not (appearance: base-select) {
+  select:not([multiple], [size]:not([size='1'])) {
+    min-block-size: calc(1em * var(--line-height) + var(--space) + 2px);
+  }
+}
+
 select:is([multiple], [size]:not([size='1'])) {
   cursor: default;
 }
