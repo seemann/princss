@@ -21,17 +21,21 @@ select {
   }
 
   /**
-   * A chevron made of two borders, turned by 45deg. The borders are
-   * physical on purpose: logical ones would point it sideways in RTL.
+   * A chevron cut out of a box with `clip-path`, so it never reaches out
+   * of its box like a turned one would. Safari on iOS cut off its tip.
+   * The shape is symmetric, so it needs no care in RTL.
    */
   select::picker-icon {
-    block-size: 0.5em;
-    border-bottom: 2px solid currentcolor;
-    border-right: 2px solid currentcolor;
+    background-color: currentcolor;
+    block-size: 0.55em;
+    clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
     content: '';
-    inline-size: 0.5em;
+    inline-size: 0.75em;
+    margin: 0;
     margin-inline-start: var(--space); /* 16px */
-    transform: translateY(-25%) rotate(45deg);
+
+    /* Safari pads the icon and moves it up by default. */
+    padding: 0;
   }
 }
 
