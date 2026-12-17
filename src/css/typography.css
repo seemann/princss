@@ -153,14 +153,15 @@ pre {
   color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
 }
 
+/* Keys look like code, in the secondary color. */
 kbd {
-  border: 1px solid var(--color-secondary);
-  border-block-end-width: 2px;
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-bg));
   border-radius: var(--radius);
-  padding-inline: 0.25em;
+  color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
 }
 
-code {
+code,
+kbd {
   padding-block: 0.125em;
   padding-inline: 0.25em;
 }
