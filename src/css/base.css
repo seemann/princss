@@ -71,6 +71,12 @@ dialog,
   margin-block-end: 0;
 }
 
+/* A modal dialog fades the page behind it into the page color. Popovers
+ * keep the page usable, so their backdrop stays transparent. */
+dialog::backdrop {
+  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+}
+
 /* Horizontal rule */
 hr {
   background-color: var(--color-text);
