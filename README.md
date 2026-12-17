@@ -2,15 +2,19 @@
 
 A small and simple CSS starting point so you can feel like a princess.
 
-Includes light and dark mode, logical properties for right-to-left support
-and visible keyboard focus via `:focus-visible`.
+Plain CSS, no build step and no classes needed for most elements. Light and
+dark mode, right-to-left support and visible keyboard focus are included.
 
-## Usage
+See it all on the [demo page and styleguide](https://princss.manuelseemann.de/).
 
-Link the stylesheet in the `head` of your page. That's it: no build step and
-no classes needed for most elements.
+## Getting started
 
-From a CDN:
+Add one stylesheet and your plain HTML is ready for the ball. No classes
+needed for most elements.
+
+### From a CDN
+
+Link it in the `head` of your page, no install needed:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css">
@@ -20,69 +24,84 @@ From a CDN:
 `princss.css` instead. Both files are also on
 [unpkg](https://unpkg.com/@seemann/princss@1/dist/princss.min.css).
 
-With npm:
+### With npm
 
 ```shell
 npm install @seemann/princss
 ```
 
+Then import it in your CSS if you use a bundler such as Vite:
+
 ```css
 @import "@seemann/princss";
 ```
 
-The import works with bundlers such as Vite. Without one, link
-`node_modules/@seemann/princss/dist/princss.css` or copy the file into your
-project.
+Without a bundler, link `node_modules/@seemann/princss/dist/princss.css` or
+copy the file into your project.
 
-As a download: every [release](https://github.com/seemann/princss/releases)
-has `princss.css` and `princss.min.css` attached.
+### As a download
 
-## No classes needed
+Every [release](https://github.com/seemann/princss/releases) has
+`princss.css` and `princss.min.css` attached.
 
-princss styles plain HTML elements: headings, text, lists, tables, media
-and every form control, including buttons, text fields, selects, checkboxes
-and radios. Put checkboxes and radios inside their label to line them up:
+### Make it yours
 
-```html
-<label><input type="checkbox"> Remember me</label>
-```
-
-Classes are only needed where HTML alone isn't enough:
-
-- `.button` makes a link look like a button.
-- `.layout` centers the page content.
-- `.grid` and `.table-scroll`, see [Utilities](#utilities).
-
-## Overriding
-
-All of princss sits in the cascade layer `princss`. Your own styles outside a
-layer always win, whatever their selector or load order:
+Colors, fonts, font size, line height, spacing, corners and the page width
+are custom properties. Override them in your own CSS:
 
 ```css
-button {
-  border-radius: 0;
+:root {
+  --color-primary: light-dark(#7048E8, #B197FC);
+  --font-body: Georgia, serif;
+  --radius-button: 0;
 }
 ```
 
-Colors, fonts, font size, line height, spacing, corners and the page width
-are custom properties, see
-[Colors](#colors) and [Other custom properties](#other-custom-properties).
-Set `--radius` or `--radius-button` to `0` for square corners.
-
-If you use cascade layers yourself, name princss first so your layers win:
+All of princss sits in the cascade layer `princss`, so your own styles always
+win, whatever their selector or load order. If you use cascade layers
+yourself, name princss first:
 
 ```css
 @layer princss, app;
 ```
 
+All properties are listed under [Colors](#colors) and
+[Other custom properties](#other-custom-properties).
+
+## Elements
+
+princss styles plain HTML elements. Each part has its own section on the
+demo page:
+
+- [Typography](https://princss.manuelseemann.de/#typography): Headings,
+  text, quotes, code, lists and details need no class.
+- [Button](https://princss.manuelseemann.de/#button): Buttons, submit and
+  reset inputs and file inputs need no class. Reset buttons use the
+  secondary color. Add `.button` to a link to make it look the same.
+- [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
+  need no class and use the page colors.
+- [Form](https://princss.manuelseemann.de/#form): Form controls need no
+  class. Text fields and selects share one look. Put checkboxes and radios
+  inside their label.
+- [Table](https://princss.manuelseemann.de/#table): Tables need no class.
+  Wrap wide ones in `.table-scroll`.
+- [Media](https://princss.manuelseemann.de/#media): Images, videos, canvas
+  and SVG never grow wider than their container.
+
+A checkbox inside its label:
+
+```html
+<label><input type="checkbox"> Remember me</label>
+```
+
 ## Colors
 
-Colors are custom properties in `src/css/variables.css`. Each one uses
-`light-dark()`, so it follows the user's system setting:
+Colors follow the system setting. Set `color-scheme: light` or `dark` to
+force one. Each color is a custom property with `light-dark()`:
 
 | Property               | Light     | Dark      | Used for                                   |
 | ---------------------- | --------- | --------- | ------------------------------------------ |
-| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus ring, field focus    |
+| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus ring, fields, code   |
 | `--color-secondary`    | `#7A43B1` | `#AF86EA` | `mark`, `blockquote`, `kbd`, reset buttons |
 | `--color-bg`           | `#FFF2F6` | `#221D21` | Page background                            |
 | `--color-text`         | `#303841` | `#E6E8EB` | Text, borders of fields and tables         |
@@ -98,14 +117,6 @@ To force one scheme, set `color-scheme` on `:root` or on any element:
 ```css
 :root {
   color-scheme: dark;
-}
-```
-
-To use your own colors, override the properties after princss:
-
-```css
-:root {
-  --color-primary: light-dark(#7048E8, #B197FC);
 }
 ```
 
@@ -125,10 +136,14 @@ To use your own colors, override the properties after princss:
 | `--radius-button` | `100vmax`       | Corners of buttons (a pill)      |
 | `--grid-min`      | `15rem`         | Minimum column width of `.grid`  |
 
-## Breakpoints
+## Layout
 
-Styles are mobile first. princss uses two breakpoints as plain range media
-queries in `rem`:
+`.layout` centers the page. `.grid` fits as many columns as there is room
+for, each at least `--grid-min` wide (default `15rem`); set it on `:root`, a
+parent or the grid.
+
+Styles are mobile first, with two breakpoints as plain range media queries
+in `rem`:
 
 | Name   | Media query                | Pixels |
 | ------ | -------------------------- | ------ |
@@ -141,20 +156,17 @@ breakpoint, like `.grid`.
 
 ## Utilities
 
-- `.grid` places items in as many columns as fit. Their minimum width is
-  `--grid-min` (default `15rem`); set it on `:root`, a parent or the grid.
-- `.table-scroll` lets wide tables scroll sideways.
+A few helpers for alignment, overflow and accessibility:
+
 - `.text-start`, `.text-center`, `.text-end` align text.
 - `.truncate` cuts text off after one line with an ellipsis.
 - `.visually-hidden` hides content visually but keeps it for screen readers.
-
-## Demo
-
-See the [demo page and styleguide](https://princss.manuelseemann.de/).
-Its source is `index.html`, its own styles live in `demo/demo.css` and are
-not part of princss.
+- `.table-scroll` lets wide tables scroll sideways.
 
 ## Development
+
+The demo page is `index.html`. Its own styles live in `demo/demo.css` and
+are not part of princss.
 
 Requirements: Node.js 22 (see `.nvmrc`). Install the dependencies first:
 

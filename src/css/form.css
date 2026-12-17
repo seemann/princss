@@ -1,4 +1,8 @@
-/* Form */
+/* Form
+ *
+ * Forms need no class: fields, selects, checkboxes and radios are styled
+ * as they are.
+ */
 
 /**
  * Form controls don't inherit the font and come with a margin in all
@@ -24,11 +28,17 @@ form {
   margin-block-end: var(--space);
 }
 
-/* Fieldset */
+/**
+ * Fieldset
+ *
+ * A fieldset is never narrower than its widest control by default, so a
+ * date or file field could push it out of the page on small screens.
+ */
 fieldset {
   border: 0;
   margin: 0;
   margin-block-end: var(--space); /* 16px */
+  min-inline-size: 0;
   padding: 0;
 }
 
@@ -47,16 +57,176 @@ label {
   margin-block-end: calc(var(--space) / 2); /* 8px */
 }
 
-/* Progress and meter
+/* Range, progress and meter
  *
- * Full width like the fields. Progress bars take the primary color from
- * `accent-color` (see base.css); meters keep the browser's green, yellow
- * and red, because those colors carry meaning.
+ * Full width like the fields. Ranges and progress bars take the primary
+ * color from `accent-color` (see base.css); meters keep the browser's
+ * green, yellow and red, because those colors carry meaning.
  */
+[type='range'],
 progress,
 meter {
   display: block;
   inline-size: 100%;
+}
+
+/* Fields
+ *
+ * Text inputs, textareas and selects share one look. Every input type that
+ * takes text is styled; checkboxes, radios, buttons, ranges, colors and
+ * files keep their own look.
+ */
+
+input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']),
+select,
+textarea {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  display: block;
+  font-size: var(--font-size);
+  inline-size: 100%;
+  line-height: var(--line-height);
+  padding-block: calc(var(--space) / 2); /* 8px */
+  padding-inline: var(--space); /* 16px */
+}
+
+/**
+ * Date and time fields
+ *
+ * On iPhone and iPad, Safari gives them a minimum width, ignores
+ * `box-sizing` and centers the value, so a full-width field sticks out of
+ * its container. `appearance: none` turns that off; the value then needs
+ * its own height, because Safari collapses empty fields.
+ */
+[type='date'],
+[type='datetime-local'],
+[type='month'],
+[type='time'],
+[type='week'] {
+  appearance: none;
+}
+
+::-webkit-date-and-time-value {
+  min-block-size: 1lh;
+  text-align: start;
+}
+
+/* Chrome pads the value by 1px, which makes the field taller than the others. */
+::-webkit-datetime-edit-fields-wrapper {
+  padding-block: 0;
+}
+
+/* Textareas only grow downwards, so they can't break the layout. */
+textarea {
+  resize: vertical;
+}
+
+/* Muted, but still readable (at least 4.5:1). */
+::placeholder {
+  color: color-mix(in srgb, var(--color-text) 70%, var(--color-bg));
+  opacity: 1;
+}
+
+/**
+ * Fields show the focus ring on every focus, not only after keyboard use
+ * like other controls (see base.css). Browsers disagree on which fields
+ * count as typing, so with `:focus-visible` a click on a date or select
+ * field showed the ring in one browser and not in the next.
+ */
+:is(input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']), select, textarea):focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Select
+ *
+ * Selects share the field look (see Fields above). Where the browser supports
+ * `appearance: base-select` (Chrome, Edge, Safari), princss draws the arrow
+ * as a chevron in the text color via `::picker-icon`. Other browsers, like
+ * Firefox, keep their native arrow. The open list of options always stays
+ * native.
+ */
+
+select {
+  cursor: pointer;
+}
+
+/* Only dropdowns: list boxes show their options and need no arrow. */
+@supports (appearance: base-select) {
+  select:not([multiple], [size]:not([size='1'])) {
+    align-items: center;
+    appearance: base-select;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /**
+   * A chevron cut out of a box with `clip-path`, so it never reaches out
+   * of its box like a turned one would. Safari on iOS cut off its tip.
+   * The shape is symmetric, so it needs no care in RTL.
+   */
+  select::picker-icon {
+    background-color: currentcolor;
+    block-size: 0.55em;
+    clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
+    content: '';
+    inline-size: 0.75em;
+    margin: 0;
+    margin-inline-start: var(--space); /* 16px */
+
+    /* Safari pads the icon and moves it up by default. */
+    padding: 0;
+  }
+}
+
+/**
+ * Firefox ignores the line height of dropdowns, so they come out shorter
+ * than the other fields. Give them the same height: one line, the padding
+ * and the border.
+ */
+@supports not (appearance: base-select) {
+  select:not([multiple], [size]:not([size='1'])) {
+    min-block-size: calc(1em * var(--line-height) + var(--space) + 2px);
+  }
+}
+
+select:is([multiple], [size]:not([size='1'])) {
+  cursor: default;
+}
+
+/* Checkbox and radio
+ *
+ * Put the input inside its label to line both up:
+ *
+ * <label><input type="checkbox"> Remember me</label>
+ *
+ * The check color comes from `accent-color` (see base.css).
+ */
+
+label:has(> [type='checkbox'], > [type='radio']) {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: calc(var(--space) / 2); /* 8px */
+  margin: 0;
+}
+
+label:has(> :disabled) {
+  cursor: not-allowed;
+}
+
+/* Browsers draw them at about 13px, which is fiddly to hit. 1.25em grows
+ * with the text and stays square when a long label wraps. */
+[type='checkbox'],
+[type='radio'] {
+  block-size: 1.25em;
+  cursor: inherit;
+  flex: none;
+  inline-size: 1.25em;
+  margin: 0;
 }
 
 /* Disabled
@@ -69,9 +239,6 @@ meter {
   cursor: not-allowed;
 }
 
-button:disabled,
-input:not([type='checkbox'], [type='radio']):disabled,
-select:disabled,
-textarea:disabled {
+:is(button, input:not([type='checkbox'], [type='radio']), select, textarea):disabled {
   opacity: 0.5;
 }

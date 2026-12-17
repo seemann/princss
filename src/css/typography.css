@@ -50,7 +50,11 @@ h6 {
 
 /* Paragraph */
 p {
-  margin-block-start: 0;
+  margin-block: 0 var(--space); /* 16px */
+}
+
+address {
+  margin-block-end: var(--space); /* 16px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */
@@ -138,28 +142,45 @@ samp {
   font-size: 1em;
 }
 
+/**
+ * Code sits on a light tint of the primary color and is set in a slightly
+ * darker primary, mixed with the text color so it keeps 4.5:1 contrast.
+ */
 code,
 pre {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg));
   border-radius: var(--radius);
-  color: var(--color-text);
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
 }
 
+/* Keys look like code, in the secondary color. A key combination like
+ * "Ctrl + S" stays on one line. */
 kbd {
-  border: 1px solid var(--color-secondary);
-  border-block-end-width: 2px;
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-bg));
   border-radius: var(--radius);
-  padding-inline: 0.25em;
+  color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+  white-space: nowrap;
 }
 
-code {
+code,
+kbd {
   padding-block: 0.125em;
   padding-inline: 0.25em;
 }
 
+/* When inline code wraps, each line gets its own padding and corners.
+ * Safari only knows the prefixed property. Code without spaces, like a
+ * URL, may break anywhere instead of sticking out of the page. */
+code {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+
 pre {
-  margin-block-start: 0;
+  border-inline-start: 0.25rem solid; /* 4px, in the code color */
+  margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
   padding: var(--space);
 }
@@ -167,7 +188,6 @@ pre {
 /* Code blocks are usually written as `<pre><code>`: the `pre` draws the box. */
 pre code {
   background-color: transparent;
-  border: 0;
   padding: 0;
 }
 
@@ -192,16 +212,26 @@ details > :last-child {
   margin-block-end: 0;
 }
 
-/* Lists */
+/* Lists
+ *
+ * `menu` is a list of commands and looks like `ul`. Nested lists keep no
+ * space below, like in the browser default.
+ */
 ul,
 ol,
+menu,
 dl {
-  margin-block-start: 0;
+  margin-block: 0 var(--space); /* 16px */
+}
+
+:is(ul, ol, menu, dl) :is(ul, ol, menu) {
+  margin-block-end: 0;
 }
 
 ul,
-ol {
-  padding-inline-start: var(--space);
+ol,
+menu {
+  padding-inline-start: var(--space); /* 16px */
 }
 
 dt {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- Rapunzel: a tower without a door and a long braid -->
+  <rect width="1600" height="900" fill="#FBE4EC"/>
+  <circle cx="800" cy="430" r="320" fill="#FFF2F6"/>
+  <g fill="#ED82A6">
+    <path d="M330 220 l10 30 30 10 -30 10 -10 30 -10 -30 -30 -10 30 -10z"/>
+    <path d="M1270 300 l8 24 24 8 -24 8 -8 24 -8 -24 -24 -8 24 -8z"/>
+    <circle cx="1240" cy="640" r="9"/><circle cx="380" cy="600" r="7"/><circle cx="1180" cy="170" r="6"/>
+  </g>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="710" y="300" width="180" height="420" fill="#AF86EA"/>
+    <rect x="680" y="270" width="240" height="50" fill="#7A43B1"/>
+    <path d="M668 272 L800 120 L932 272 Z" fill="#BF406A"/>
+    <path d="M800 120 L800 84"/>
+    <path d="M800 86 L846 100 L800 114 Z" fill="#F5B83D"/>
+    <path d="M766 430 L766 386 C766 350 834 350 834 386 L834 430 Z" fill="#303841"/>
+    <g fill="#F5B83D" stroke-width="6">
+      <ellipse cx="796" cy="440" rx="22" ry="16" transform="rotate(-30 796 440)"/>
+      <ellipse cx="804" cy="470" rx="22" ry="16" transform="rotate(30 804 470)"/>
+      <ellipse cx="796" cy="500" rx="22" ry="16" transform="rotate(-30 796 500)"/>
+      <ellipse cx="804" cy="530" rx="22" ry="16" transform="rotate(30 804 530)"/>
+      <ellipse cx="796" cy="560" rx="22" ry="16" transform="rotate(-30 796 560)"/>
+      <ellipse cx="804" cy="590" rx="22" ry="16" transform="rotate(30 804 590)"/>
+      <ellipse cx="796" cy="620" rx="22" ry="16" transform="rotate(-30 796 620)"/>
+      <ellipse cx="804" cy="650" rx="22" ry="16" transform="rotate(30 804 650)"/>
+    </g>
+    <path d="M790 682 L800 712 L812 682 Z" fill="#F5B83D"/>
+    <rect x="786" y="670" width="28" height="14" rx="7" fill="#ED82A6"/>
+  </g>
+</svg>
