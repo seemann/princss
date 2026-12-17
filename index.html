@@ -555,8 +555,10 @@
       // readers which example each "HTML" toggle belongs to.
       for (const example of document.querySelectorAll('.demo-example')) {
         const lines = example.querySelector('.demo-example-preview').innerHTML.split('\n').filter((line) => line.trim());
-        const indent = Math.min(...lines.map((line) => line.search(/\S/)));
-        example.querySelector('.demo-example-code code').textContent = lines.map((line) => line.slice(indent)).join('\n');
+        // Measure the indent on tag lines only, and leave less indented lines
+        // alone: they are text inside a pre and keep their own spaces.
+        const indent = Math.min(...lines.filter((line) => line.trim().startsWith('<')).map((line) => line.search(/\S/)));
+        example.querySelector('.demo-example-code code').textContent = lines.map((line) => (line.search(/\S/) >= indent ? line.slice(indent) : line)).join('\n');
 
         let heading = example.querySelector('legend');
         for (let el = example.previousElementSibling; !heading && el; el = el.previousElementSibling) {
