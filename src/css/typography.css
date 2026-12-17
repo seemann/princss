@@ -153,11 +153,13 @@ pre {
   color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
 }
 
-/* Keys look like code, in the secondary color. */
+/* Keys look like code, in the secondary color. A key combination like
+ * "Ctrl + S" stays on one line. */
 kbd {
   background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-bg));
   border-radius: var(--radius);
   color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+  white-space: nowrap;
 }
 
 code,
