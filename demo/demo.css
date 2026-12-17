@@ -267,7 +267,7 @@ html {
   padding: 1.5rem;
 }
 
-.demo-example-preview > :last-child:not([popover]) {
+.demo-example-preview > :last-child:not(dialog, [popover]) {
   margin-block-end: 0;
 }
 

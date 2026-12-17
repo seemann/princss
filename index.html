@@ -206,10 +206,19 @@
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
         </div>
 
-        <h3>Popover</h3>
+        <h3>Dialog and popover</h3>
         <div class="demo-example">
           <div class="demo-example-preview">
+            <button command="show-modal" commandfor="invitation">Open the invitation</button>
             <button popovertarget="wish">Make a wish</button>
+            <dialog id="invitation" aria-labelledby="invitation-title">
+              <h3 id="invitation-title">You are invited</h3>
+              <p>The king requests the pleasure of your company at the royal ball.</p>
+              <form method="dialog">
+                <button value="accept">Accept</button>
+                <button value="decline">Decline</button>
+              </form>
+            </dialog>
             <div id="wish" popover>
               <p>Your wish is granted. Be home by midnight.</p>
               <button popovertarget="wish" popovertargetaction="hide">Close</button>
