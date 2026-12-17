@@ -57,8 +57,14 @@ textarea {
   opacity: 1;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
+/**
+ * Fields show the focus ring on every focus, not only after keyboard use
+ * like other controls (see base.css). Browsers disagree on which fields
+ * count as typing, so with `:focus-visible` a click on a date or select
+ * field showed the ring in one browser and not in the next.
+ */
+:is(input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']), select, textarea):focus {
   border-color: var(--color-primary);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
