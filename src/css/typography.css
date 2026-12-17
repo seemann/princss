@@ -168,6 +168,14 @@ kbd {
   padding-inline: 0.25em;
 }
 
+/* When inline code wraps, each line gets its own padding and corners.
+ * Safari only knows the prefixed property. */
+code {
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 pre {
   border-inline-start: 0.25rem solid; /* 4px, in the code color */
   margin-block: 0 var(--space); /* 16px */
