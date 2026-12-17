@@ -142,12 +142,15 @@ samp {
   font-size: 1em;
 }
 
+/**
+ * Code sits on a light tint of the primary color and is set in a slightly
+ * darker primary, mixed with the text color so it keeps 4.5:1 contrast.
+ */
 code,
 pre {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg));
   border-radius: var(--radius);
-  color: var(--color-text);
+  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
 }
 
 kbd {
@@ -163,6 +166,7 @@ code {
 }
 
 pre {
+  border-inline-start: 0.25rem solid; /* 4px, in the code color */
   margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
   padding: var(--space);
@@ -171,7 +175,6 @@ pre {
 /* Code blocks are usually written as `<pre><code>`: the `pre` draws the box. */
 pre code {
   background-color: transparent;
-  border: 0;
   padding: 0;
 }
 

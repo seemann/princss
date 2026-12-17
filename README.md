@@ -101,7 +101,7 @@ force one. Each color is a custom property with `light-dark()`:
 
 | Property               | Light     | Dark      | Used for                                   |
 | ---------------------- | --------- | --------- | ------------------------------------------ |
-| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus ring, field focus    |
+| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus ring, fields, code   |
 | `--color-secondary`    | `#7A43B1` | `#AF86EA` | `mark`, `blockquote`, `kbd`, reset buttons |
 | `--color-bg`           | `#FFF2F6` | `#221D21` | Page background                            |
 | `--color-text`         | `#303841` | `#E6E8EB` | Text, borders of fields and tables         |
