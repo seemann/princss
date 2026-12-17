@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- Snow White: an apple with one bite -->
+  <rect width="1600" height="900" fill="#FBE4EC"/>
+  <circle cx="800" cy="430" r="320" fill="#FFF2F6"/>
+  <ellipse cx="800" cy="735" rx="230" ry="26" fill="#F2C4D4"/>
+  <g fill="#ED82A6">
+    <path d="M330 220 l10 30 30 10 -30 10 -10 30 -10 -30 -30 -10 30 -10z"/>
+    <path d="M1270 300 l8 24 24 8 -24 8 -8 24 -8 -24 -24 -8 24 -8z"/>
+    <circle cx="1240" cy="640" r="9"/><circle cx="380" cy="600" r="7"/><circle cx="1180" cy="170" r="6"/>
+  </g>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+  </g>
+  <defs>
+    <clipPath id="apple"><path d="M800 330 C700 250 540 280 530 460 C520 630 660 760 800 722 C940 760 1080 630 1070 460 C1060 280 900 250 800 330 Z"/></clipPath>
+    <mask id="bite"><rect width="1600" height="900" fill="#FFF"/><circle cx="1080" cy="500" r="80" fill="#000"/></mask>
+  </defs>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M800 330 C700 250 540 280 530 460 C520 630 660 760 800 722 C940 760 1080 630 1070 460 C1060 280 900 250 800 330 Z" fill="#BF406A" mask="url(#bite)"/>
+    <circle cx="1080" cy="500" r="80" fill="none" clip-path="url(#apple)"/>
+    <path d="M620 430 C628 390 655 360 695 348" fill="none" stroke="#ED82A6" stroke-width="24"/>
+    <path d="M800 330 C800 280 812 236 840 204" fill="none" stroke-width="14"/>
+    <path d="M830 236 C880 168 966 168 996 198 C946 248 878 262 830 236 Z" fill="#AF86EA"/>
+    <path d="M846 232 C890 216 940 206 980 200" fill="none" stroke-width="5"/>
+  </g>
+</svg>

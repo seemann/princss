@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- Cinderella: a glass slipper in front of a clock at five to midnight -->
+  <rect width="1600" height="900" fill="#FBE4EC"/>
+  <circle cx="800" cy="430" r="320" fill="#FFF2F6"/>
+  <ellipse cx="800" cy="735" rx="230" ry="26" fill="#F2C4D4"/>
+  <g fill="#ED82A6">
+    <path d="M330 220 l10 30 30 10 -30 10 -10 30 -10 -30 -30 -10 30 -10z"/>
+    <path d="M1270 300 l8 24 24 8 -24 8 -8 24 -8 -24 -24 -8 24 -8z"/>
+    <circle cx="1240" cy="640" r="9"/><circle cx="380" cy="600" r="7"/><circle cx="1180" cy="170" r="6"/>
+  </g>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Clock face: the medallion itself, at midnight -->
+    <g fill="#AF86EA" stroke="none">
+      <circle cx="800" cy="150" r="10"/><circle cx="940" cy="188" r="7"/><circle cx="1042" cy="290" r="7"/><circle cx="1080" cy="430" r="10"/>
+      <circle cx="1042" cy="570" r="7"/><circle cx="660" cy="188" r="7"/><circle cx="558" cy="290" r="7"/><circle cx="520" cy="430" r="10"/><circle cx="558" cy="570" r="7"/>
+    </g>
+    <path d="M800 430 L690 240" stroke="#7A43B1" stroke-width="14"/>
+    <path d="M800 430 L800 290" stroke="#7A43B1" stroke-width="22"/>
+    <circle cx="800" cy="430" r="18" fill="#7A43B1" stroke="none"/>
+    <!-- Glass slipper: a pump seen from the side, heel left, toe right -->
+    <path d="M598 528 L648 532 C640 604 632 670 630 720 L610 720 C608 670 604 604 598 528 Z" fill="#D6EAF8"/>
+    <path d="M586 420 C566 452 562 496 580 528 C700 548 800 690 930 712 L1040 716 C1078 716 1088 688 1062 668 C1030 640 970 618 905 606 C830 598 770 572 716 530 C676 498 646 458 628 420 C616 404 596 404 586 420 Z" fill="#EAF4FB"/>
+    <path d="M600 470 C660 500 720 548 790 600 C830 626 880 630 940 618 C925 612 915 608 905 606 C830 598 770 572 716 530 C676 498 646 458 628 420 C614 420 604 444 600 470 Z" fill="#D6EAF8" stroke="none"/>
+    <path d="M600 470 C660 500 720 548 790 600 C830 626 880 630 940 618" fill="none" stroke-width="5"/>
+    <path d="M960 640 C1000 650 1028 662 1044 678" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M592 448 C586 470 588 492 596 506" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+  </g>
+</svg>
