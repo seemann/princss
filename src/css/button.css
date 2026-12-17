@@ -26,6 +26,19 @@ button,
   white-space: nowrap;
 }
 
+/**
+ * Buttons sit in the line like words. A little space around them keeps
+ * buttons apart when they stand side by side or wrap onto the next line.
+ */
+button,
+[type='button'],
+[type='reset'],
+[type='submit'],
+.button {
+  margin-block: calc(var(--space) / 4); /* 4px */
+  margin-inline-end: calc(var(--space) / 4); /* 4px */
+}
+
 ::file-selector-button {
   margin-inline-end: calc(var(--space) / 2); /* 8px */
 }
