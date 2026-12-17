@@ -169,11 +169,13 @@ kbd {
 }
 
 /* When inline code wraps, each line gets its own padding and corners.
- * Safari only knows the prefixed property. */
+ * Safari only knows the prefixed property. Code without spaces, like a
+ * URL, may break anywhere instead of sticking out of the page. */
 code {
   /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  overflow-wrap: anywhere;
 }
 
 pre {
