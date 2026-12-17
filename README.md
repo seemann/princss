@@ -78,7 +78,8 @@ demo page:
 - [Button](https://princss.manuelseemann.de/#button): Buttons, submit and
   reset inputs and file inputs need no class. Reset buttons use the
   secondary color. Add `.button` to a link to make it look the same.
-  Dialogs and popovers use the page colors.
+- [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
+  need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Form controls need no
   class. Text fields and selects share one look. Put checkboxes and radios
   inside their label.
