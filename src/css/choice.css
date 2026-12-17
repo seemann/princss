@@ -19,8 +19,13 @@ label:has(> :disabled) {
   cursor: not-allowed;
 }
 
+/* Browsers draw them at about 13px, which is fiddly to hit. 1.25em grows
+ * with the text and stays square when a long label wraps. */
 [type='checkbox'],
 [type='radio'] {
+  block-size: 1.25em;
   cursor: inherit;
+  flex: none;
+  inline-size: 1.25em;
   margin: 0;
 }
