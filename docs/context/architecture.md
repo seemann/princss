@@ -42,7 +42,8 @@ are written once. `public/` holds the sample images.
 ## CI and release
 
 - `.github/workflows/ci.yml`: on every pull request and push to `master`:
-  `npm ci`, lint, `build:css`, `build`. On `master` it also deploys `site/`
+  `npm ci`, lint, `build:css`, `build`. On pull requests it first checks the
+  commits and the description for agent attribution. On `master` it also deploys `site/`
   to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, builds
   `dist/` and creates a GitHub release with both CSS files.
