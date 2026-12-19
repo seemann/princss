@@ -25,7 +25,7 @@ jobs:
         run: |
           pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^[^[:alnum:]]*generated with [^[:alnum:]]*(claude|copilot|cursor|codex)|claude\.ai/code|chatgpt\.com/codex'
           status=0
-          if git log --format='%h %s%n%b' "$BASE..$HEAD" | grep -inE "$pattern"; then
+          if git log --format=%B "$BASE..$HEAD" | grep -inE "$pattern"; then
             echo '::error::A commit of this pull request contains agent attribution.'
             status=1
           fi

@@ -89,3 +89,10 @@ bump; the maintainer publishes and pushes the tag.
 project. The maintainer reviews and is responsible for every commit an agent
 helps with, so attribution per commit adds nothing.
 **Trade-off:** You can't see which commits an agent helped with.
+
+## CI and deploy are separate workflows
+
+**Why:** Pull requests only run `ci.yml`, so they no longer show skipped
+deploy steps. `deploy.yml` runs only on pushes to `master`.
+**Trade-off:** Deploy runs neither lint nor `build:css`. It relies on
+`master` changing only through pull requests with green CI.
