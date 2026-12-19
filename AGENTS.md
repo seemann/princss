@@ -18,7 +18,7 @@ princss is a classless CSS starting point: plain HTML elements get a simple,
 good-looking default style, for quick and simple projects. It is published on
 npm as `@seemann/princss` and served by CDNs from there. The demo and
 styleguide is `index.html`, deployed to https://princss.manuelseemann.de/
-by CI on every push to `master`.
+by `.github/workflows/deploy.yml` on every push to `master`.
 
 Never remove:
 
@@ -52,8 +52,8 @@ version: see `.nvmrc`. Install with `npm ci`.
 | Build the demo into `site/`                | `npm run build`     |
 | Serve the built demo                       | `npm run preview`   |
 
-There are no automated tests. CI (`.github/workflows/ci.yml`) runs lint,
-`build:css` and `build`.
+There are no automated tests. CI (`.github/workflows/ci.yml`) runs on every
+pull request: the attribution check, lint, `build:css` and `build`.
 
 ## Rules for the code
 
