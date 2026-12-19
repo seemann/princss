@@ -1,0 +1,140 @@
+# AGENTS.md
+
+Instructions for every coding agent working in this repository (Claude Code,
+Cursor, Copilot, Codex and others). `CLAUDE.md` only imports this file, so
+edit this one.
+
+Read on demand:
+
+- [docs/context/decisions.md](docs/context/decisions.md): the why behind the
+  rules below. Read it before you change a rule, the tooling or the look.
+- [docs/context/architecture.md](docs/context/architecture.md): how one
+  source becomes the npm package, the release files and the demo. Read it
+  before you change a build config or a workflow.
+
+## Project context
+
+princss is a classless CSS starting point: plain HTML elements get a simple,
+good-looking default style, for quick and simple projects. It is published on
+npm as `@seemann/princss` and served by CDNs from there. The demo and
+styleguide is `index.html`, deployed to https://princss.manuelseemann.de/
+by `.github/workflows/deploy.yml` on every push to `master`.
+
+Never remove:
+
+- the `layer(princss)` on every import in `src/index.css`,
+- the `/*! … */` license banner at the top of `src/index.css` (it survives
+  minification).
+
+## Working agreements
+
+- The maintainer decides the look (colors, sizes, spacing), new elements or
+  features, version numbers, merges and releases. Propose larger changes as a
+  plan first and go through them step by step.
+- Without asking you may: create a branch, edit files, run the commands
+  below, open a pull request when asked to.
+- Never run `npm publish`, push tags or merge. Ask the maintainer instead.
+- If a rule blocks the task, don't work around it silently: name the rule and
+  the reason and ask. When a rule changes, update `AGENTS.md` and
+  `docs/context/` in the same change.
+
+## Stack and commands
+
+Plain CSS in `src/`, Vite for the demo and the bundle, Stylelint. Node.js
+version: see `.nvmrc`. Install with `npm ci`.
+
+| Task                                       | Command             |
+| ------------------------------------------ | ------------------- |
+| Demo with reload                           | `npm start`         |
+| Lint the CSS                               | `npm run lint`      |
+| Fix lint errors that can be fixed          | `npm run lint:fix`  |
+| Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
+| Build the demo into `site/`                | `npm run build`     |
+| Serve the built demo                       | `npm run preview`   |
+
+There are no automated tests. CI (`.github/workflows/ci.yml`) runs on every
+pull request: the attribution check, lint, `build:css` and `build`.
+
+## Rules for the code
+
+Stylelint (`stylelint.config.js`) already enforces formatting, alphabetical
+property order and selector specificity order. Beyond that:
+
+- Plain CSS only, no transformation: no PostCSS plugins, no browserslist, no
+  `@custom-media`, no preprocessor. Keep `cssTarget: 'esnext'` in both Vite
+  configs.
+- No runtime dependencies. Dev dependencies only when they clearly pay off.
+- Style elements, not classes. Add a class only when an element can't carry
+  the style (see `.layout`, `.grid`, `.table-scroll`, `.button` and the
+  utilities in `src/css/utilities.css`).
+- Don't write rules that only repeat browser defaults. Every rule needs a
+  visible effect.
+- Make values themeable through the custom properties in
+  `src/css/variables.css` (`--space`, `--radius`, `--font-size`, …). Spacing
+  is a multiple of `--space`; spacing that belongs to text uses `em`.
+- Use logical properties (`margin-block`, `padding-inline`, `inset-inline`)
+  so right-to-left works.
+- Colors use `light-dark()`. Text colors must reach WCAG AA (4.5:1) in light
+  and dark mode.
+- Select: `appearance: base-select` with `::picker-icon` drawn by
+  `clip-path`; Firefox keeps its native arrow. Never draw the arrow with a
+  gradient or a background image.
+- Fields (text, date, select, textarea) show the focus ring on `:focus`;
+  buttons, checkboxes, radios and links on `:focus-visible`.
+- Comment the why, and the pixel value next to rem values (`/* 16px */`), as
+  the existing files do.
+- Media queries use the two breakpoints `(width >= 48rem)` and
+  `(width >= 64rem)`, written out, because custom properties don't work in
+  media queries.
+
+## Commits and pull requests
+
+- Commits an agent makes for the maintainer: author and committer
+  `Manuel Seemann <265428+seemann@users.noreply.github.com>`, never the
+  agent's identity. Contributions from other people keep their own authors.
+- No agent attribution: no `Co-Authored-By` or `Assisted-by` trailers for
+  agents, no session links, no "Generated with …" lines, neither in commits
+  nor in pull request descriptions. Human co-authors are fine. CI checks
+  the commits and the description of every pull request for the standard
+  trailers, footers and session links.
+- Branch names without a tool prefix such as `claude/`.
+- Commit messages, pull request titles and descriptions in English.
+- `master` is protected: pull requests only, squash merge only, CI must pass.
+  The pull request title becomes the commit message, so make it a clear
+  sentence in the imperative ("Add dialog styles").
+
+## Recipes
+
+### Style a new element
+
+1. Add the rules to the matching file in `src/css/`, or create a new file and
+   import it in `src/index.css` with `layer(princss)`.
+2. Show the element in its section of `index.html`, inside a
+   `.demo-example-preview`. Its code block is filled from that HTML by the
+   script in `index.html`, so don't write the code twice. Demo-only styles
+   go in `demo/demo.css`, never in `src/`.
+3. Update the matching item under "Elements" in `README.md`; it uses the same
+   sentences as the demo section intro.
+4. Check light and dark mode, a narrow screen (375px) and Chrome, Firefox and
+   Safari. Ask the maintainer to check a real iPhone when you change form
+   controls.
+
+### Add or change a custom property
+
+1. Define it in `src/css/variables.css` with a comment.
+2. Add it to the table under "Colors" or "Other custom properties" in
+   `README.md`.
+3. For a color: check the contrast in both modes (4.5:1 for text).
+
+### Prepare a release
+
+1. Bump `version` in `package.json` and `package-lock.json` in a pull
+   request (semver: new elements or properties are minor, fixes are patch).
+2. After the merge, ask the maintainer to run `npm publish` and push the tag
+   `v<version>`. The tag triggers `.github/workflows/release.yml`.
+
+## Done means
+
+- `npm run lint`, `npm run build:css` and `npm run build` pass.
+- Demo (`index.html`) and `README.md` show the change.
+- `AGENTS.md` and `docs/context/` still match the code.
