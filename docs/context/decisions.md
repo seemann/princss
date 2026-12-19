@@ -1,0 +1,91 @@
+# Decisions
+
+Why princss works the way it does. The rules themselves are in
+[AGENTS.md](../../AGENTS.md); this file explains them. Entries are in the
+order they were made, newest last. When a decision changes, edit its entry
+and say what it replaced.
+
+## Plain CSS without transformation (#1)
+
+**Why:** princss is meant to stay small and simple, and so is its tooling.
+Vite only bundles the imports and minifies. With its default target the
+minifier rewrites modern CSS, e.g. `light-dark()` into a custom property hack
+and `:dir()` into `:lang()`, so both Vite configs set `cssTarget: 'esnext'`.
+Browserslist, `@custom-media` and other PostCSS steps are left out on
+purpose.
+**Trade-off:** Older browsers get no fallbacks. Breakpoints are written out
+in every media query instead of being named once.
+
+## Everything in the cascade layer `princss` (#1)
+
+**Why:** Styles outside a layer always win over layered ones, whatever their
+selector or load order. Users can override princss without fighting
+specificity.
+
+## Colors with `light-dark()` (#1)
+
+**Why:** Light and dark mode follow the system setting with one line per
+color, and `color-scheme` forces one scheme on any element. Browser support
+for `light-dark()` was judged good enough.
+**Trade-off:** Browsers without `light-dark()` get no colors from princss.
+
+## No rules that only repeat browser defaults
+
+**Why:** Every rule should have a visible effect, so the file stays small and
+each line can be explained. Values that users may want to change are custom
+properties instead.
+
+## Published as `@seemann/princss` (#3)
+
+**Why:** npm refused the unscoped name `princss` as too similar to the
+existing package `precss`.
+
+## Both `princss.css` and `princss.min.css` in the package (#1)
+
+**Why:** Using princss should be as common and simple as possible: a
+readable file for reading and importing, a minified one for linking from a
+CDN or downloading. The tag workflow attaches both to the GitHub release.
+
+## Demo on its own subdomain (#2)
+
+**Why:** The maintainer's GitHub user site has a custom domain, so project
+pages would have appeared under it. The demo got its own subdomain,
+`princss.manuelseemann.de`, instead.
+
+## LF line endings for all files (#4)
+
+**Why:** A build on Windows wrote CRLF line endings into the output.
+`.gitattributes` checks out every text file with LF.
+
+## Fields show focus on `:focus`, buttons on `:focus-visible` (#6)
+
+**Why:** Browsers disagree whether a click on a date field or a select counts
+as keyboard use, so `:focus-visible` showed the ring in some browsers and
+not in others. All fields now behave the same. Buttons, checkboxes, radios
+and links keep `:focus-visible`.
+
+## Select arrow from `::picker-icon` and `clip-path` (#6)
+
+**Why:** `appearance: base-select` lets the arrow be styled with plain CSS in
+Chrome and Safari. Firefox doesn't support it yet and keeps its native
+arrow.
+**Trade-off:** Firefox ignores `line-height` and `padding-inline-end` on the
+native arrow, so it looks smaller there.
+
+## Checkboxes and radios at `1.25em` (#6)
+
+**Why:** Browsers draw them at about 13px, which is fiddly to hit. `1.25em`
+grows them with the text.
+
+## Releases: version bump by pull request, publishing by the maintainer (#1)
+
+**Why:** `npm publish` and tags need the maintainer's npm account and can't
+be taken back once people install a version. Agents prepare the version
+bump; the maintainer publishes and pushes the tag.
+
+## No agent attribution in commits and pull requests
+
+**Why:** `AGENTS.md` in the repository shows that agents help with this
+project. The maintainer reviews and is responsible for every commit an agent
+helps with, so attribution per commit adds nothing.
+**Trade-off:** You can't see which commits an agent helped with.
