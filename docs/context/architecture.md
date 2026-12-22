@@ -42,10 +42,9 @@ the sections and controls. It also holds `favicon.svg`,
 `apple-touch-icon.png` and `og.png`, the image for link previews. The two PNG
 files are rendered from the drawings by hand, not by the build.
 
-The "Strike midnight" button shows the page without princss: the script
-toggles a class, and `demo/demo.css` puts `all: revert` on the page text and
-the examples. New demo-only elements inside a section need an exception in
-that rule.
+The "Strike midnight" button shows the examples without princss: the script
+toggles a class, and `demo/demo.css` puts `all: revert` on everything inside
+`.demo-example-preview`. The rest of the page keeps its look.
 
 ## CI and release
 
