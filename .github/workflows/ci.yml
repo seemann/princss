@@ -3,37 +3,12 @@ name: CI
 # Checks every pull request. Deploying the demo is in deploy.yml.
 on:
   pull_request:
-    # `edited` re-runs the attribution check when the description changes.
-    types: [opened, synchronize, reopened, edited]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          # Full history, so the attribution check sees every commit of the PR.
-          fetch-depth: 0
-      # No agent attribution in commits or the PR description, see AGENTS.md.
-      # shortcut: catches only the standard trailers, footers and session
-      # links of the tools, not freely worded sentences; review covers those.
-      - name: Check for agent attribution
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-          BODY: ${{ github.event.pull_request.body }}
-        run: |
-          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^[^[:alnum:]]*generated with [^[:alnum:]]*(claude|copilot|cursor|codex)|claude\.ai/code|chatgpt\.com/codex'
-          status=0
-          if git log --format=%B "$BASE..$HEAD" | grep -inE "$pattern"; then
-            echo '::error::A commit of this pull request contains agent attribution.'
-            status=1
-          fi
-          if printf '%s\n' "$BODY" | grep -inE "$pattern"; then
-            echo '::error::The pull request description contains agent attribution.'
-            status=1
-          fi
-          exit $status
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

@@ -41,9 +41,8 @@ are written once. `public/` holds the sample images.
 
 ## CI and release
 
-- `.github/workflows/ci.yml`: on every pull request: checks the commits and
-  the description for agent attribution, then `npm ci`, lint, `build:css`,
-  `build`. Its job `build` is the required status check for `master`.
+- `.github/workflows/ci.yml`: on every pull request: `npm ci`, lint,
+  `build:css`, `build`. Its job `build` is the required status check for `master`.
 - `.github/workflows/deploy.yml`: on every push to `master`: builds `site/`
   and deploys it to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, checks that
