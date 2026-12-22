@@ -52,8 +52,29 @@ html {
   text-decoration: none;
 }
 
-.demo-logo span {
-  font-size: 1.5rem;
+/* Icons: the outline is the text color, the fills are darker in dark mode so
+ * the light outline stays visible. */
+.demo-icon {
+  --icon-blue: light-dark(#D6EAF8, #45657D);
+  --icon-gold: light-dark(#F5B83D, #A8741A);
+  --icon-paper: light-dark(#FFF2F6, #5C4752);
+  --icon-pink: light-dark(#ED82A6, #BF406A);
+  --icon-red: #BF406A;
+  --icon-violet: light-dark(#AF86EA, #7A43B1);
+
+  block-size: 1.3em;
+  fill: none;
+  inline-size: 1.3em;
+  margin-inline-end: 0.2em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  vertical-align: -0.3em;
+}
+
+.demo-logo .demo-icon {
+  margin-inline-end: 0;
 }
 
 .demo-header-link {
