@@ -106,3 +106,12 @@ system. Quotes come from the public domain (Grimm, Andersen, Perrault), so
 names from films stay out. Only the frame of the page follows the drawings;
 the examples show princss unchanged, so the demo promises nothing the package
 doesn't have.
+
+## axe checks the demo in CI
+
+**Why:** The contrast rule (4.5:1) had no automatic check, so a changed color
+could break it unnoticed. The demo shows every element, so checking it
+covers the package. The test uses the installed Chrome, which GitHub's
+runners have too, so nobody has to download a browser.
+**Trade-off:** Only Chrome is checked, in whatever version is installed. axe
+doesn't see everything: hover and focus styles still need a look by hand.
