@@ -422,9 +422,9 @@ html {
 
 /* Midnight
  *
- * The button in the corner takes princss away from the page text and the
- * examples: `all: revert` goes back to the browser's own styles. The frame of
- * the demo stays. This block comes last, so it wins over the rules above.
+ * The button in the corner takes princss away from the examples: `all: revert`
+ * goes back to the browser's own styles. The rest of the page stays. This
+ * block comes last, so it wins over the rules above.
  */
 .demo-midnight {
   background-color: var(--color-secondary);
@@ -453,7 +453,7 @@ html {
   padding-block-end: 5rem;
 }
 
-.demo-is-midnight :is(.demo-hero-text, .demo-section) {
+.demo-is-midnight .demo-example-preview {
   accent-color: auto;
   color: canvastext;
   font: initial;
@@ -462,13 +462,7 @@ html {
   overflow-x: auto;
 }
 
-.demo-is-midnight :is(.demo-example-code, .demo-swatches) {
-  color: var(--color-text);
-  font-family: var(--font-body);
-  line-height: var(--line-height);
-}
-
-.demo-is-midnight :is(.demo-hero-text, .demo-section) :not(.demo-example, .demo-example-preview, .demo-example-code, .demo-example-code *, .demo-swatches, .demo-swatches *, .demo-icon, .demo-icon *) {
+.demo-is-midnight .demo-example-preview * {
   &,
   &::backdrop,
   &::file-selector-button,
