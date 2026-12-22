@@ -1,4 +1,4 @@
-# 👸 princss
+# 👑 princss
 
 A small and simple CSS starting point so you can feel like a princess.
 

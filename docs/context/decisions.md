@@ -97,3 +97,12 @@ helps with, so attribution per commit adds nothing.
 deploy steps. `deploy.yml` runs only on pushes to `master`.
 **Trade-off:** Deploy runs neither lint nor `build:css`. It relies on
 `master` changing only through pull requests with green CI.
+
+## The demo is drawn like a fairy tale
+
+**Why:** The texts already played with fairy tales. Drawings in one style
+(dark outline, flat colors) replace the emojis, which look different on every
+system. Quotes come from the public domain (Grimm, Andersen, Perrault), so
+names from films stay out. Only the frame of the page follows the drawings;
+the examples show princss unchanged, so the demo promises nothing the package
+doesn't have.
