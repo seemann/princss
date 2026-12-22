@@ -1,14 +1,13 @@
 /* Base */
 
 /**
- * The base font-size is set at 100%, which keeps the user's browser setting.
+ * The root font size stays untouched, which keeps the user's browser setting.
  * So 1rem = 16px by default and grows when the user picks a larger font.
  * `accent-color` colors checkboxes, radios, ranges and progress bars.
  */
 html {
   accent-color: var(--color-primary);
   box-sizing: border-box;
-  font-size: 100%;
 
   /* Keep mobile browsers from enlarging text on their own, e.g. when an
    * iPhone is turned sideways. Safari only knows the prefixed property. */
@@ -22,9 +21,12 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--font-size);
-  font-weight: 400;
   line-height: var(--line-height);
   margin: 0;
+
+  /* Break words that are wider than their container, like long URLs, instead
+   * of letting them stick out of the page. */
+  overflow-wrap: break-word;
 }
 
 *,
@@ -77,10 +79,12 @@ dialog::backdrop {
   background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
 
-/* Horizontal rule */
+/* Horizontal rule
+ *
+ * Drawn as a border: high contrast mode replaces background colors.
+ */
 hr {
-  background-color: var(--color-text);
-  block-size: 1px;
   border: 0;
+  border-block-start: 1px solid var(--color-text);
   margin-block: 0 var(--space); /* 16px */
 }

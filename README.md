@@ -112,10 +112,21 @@ force one. Each color is a custom property with `light-dark()`:
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes.
 
-To force one scheme, set `color-scheme` on `:root` or on any element:
+To force one scheme for the whole page, set `color-scheme` on `:root`:
 
 ```css
 :root {
+  color-scheme: dark;
+}
+```
+
+A single section also needs its own background and text color, because it
+inherits the text color of the page:
+
+```css
+.dark-section {
+  background-color: var(--color-bg);
+  color: var(--color-text);
   color-scheme: dark;
 }
 ```

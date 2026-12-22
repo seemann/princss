@@ -1,8 +1,10 @@
 /* Variables
  *
  * Colors use `light-dark()`, so they follow the user's system setting by
- * default. Set `color-scheme: light` or `color-scheme: dark` on `:root`
- * (or any element) to force one scheme.
+ * default. Set `color-scheme: light` or `color-scheme: dark` on `:root` to
+ * force one scheme. Any other element also needs `background-color:
+ * var(--color-bg)` and `color: var(--color-text)`, because it inherits the
+ * text color of the page.
  */
 
 :root {

@@ -23,7 +23,10 @@ button,
   padding-inline: var(--space); /* 16px */
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+
+  /* Browsers keep submit and reset inputs on one line, so long ones would
+   * stick out of the page. */
+  white-space: normal;
 }
 
 /**

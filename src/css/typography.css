@@ -104,6 +104,11 @@ mark {
   color: var(--color-on-secondary);
 }
 
+/* The link color is unreadable on the secondary color. */
+mark a {
+  color: inherit;
+}
+
 /**
  * Prevent `sub` and `sup` elements from affecting the line height.
  */
@@ -228,10 +233,12 @@ dl {
   margin-block-end: 0;
 }
 
+/* Bullets and numbers sit in the padding. With less room, numbers from "10."
+ * on would be cut off at the edge of the page. */
 ul,
 ol,
 menu {
-  padding-inline-start: var(--space); /* 16px */
+  padding-inline-start: calc(var(--space) * 2); /* 32px */
 }
 
 dt {
@@ -239,5 +246,5 @@ dt {
 }
 
 dd {
-  margin-inline-start: var(--space);
+  margin-inline-start: calc(var(--space) * 2); /* 32px, like the lists */
 }

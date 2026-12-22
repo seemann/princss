@@ -25,8 +25,9 @@ specificity.
 ## Colors with `light-dark()` (#1)
 
 **Why:** Light and dark mode follow the system setting with one line per
-color, and `color-scheme` forces one scheme on any element. Browser support
-for `light-dark()` was judged good enough.
+color, and `color-scheme` on `:root` forces one scheme. A single element also
+needs its own background and text color. Browser support for `light-dark()`
+was judged good enough.
 **Trade-off:** Browsers without `light-dark()` get no colors from princss.
 
 ## No rules that only repeat browser defaults

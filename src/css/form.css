@@ -44,7 +44,6 @@ fieldset {
 
 /* Legend */
 legend {
-  display: block;
   font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* like h4 */
   font-weight: bold;
   margin-block-end: var(--space); /* 16px */
@@ -68,6 +67,12 @@ progress,
 meter {
   display: block;
   inline-size: 100%;
+}
+
+/* File inputs have a fixed width of their own, which can be wider than a
+ * narrow container. */
+[type='file'] {
+  max-inline-size: 100%;
 }
 
 /* Fields
@@ -173,12 +178,20 @@ select {
     block-size: 0.55em;
     clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
     content: '';
+    flex-shrink: 0;
     inline-size: 0.75em;
     margin: 0;
     margin-inline-start: var(--space); /* 16px */
 
     /* Safari pads the icon and moves it up by default. */
     padding: 0;
+  }
+
+  /* High contrast mode replaces background colors, except system colors. */
+  @media (forced-colors: active) {
+    select::picker-icon {
+      background-color: canvastext;
+    }
   }
 }
 
@@ -226,7 +239,6 @@ label:has(> :disabled) {
   cursor: inherit;
   flex: none;
   inline-size: 1.25em;
-  margin: 0;
 }
 
 /* Disabled

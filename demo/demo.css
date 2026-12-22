@@ -287,6 +287,8 @@ html {
 }
 
 .demo-example-code pre {
+  background-color: transparent;
+  border: 0;
   border-radius: 0;
   margin: 0;
   max-block-size: 24rem;
@@ -330,11 +332,6 @@ html {
   border-block-start: 1px solid var(--demo-border);
   font-size: 0.875rem;
   padding-block: 2rem;
-}
-
-.demo-example-code pre {
-  background-color: transparent;
-  border: 0;
 }
 
 /* The install command is a code block like any other, just more compact.

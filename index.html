@@ -580,15 +580,15 @@
 
       // Remember the chosen color scheme.
       try {
+        document.querySelector('.demo-theme').addEventListener('change', (event) => {
+          applyThemeColor(event.target.value);
+          localStorage.setItem('theme', event.target.value);
+        });
         const saved = localStorage.getItem('theme');
         if (saved) {
           document.getElementById(`theme-${saved}`).checked = true;
           applyThemeColor(saved);
         }
-        document.querySelector('.demo-theme').addEventListener('change', (event) => {
-          applyThemeColor(event.target.value);
-          localStorage.setItem('theme', event.target.value);
-        });
       } catch {
         // No storage (e.g. private mode): the switch still works, it just isn't remembered.
       }
