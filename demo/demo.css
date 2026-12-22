@@ -1,9 +1,19 @@
-/* Demo page styles. Not part of princss. */
+/* Demo page styles. Not part of princss.
+ *
+ * The frame of the page follows the drawings: flat colors, round corners and
+ * no outline on what you can use (buttons, theme switch, install command).
+ * Areas like the boxes around the examples get a fine pink line, so they don't
+ * compete with the examples. Those show princss as it is.
+ *
+ * Borders that should not show are transparent instead of removed: high
+ * contrast mode draws them, because it replaces the background colors.
+ */
 
 :root {
   --demo-surface: color-mix(in srgb, var(--color-text) 5%, var(--color-bg));
-  --demo-border: color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
   --demo-header-height: 3.5rem;
+  --demo-line: 1px solid color-mix(in srgb, var(--color-primary) 40%, var(--color-bg));
+  --demo-radius: 0.75rem;
 }
 
 /* Theme switch: pure CSS via :has(), remembered by a few lines of JS.
@@ -28,7 +38,7 @@ html {
 .demo-header {
   backdrop-filter: blur(8px);
   background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-block-end: 1px solid var(--demo-border);
+  border-block-end: var(--demo-line);
   inset-block-start: 0;
   position: sticky;
   z-index: 10;
@@ -52,8 +62,38 @@ html {
   text-decoration: none;
 }
 
-.demo-logo span {
-  font-size: 1.5rem;
+/* Registered as colors, so light-dark() is resolved on the page. Safari would
+ * otherwise resolve it inside icons.svg, which is always light. */
+@property --icon-blue { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-gold { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-pink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-red { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-violet { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
+/* Icons: the outline is the text color, the fills are darker in dark mode so
+ * the light outline stays visible. */
+.demo-icon {
+  --icon-blue: light-dark(#D6EAF8, #45657D);
+  --icon-gold: light-dark(#F5B83D, #A8741A);
+  --icon-paper: light-dark(#FFF2F6, #5C4752);
+  --icon-pink: light-dark(#ED82A6, #BF406A);
+  --icon-red: #BF406A;
+  --icon-violet: light-dark(#AF86EA, #7A43B1);
+
+  block-size: 1.3em;
+  fill: none;
+  inline-size: 1.3em;
+  margin-inline-end: 0.2em;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  vertical-align: -0.3em;
+}
+
+.demo-logo .demo-icon {
+  margin-inline-end: 0;
 }
 
 .demo-header-link {
@@ -61,15 +101,15 @@ html {
   font-weight: normal;
 }
 
-/* Segmented control for the theme */
+/* Segmented control for the theme: half circle, sun and moon */
 .demo-theme {
   background-color: var(--demo-surface);
-  border: 1px solid var(--demo-border);
+  border: 1px solid transparent;
   border-radius: 100vmax;
   display: flex;
   gap: 2px;
   margin: 0;
-  padding: 3px;
+  padding: 2px;
 }
 
 .demo-theme label {
@@ -77,11 +117,13 @@ html {
   border-radius: 100vmax;
   cursor: pointer;
   display: flex;
-  font-size: 0.875rem;
-  line-height: 1;
   margin: 0;
-  padding: 0.375rem 0.75rem;
+  padding: 0.25rem 0.625rem;
   position: relative;
+}
+
+.demo-theme .demo-icon {
+  margin: 0;
 }
 
 .demo-theme label:hover {
@@ -97,9 +139,16 @@ html {
   position: absolute;
 }
 
+/* Strong enough to stand out from the track, light enough for the icons. */
 .demo-theme label:has(:checked) {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 70%, var(--color-bg));
+}
+
+/* High contrast mode replaces the background, so mark the choice differently. */
+@media (forced-colors: active) {
+  .demo-theme label:has(:checked) {
+    outline: 2px solid;
+  }
 }
 
 .demo-theme label:has(:focus-visible) {
@@ -110,7 +159,7 @@ html {
 /* Hero: a flat band, lightly tinted with the brand color */
 .demo-hero {
   background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
-  border-block-end: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-bg));
+  border-block-end: var(--demo-line);
   padding-block: 3.5rem;
 }
 
@@ -126,9 +175,8 @@ html {
   }
 }
 
-.demo-hero-emoji {
-  font-size: clamp(4.5rem, 14vw, 9rem);
-  line-height: 1;
+.demo-hero-image {
+  inline-size: clamp(9rem, 28vw, 18rem);
 }
 
 .demo-hero h1 {
@@ -154,13 +202,13 @@ html {
 
 .demo-hero-actions .button {
   background-color: var(--color-primary);
+  border: 1px solid transparent;
   color: var(--color-on-primary);
 }
 
 .demo-hero-actions .button:hover,
 .demo-hero-actions .button:focus-visible {
-  background-color: var(--color-bg);
-  color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
 }
 
 .demo-hero-actions pre {
@@ -212,7 +260,7 @@ html {
   }
 
   .demo-nav a {
-    border: 1px solid var(--demo-border);
+    border: var(--demo-line);
     border-radius: 100vmax;
     white-space: nowrap;
   }
@@ -220,7 +268,7 @@ html {
 
 @media (width >= 64rem) {
   .demo-nav ul {
-    border-inline-start: 1px solid var(--demo-border);
+    border-inline-start: var(--demo-line);
     inset-block-start: calc(var(--demo-header-height) + 2rem);
     position: sticky;
   }
@@ -258,8 +306,8 @@ html {
 
 /* Example: live preview with its HTML */
 .demo-example {
-  border: 1px solid var(--demo-border);
-  border-radius: 0.75rem;
+  border: var(--demo-line);
+  border-radius: var(--demo-radius);
   margin-block-end: var(--space);
   overflow: hidden;
 }
@@ -274,7 +322,7 @@ html {
 
 .demo-example-code {
   background-color: var(--demo-surface);
-  border-block-start: 1px solid var(--demo-border);
+  border-block-start: var(--demo-line);
   margin: 0;
 }
 
@@ -303,15 +351,15 @@ html {
 }
 
 .demo-swatch {
-  border: 1px solid var(--demo-border);
-  border-radius: 0.75rem;
+  border: var(--demo-line);
+  border-radius: var(--demo-radius);
   overflow: hidden;
 }
 
 .demo-swatch::before {
   background-color: var(--swatch);
   block-size: 4rem;
-  border-block-end: 1px solid var(--demo-border);
+  border-block-end: var(--demo-line);
   content: '';
   display: block;
 }
@@ -329,7 +377,7 @@ html {
 
 /* Footer */
 .demo-footer {
-  border-block-start: 1px solid var(--demo-border);
+  border-block-start: var(--demo-line);
   font-size: 0.875rem;
   padding-block: 2rem;
 }
@@ -341,13 +389,19 @@ html {
   padding-block: 0.5rem;
 }
 
+.demo-hero pre,
+.demo-section > pre {
+  border: var(--demo-line);
+  border-radius: var(--demo-radius);
+}
+
+.demo-hero pre {
+  border: 1px solid transparent;
+}
+
 @media (width < 48rem) {
   .demo-header .layout {
     gap: 0.75rem;
-  }
-
-  .demo-theme label {
-    padding-inline: 0.5rem;
   }
 }
 
@@ -364,4 +418,63 @@ html {
   inset-inline-start: 0.5rem;
   position: fixed;
   z-index: 20;
+}
+
+/* Midnight
+ *
+ * The button in the corner takes princss away from the page text and the
+ * examples: `all: revert` goes back to the browser's own styles. The frame of
+ * the demo stays. This block comes last, so it wins over the rules above.
+ */
+.demo-midnight {
+  background-color: var(--color-secondary);
+  border: 1px solid transparent;
+  color: var(--color-on-secondary);
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  margin: 0;
+  position: fixed;
+  z-index: 10;
+}
+
+.demo-midnight:hover,
+.demo-midnight:focus-visible {
+  background-color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+}
+
+/* The button is violet in both modes, so its icon keeps the light mode colors. */
+.demo-midnight .demo-icon {
+  color-scheme: light;
+  stroke: #303841;
+}
+
+/* Room for the button, so it never covers the end of the footer. */
+.demo-footer {
+  padding-block-end: 5rem;
+}
+
+.demo-is-midnight :is(.demo-hero-text, .demo-section) {
+  accent-color: auto;
+  color: canvastext;
+  font: initial;
+
+  /* Long code lines no longer scroll on their own. */
+  overflow-x: auto;
+}
+
+.demo-is-midnight :is(.demo-example-code, .demo-swatches) {
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+}
+
+.demo-is-midnight :is(.demo-hero-text, .demo-section) :not(.demo-example, .demo-example-preview, .demo-example-code, .demo-example-code *, .demo-swatches, .demo-swatches *, .demo-icon, .demo-icon *) {
+  &,
+  &::backdrop,
+  &::file-selector-button,
+  &::placeholder,
+  &::-webkit-date-and-time-value,
+  &::-webkit-datetime-edit-fields-wrapper {
+    all: revert;
+  }
 }

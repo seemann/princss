@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- Snow White: the magic mirror -->
+  <rect width="1600" height="900" fill="#FBE4EC"/>
+  <circle cx="800" cy="430" r="320" fill="#FFF2F6"/>
+  <ellipse cx="800" cy="735" rx="230" ry="26" fill="#F2C4D4"/>
+  <g fill="#ED82A6">
+    <path d="M330 220 l10 30 30 10 -30 10 -10 30 -10 -30 -30 -10 30 -10z"/>
+    <path d="M1270 300 l8 24 24 8 -24 8 -8 24 -8 -24 -24 -8 24 -8z"/>
+    <circle cx="1240" cy="640" r="9"/><circle cx="380" cy="600" r="7"/><circle cx="1180" cy="170" r="6"/>
+  </g>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M730 640 L700 724 L900 724 L870 640 Z" fill="#7A43B1"/>
+    <ellipse cx="800" cy="420" rx="200" ry="250" fill="#AF86EA"/>
+    <ellipse cx="800" cy="420" rx="156" ry="204" fill="#D6EAF8"/>
+    <path d="M702 400 C708 330 740 280 786 258" fill="none" stroke="#FFF" stroke-width="16"/>
+    <path d="M740 410 q18 -20 36 0 M824 410 q18 -20 36 0" fill="none"/>
+    <path d="M752 486 C780 516 820 516 848 486" fill="none"/>
+    <path d="M716 462 h20 M864 462 h20" stroke="#ED82A6" stroke-width="16"/>
+    <path d="M736 184 L722 104 L764 136 L800 84 L836 136 L878 104 L864 184 Z" fill="#F5B83D"/>
+    <circle cx="800" cy="156" r="9" fill="#BF406A" stroke="none"/>
+    <circle cx="600" cy="420" r="16" fill="#F5B83D"/>
+    <circle cx="1000" cy="420" r="16" fill="#F5B83D"/>
+  </g>
+</svg>

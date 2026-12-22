@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="400 20 800 800">
+  <!-- The castle in the page header. The circle holds the
+       whole drawing, so the dark outlines stay visible in dark mode. -->
+  <circle cx="800" cy="420" r="390" fill="#FFF2F6"/>
+  <ellipse cx="800" cy="735" rx="200" ry="22" fill="#D9C6F5"/>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="590" y="400" width="110" height="320" fill="#AF86EA"/>
+    <rect x="900" y="400" width="110" height="320" fill="#AF86EA"/>
+    <path d="M570 402 L645 240 L720 402 Z" fill="#BF406A"/>
+    <path d="M880 402 L955 240 L1030 402 Z" fill="#BF406A"/>
+    <rect x="730" y="300" width="140" height="300" fill="#AF86EA"/>
+    <path d="M800 110 V60"/>
+    <path d="M800 62 L852 80 L800 98 Z" fill="#F5B83D"/>
+    <path d="M706 302 L800 110 L894 302 Z" fill="#BF406A"/>
+    <path d="M680 720 V500 h40 v34 h40 v-34 h80 v34 h40 v-34 h40 V720 Z" fill="#D9C6F5"/>
+    <path d="M746 720 V640 C746 570 854 570 854 640 V720 Z" fill="#7A43B1"/>
+    <circle cx="832" cy="668" r="7" fill="#F5B83D" stroke="none"/>
+    <path d="M778 420 V384 C778 354 822 354 822 384 V420 Z" fill="#F5B83D"/>
+    <path d="M628 500 V472 C628 448 662 448 662 472 V500 Z" fill="#303841"/>
+    <path d="M938 500 V472 C938 448 972 448 972 472 V500 Z" fill="#303841"/>
+    <path d="M560 720 H1040"/>
+  </g>
+</svg>

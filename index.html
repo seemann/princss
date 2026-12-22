@@ -6,6 +6,18 @@
     <meta name="description" content="A small and simple CSS starting point so you can feel like a princess.">
     <meta name="theme-color" content="#FFF2F6" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#221D21" media="(prefers-color-scheme: dark)">
+    <!-- Link previews need absolute URLs. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://princss.manuelseemann.de/">
+    <meta property="og:title" content="princss · a small and simple CSS starting point">
+    <meta property="og:description" content="Plain CSS for plain HTML, so you can feel like a princess. No build step and no classes needed for most elements.">
+    <meta property="og:image" content="https://princss.manuelseemann.de/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A drawn castle next to the name princss and the command npm install @seemann/princss.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="stylesheet" href="./src/index.css">
     <link rel="stylesheet" href="./demo/demo.css">
     <title>princss · a small and simple CSS starting point</title>
@@ -15,21 +27,21 @@
 
     <header class="demo-header">
       <div class="layout">
-        <a class="demo-logo" href="#top"><span aria-hidden="true">👸</span> princss</a>
+        <a class="demo-logo" href="#top"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> princss</a>
         <a class="demo-header-link" href="https://github.com/seemann/princss">GitHub</a>
         <fieldset class="demo-theme">
           <legend class="visually-hidden">Color scheme</legend>
-          <label><input type="radio" name="theme" id="theme-auto" value="auto" checked> Auto</label>
-          <label><input type="radio" name="theme" id="theme-light" value="light"> Light</label>
-          <label><input type="radio" name="theme" id="theme-dark" value="dark"> Dark</label>
+          <label title="Auto"><input type="radio" name="theme" id="theme-auto" value="auto" checked><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#auto"/></svg><span class="visually-hidden">Auto</span></label>
+          <label title="Light"><input type="radio" name="theme" id="theme-light" value="light"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#sun"/></svg><span class="visually-hidden">Light</span></label>
+          <label title="Dark"><input type="radio" name="theme" id="theme-dark" value="dark"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#moon"/></svg><span class="visually-hidden">Dark</span></label>
         </fieldset>
       </div>
     </header>
 
     <section class="demo-hero" id="top" aria-labelledby="hero-title">
       <div class="layout">
-        <div class="demo-hero-emoji" aria-hidden="true">👑</div>
-        <div>
+        <img class="demo-hero-image" src="./castle.svg" alt="" width="800" height="800">
+        <div class="demo-hero-text">
           <h1 id="hero-title">princss</h1>
           <p>A small and simple CSS starting point so you can feel like a princess. Plain CSS, no build step and no classes needed for most elements. Light and dark mode, right-to-left support and visible keyboard focus are included.</p>
           <div class="demo-hero-actions">
@@ -43,35 +55,37 @@
     <div class="layout demo-page">
       <nav class="demo-nav" aria-label="Contents">
         <ul>
-          <li><a href="#start"><span aria-hidden="true">🚀</span> Getting started</a></li>
-          <li><a href="#colors"><span aria-hidden="true">🎨</span> Colors</a></li>
-          <li><a href="#typography"><span aria-hidden="true">✍️</span> Typography</a></li>
-          <li><a href="#button"><span aria-hidden="true">🔘</span> Button</a></li>
-          <li><a href="#dialog"><span aria-hidden="true">💬</span> Dialog</a></li>
-          <li><a href="#form"><span aria-hidden="true">📝</span> Form</a></li>
-          <li><a href="#table"><span aria-hidden="true">📊</span> Table</a></li>
-          <li><a href="#media"><span aria-hidden="true">🖼️</span> Media</a></li>
-          <li><a href="#layout"><span aria-hidden="true">📐</span> Layout</a></li>
-          <li><a href="#utilities"><span aria-hidden="true">🧰</span> Utilities</a></li>
+          <li><a href="#start"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#wand"/></svg> Getting started</a></li>
+          <li><a href="#colors"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#apple"/></svg> Colors</a></li>
+          <li><a href="#typography"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#feather"/></svg> Typography</a></li>
+          <li><a href="#button"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</a></li>
+          <li><a href="#dialog"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#mirror"/></svg> Dialog</a></li>
+          <li><a href="#form"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#letter"/></svg> Form</a></li>
+          <li><a href="#table"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</a></li>
+          <li><a href="#media"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</a></li>
+          <li><a href="#layout"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#tower"/></svg> Layout</a></li>
+          <li><a href="#utilities"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#key"/></svg> Utilities</a></li>
         </ul>
       </nav>
 
       <main id="content">
       <section id="start" class="demo-section">
-        <h2><span aria-hidden="true">🚀</span> Getting started</h2>
-        <p>Add one stylesheet and your plain HTML is ready for the ball. No classes needed for most elements.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#wand"/></svg> Getting started</h2>
+        <p>Add one stylesheet and your plain HTML is ready for the ball. Most elements need no class.</p>
+        <p>Curious what princss does for you? Press “Strike midnight” in the corner to see this page in the browser’s own styles.</p>
 
         <h3>From a CDN</h3>
-        <p>Link it in the <code>head</code> of your page, no install needed:</p>
+        <p>Link the file in the <code>head</code> of your page, no install needed:</p>
         <pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css"&gt;</code></pre>
+        <p><code>@1</code> gets the latest 1.x version.</p>
 
         <h3>With npm</h3>
         <pre tabindex="0"><code>npm install @seemann/princss</code></pre>
-        <p>Then import it in your CSS if you use a bundler such as Vite:</p>
+        <p>With a bundler such as Vite, import it in your CSS:</p>
         <pre tabindex="0"><code>@import "@seemann/princss";</code></pre>
 
         <h3>As a download</h3>
-        <p>Every <a href="https://github.com/seemann/princss/releases">release</a> has <code>princss.css</code> and <code>princss.min.css</code> attached.</p>
+        <p>Get <code>princss.css</code> to read and edit, or the smaller <code>princss.min.css</code>, from the <a href="https://github.com/seemann/princss/releases/latest">latest release</a>.</p>
 
         <h3>Make it yours</h3>
         <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>
@@ -80,13 +94,16 @@
   --font-body: Georgia, serif;
   --radius-button: 0;
 }</code></pre>
-        <p>All of princss sits in the cascade layer <code>princss</code>, so your own styles always win, whatever their selector or load order. If you use cascade layers yourself, name princss first:</p>
+        <p>The README lists all <a href="https://github.com/seemann/princss#colors">colors</a> and <a href="https://github.com/seemann/princss#other-custom-properties">other custom properties</a>.</p>
+
+        <h3>Add your own styles</h3>
+        <p>All of princss sits in the cascade layer <code>princss</code>. Your own styles outside a layer always win, whatever their selector or load order. If you use layers yourself, set the order before any stylesheet loads, with princss first:</p>
         <pre tabindex="0"><code>@layer princss, app;</code></pre>
       </section>
 
       <section id="colors" class="demo-section">
-        <h2><span aria-hidden="true">🎨</span> Colors</h2>
-        <p>Colors follow the system setting. Set <code>color-scheme: light</code> or <code>dark</code> to force one. Try the switch at the top.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#apple"/></svg> Colors</h2>
+        <p>Light and dark mode follow the system setting. To force one, set <code>color-scheme: light</code> or <code>dark</code> on <code>:root</code>. The switch at the top shows both.</p>
         <div class="demo-swatches">
           <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-secondary)"><code>--color-secondary</code></div>
@@ -96,10 +113,10 @@
       </section>
 
       <section id="typography" class="demo-section">
-        <h2><span aria-hidden="true">✍️</span> Typography</h2>
-        <p>Headings, text, quotes, code, lists and details need no class.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#feather"/></svg> Typography</h2>
+        <p>Headings, text, quotes, code, lists and details need no class. Headings scale with <code>--font-size</code>, and lines of text end at <code>--measure</code>, about 65 characters.</p>
 
-        <h3>Headlines</h3>
+        <h3>Headings</h3>
         <div class="demo-example">
           <div class="demo-example-preview">
             <h1>Heading 1</h1>
@@ -117,16 +134,17 @@
           <div class="demo-example-preview">
             <p>Once upon a time there was a stylesheet that was <strong>small</strong>, <em>simple</em> and had <a href="#">beautiful links</a>.</p>
             <blockquote>
-              <p>Mirror, mirror on the wall, who is the fairest of them all?</p>
+              <p>Today I bake, tomorrow brew, the next I’ll have the young Queen’s child.</p>
+              <p>— <cite>Rumpelstiltskin</cite></p>
             </blockquote>
             <hr>
-            <pre tabindex="0">Once upon a time,
-    in a land far away …</pre>
+            <pre tabindex="0">Rapunzel, Rapunzel,
+    let down your hair to me.</pre>
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
         </div>
 
-        <h3>Inline</h3>
+        <h3>Inline elements</h3>
         <div class="demo-example">
           <div class="demo-example-preview">
             <p>
@@ -143,8 +161,8 @@
         <div class="demo-example">
           <div class="demo-example-preview">
             <details>
-              <summary>What did the frog ask for?</summary>
-              <p>A seat at the table, a bite from the golden plate and a kiss.</p>
+              <summary>Did she really kiss the frog?</summary>
+              <p>No. In the Grimms’ version she threw him against the wall. It worked, too.</p>
             </details>
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
@@ -154,26 +172,26 @@
         <div class="demo-example">
           <div class="demo-example-preview">
             <ul>
-              <li>Glass slippers
+              <li>Cake for grandmother</li>
+              <li>Wine for grandmother</li>
+              <li>Excuses for being late
                 <ul>
-                  <li>The left one</li>
-                  <li>The right one</li>
-                  <li>A spare, just in case</li>
+                  <li>The flowers</li>
+                  <li>The scenery</li>
+                  <li>A very polite wolf</li>
                 </ul>
               </li>
-              <li>A gown</li>
-              <li>A pumpkin</li>
             </ul>
 
             <ol>
-              <li>Kiss the frog
+              <li>Spin straw into gold
                 <ol>
-                  <li>Find the frog</li>
-                  <li>Close your eyes</li>
-                  <li>Hope for the best</li>
+                  <li>Find a little man</li>
+                  <li>Read the small print</li>
+                  <li>Guess his name</li>
                 </ol>
               </li>
-              <li>Marry the prince</li>
+              <li>Marry the king</li>
               <li>Live happily ever after</li>
             </ol>
 
@@ -194,8 +212,8 @@
       </section>
 
       <section id="button" class="demo-section">
-        <h2><span aria-hidden="true">🔘</span> Button</h2>
-        <p>Buttons, submit and reset inputs and file inputs need no class. Reset buttons use the secondary color. Add <code>.button</code> to a link to make it look the same.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
+        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Reset buttons use the secondary color. To make a link look like a button, add <code>.button</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button>Button</button>
@@ -210,8 +228,8 @@
       </section>
 
       <section id="dialog" class="demo-section">
-        <h2><span aria-hidden="true">💬</span> Dialog</h2>
-        <p>Dialogs and popovers need no class and use the page colors.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#mirror"/></svg> Dialog</h2>
+        <p>Dialogs and popovers need no class and use the page colors. The buttons below open them without JavaScript.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button command="show-modal" commandfor="invitation">Open the invitation</button>
@@ -235,8 +253,8 @@
       </section>
 
       <section id="form" class="demo-section">
-        <h2><span aria-hidden="true">📝</span> Form</h2>
-        <p>Form controls need no class. Text fields and selects share one look. Put checkboxes and radios inside their label.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#letter"/></svg> Form</h2>
+        <p>Text fields, selects and textareas share one look and fill the available width. Put checkboxes and radios inside their label, so both line up.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <fieldset>
@@ -268,23 +286,23 @@
               </p>
 
               <p>
-                <label for="range">Magic power</label>
+                <label for="range">Mattresses on top of the pea</label>
                 <input id="range" name="range" type="range"/>
               </p>
 
               <p>
-                <label for="password">Secret spell</label>
-                <input id="password" name="password" type="password"/>
+                <label for="password">Your name, please</label>
+                <input id="password" name="password" placeholder="Not Rumpelstiltskin" type="password"/>
               </p>
 
               <p>
                 <label for="placeholder">Prince</label>
-                <input id="placeholder" name="placeholder" placeholder="Charming" type="text"/>
+                <input id="placeholder" name="placeholder" placeholder="Formerly a frog" type="text"/>
               </p>
 
               <p>
                 <label for="disabled">Sleeping (disabled)</label>
-                <input id="disabled" name="disabled" placeholder="Disabled" type="text" disabled/>
+                <input id="disabled" name="disabled" placeholder="Back in 100 years" type="text" disabled/>
               </p>
             </fieldset>
           </div>
@@ -328,7 +346,7 @@
                   <option>Cinderella</option>
                   <option selected>Snow White</option>
                   <option>Rapunzel</option>
-                  <option>Ariel</option>
+                  <option>The Little Mermaid</option>
                 </select>
               </p>
 
@@ -422,45 +440,45 @@
       </section>
 
       <section id="table" class="demo-section">
-        <h2><span aria-hidden="true">📊</span> Table</h2>
-        <p>Tables need no class. Wrap wide ones in <code>.table-scroll</code>.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</h2>
+        <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
-            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="places-caption">
               <table>
-                <caption id="schedule-caption">Royal schedule</caption>
+                <caption id="places-caption">Places to stay</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Princess</th>
-                    <th scope="col">Castle</th>
-                    <th scope="col">Event</th>
-                    <th scope="col" class="text-end">Guests</th>
+                    <th scope="col">Place</th>
+                    <th scope="col">Host</th>
+                    <th scope="col">Review</th>
+                    <th scope="col" class="text-end">Stars</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Cinderella</th>
-                    <td>Glass Palace</td>
-                    <td>Midnight ball</td>
-                    <td class="text-end">250</td>
+                    <th scope="row">Gingerbread house</th>
+                    <td>A witch</td>
+                    <td>Tasty walls, pushy host</td>
+                    <td class="text-end">1</td>
                   </tr>
                   <tr>
-                    <th scope="row">Snow White</th>
-                    <td>Forest Cottage</td>
-                    <td>Apple tasting</td>
-                    <td class="text-end">7</td>
+                    <th scope="row">Tower</th>
+                    <td>An enchantress</td>
+                    <td>Great view, no stairs</td>
+                    <td class="text-end">2</td>
                   </tr>
                   <tr>
-                    <th scope="row">Rapunzel</th>
-                    <td>Tall Tower</td>
-                    <td>Hair care workshop</td>
-                    <td class="text-end">12</td>
+                    <th scope="row">Forest cottage</th>
+                    <td>Seven dwarfs</td>
+                    <td>Tiny beds, very tidy</td>
+                    <td class="text-end">5</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <th scope="row" colspan="3">Total</th>
-                    <td class="text-end">269</td>
+                    <th scope="row" colspan="3">Average</th>
+                    <td class="text-end">2.7</td>
                   </tr>
                 </tfoot>
               </table>
@@ -473,8 +491,8 @@
       </section>
 
       <section id="media" class="demo-section">
-        <h2><span aria-hidden="true">🖼️</span> Media</h2>
-        <p>Images, videos, canvas and SVG never grow wider than their container.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</h2>
+        <p>Images, videos, canvas and SVG never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <figure>
@@ -489,22 +507,34 @@
       </section>
 
       <section id="layout" class="demo-section">
-        <h2><span aria-hidden="true">📐</span> Layout</h2>
-        <p><code>.layout</code> centers the page. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide. Styles are mobile first, with two breakpoints: <code>@media (width &gt;= 48rem)</code> and <code>@media (width &gt;= 64rem)</code>.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#tower"/></svg> Layout</h2>
+        <p><code>.layout</code> centers the page and limits its width. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide, without a media query. For your own media queries, use the same breakpoints as princss: <code>(width &gt;= 48rem)</code> and <code>(width &gt;= 64rem)</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <div class="grid">
               <figure>
                 <img src="./cinderella.svg" alt="A glass slipper in front of a clock" width="1600" height="900">
-                <figcaption>Cinderella</figcaption>
+                <figcaption><strong>Cinderella</strong><br>Left the ball early. Left a shoe, too.</figcaption>
               </figure>
               <figure>
                 <img src="./snow-white.svg" alt="An apple with one bite" width="1600" height="900">
-                <figcaption>Snow White</figcaption>
+                <figcaption><strong>Snow White</strong><br>One bite. One star.</figcaption>
               </figure>
               <figure>
                 <img src="./rapunzel.svg" alt="A tower with a long braid hanging from its window" width="1600" height="900">
-                <figcaption>Rapunzel</figcaption>
+                <figcaption><strong>Rapunzel</strong><br>No door, no stairs, great hair.</figcaption>
+              </figure>
+              <figure>
+                <img src="./frog.svg" alt="A frog with a crown next to a golden ball" width="1600" height="900">
+                <figcaption><strong>The Frog King</strong><br>Would like a word about that promise.</figcaption>
+              </figure>
+              <figure>
+                <img src="./mirror.svg" alt="A smiling mirror with a crown" width="1600" height="900">
+                <figcaption><strong>The magic mirror</strong><br>Honest to a fault.</figcaption>
+              </figure>
+              <figure>
+                <img src="./gingerbread.svg" alt="A small house of gingerbread and icing" width="1600" height="900">
+                <figcaption><strong>Hansel and Gretel</strong><br>Nibble, nibble, gnaw.</figcaption>
               </figure>
             </div>
 
@@ -515,8 +545,8 @@
       </section>
 
       <section id="utilities" class="demo-section">
-        <h2><span aria-hidden="true">🧰</span> Utilities</h2>
-        <p>A few helpers for alignment, overflow and accessibility.</p>
+        <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#key"/></svg> Utilities</h2>
+        <p>A few helper classes for alignment, overflow and accessibility.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <h3>Text alignment</h3>
@@ -533,7 +563,7 @@
 
             <p>
               <button>
-                <span aria-hidden="true">👑</span><span class="visually-hidden">Crown the princess</span>
+                <span aria-hidden="true">×</span><span class="visually-hidden">Close the book</span>
               </button>
               The button has a label for screen readers only, set with <code>.visually-hidden</code>.
             </p>
@@ -546,8 +576,10 @@
       </main>
     </div>
 
+    <button class="demo-midnight" type="button"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#clock"/></svg> <span>Strike midnight</span></button>
+
     <footer class="demo-footer">
-      <div class="layout">Made with 👑 by <a href="https://github.com/seemann">Manuel Seemann</a> · <a href="https://github.com/seemann/princss">GitHub</a></div>
+      <div class="layout">A fairy tale by <a href="https://github.com/seemann">Manuel Seemann</a> · <a href="https://github.com/seemann/princss">GitHub</a></div>
     </footer>
 
     <script>
@@ -566,9 +598,20 @@
         }
         const name = document.createElement('span');
         name.className = 'visually-hidden';
-        name.textContent = ` for ${heading.textContent.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').trim()}`;
+        name.textContent = ` for ${heading.textContent.trim()}`;
         example.querySelector('.demo-example-code summary').append(name);
       }
+
+      // Strike midnight: turn princss off and on. The styles are in demo.css.
+      const midnight = document.querySelector('.demo-midnight');
+      midnight.addEventListener('click', () => {
+        // Everything changes its height, so keep what is on screen in place.
+        const inView = [...document.querySelectorAll('.demo-hero, .demo-section > h2, .demo-example')].find((el) => el.getBoundingClientRect().bottom > 100);
+        const top = inView?.getBoundingClientRect().top;
+        const isMidnight = document.documentElement.classList.toggle('demo-is-midnight');
+        midnight.querySelector('span').textContent = isMidnight ? 'Back to the ball' : 'Strike midnight';
+        if (inView) scrollBy({ top: inView.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
 
       // Let the browser bar follow the chosen scheme: "auto" keeps both media
       // variants, light or dark drops the media query from the matching tag.
