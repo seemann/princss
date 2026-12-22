@@ -168,7 +168,7 @@ A few helpers for alignment, overflow and accessibility:
 The demo page is `index.html`. Its own styles live in `demo/demo.css` and
 are not part of princss.
 
-Requirements: Node.js 22 (see `.nvmrc`). Install the dependencies first:
+Requirements: Node.js 26 (see `.nvmrc`). Install the dependencies first:
 
 ```shell
 npm install
