@@ -2,7 +2,7 @@
   <!-- The castle in the page header. The circle holds the
        whole drawing, so the dark outlines stay visible in dark mode. -->
   <circle cx="800" cy="420" r="390" fill="#FFF2F6"/>
-  <ellipse cx="800" cy="735" rx="220" ry="26" fill="#F2C4D4"/>
+  <ellipse cx="800" cy="735" rx="200" ry="22" fill="#D9C6F5"/>
   <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
     <rect x="590" y="400" width="110" height="320" fill="#AF86EA"/>
     <rect x="900" y="400" width="110" height="320" fill="#AF86EA"/>
