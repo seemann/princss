@@ -38,7 +38,9 @@ script at the end of `index.html` only remembers the choice and updates
 `theme-color`. The same script fills the code block of every
 `.demo-example` from the HTML in its `.demo-example-preview`, so examples
 are written once. `public/` holds the drawings and `icons.svg`, the icons of
-the sections and controls.
+the sections and controls. It also holds `favicon.svg`,
+`apple-touch-icon.png` and `og.png`, the image for link previews. The two PNG
+files are rendered from the drawings by hand, not by the build.
 
 The "Strike midnight" button shows the page without princss: the script
 toggles a class, and `demo/demo.css` puts `all: revert` on the page text and

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- The crown from icons.svg, a little larger and with a thicker outline for small sizes. -->
+  <style>
+    path { stroke: #303841; }
+    @media (prefers-color-scheme: dark) {
+      path { stroke: #E6E8EB; }
+    }
+  </style>
+  <path d="M7 41L3 13l12 10 9-17 9 17 12-10-4 28z" fill="#F5B83D" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="24" cy="31" r="4" fill="#BF406A"/>
+</svg>
