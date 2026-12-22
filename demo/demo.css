@@ -1,13 +1,15 @@
 /* Demo page styles. Not part of princss.
  *
- * The frame of the page (header, hero, navigation, boxes around the examples)
- * follows the drawings: a dark outline, flat colors and round corners. The
- * examples inside the boxes show princss as it is.
+ * The frame of the page follows the drawings: flat colors, round corners and
+ * a dark outline on what you can use (buttons, theme switch, install command).
+ * Areas like the boxes around the examples get a fine pink line, so they don't
+ * compete with the examples. Those show princss as it is.
  */
 
 :root {
   --demo-surface: color-mix(in srgb, var(--color-text) 5%, var(--color-bg));
   --demo-header-height: 3.5rem;
+  --demo-line: 1px solid color-mix(in srgb, var(--color-primary) 40%, var(--color-bg));
   --demo-outline: 2px solid var(--color-text);
   --demo-radius: 0.75rem;
 }
@@ -34,7 +36,7 @@ html {
 .demo-header {
   backdrop-filter: blur(8px);
   background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-block-end: var(--demo-outline);
+  border-block-end: var(--demo-line);
   inset-block-start: 0;
   position: sticky;
   z-index: 10;
@@ -137,7 +139,7 @@ html {
 /* Hero: a flat band, lightly tinted with the brand color */
 .demo-hero {
   background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
-  border-block-end: var(--demo-outline);
+  border-block-end: var(--demo-line);
   padding-block: 3.5rem;
 }
 
@@ -239,7 +241,7 @@ html {
   }
 
   .demo-nav a {
-    border: var(--demo-outline);
+    border: var(--demo-line);
     border-radius: 100vmax;
     white-space: nowrap;
   }
@@ -247,14 +249,14 @@ html {
 
 @media (width >= 64rem) {
   .demo-nav ul {
-    border-inline-start: var(--demo-outline);
+    border-inline-start: var(--demo-line);
     inset-block-start: calc(var(--demo-header-height) + 2rem);
     position: sticky;
   }
 
   .demo-nav a {
     border-radius: 0;
-    margin-inline-start: -2px;
+    margin-inline-start: -1px;
   }
 
   .demo-nav a:hover {
@@ -285,7 +287,7 @@ html {
 
 /* Example: live preview with its HTML */
 .demo-example {
-  border: var(--demo-outline);
+  border: var(--demo-line);
   border-radius: var(--demo-radius);
   margin-block-end: var(--space);
   overflow: hidden;
@@ -301,7 +303,7 @@ html {
 
 .demo-example-code {
   background-color: var(--demo-surface);
-  border-block-start: var(--demo-outline);
+  border-block-start: var(--demo-line);
   margin: 0;
 }
 
@@ -330,7 +332,7 @@ html {
 }
 
 .demo-swatch {
-  border: var(--demo-outline);
+  border: var(--demo-line);
   border-radius: var(--demo-radius);
   overflow: hidden;
 }
@@ -338,7 +340,7 @@ html {
 .demo-swatch::before {
   background-color: var(--swatch);
   block-size: 4rem;
-  border-block-end: var(--demo-outline);
+  border-block-end: var(--demo-line);
   content: '';
   display: block;
 }
@@ -356,7 +358,7 @@ html {
 
 /* Footer */
 .demo-footer {
-  border-block-start: var(--demo-outline);
+  border-block-start: var(--demo-line);
   font-size: 0.875rem;
   padding-block: 2rem;
 }
@@ -370,8 +372,12 @@ html {
 
 .demo-hero pre,
 .demo-section > pre {
-  border: var(--demo-outline);
+  border: var(--demo-line);
   border-radius: var(--demo-radius);
+}
+
+.demo-hero pre {
+  border: var(--demo-outline);
 }
 
 @media (width < 48rem) {
