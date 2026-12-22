@@ -62,6 +62,15 @@ html {
   text-decoration: none;
 }
 
+/* Registered as colors, so light-dark() is resolved on the page. Safari would
+ * otherwise resolve it inside icons.svg, which is always light. */
+@property --icon-blue { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-gold { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-pink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-red { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-violet { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
 /* Icons: the outline is the text color, the fills are darker in dark mode so
  * the light outline stays visible. */
 .demo-icon {
@@ -433,9 +442,10 @@ html {
   background-color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
 }
 
-/* The face would hide the light hands. */
+/* The button is violet in both modes, so its icon keeps the light mode colors. */
 .demo-midnight .demo-icon {
-  --icon-paper: transparent;
+  color-scheme: light;
+  stroke: #303841;
 }
 
 /* Room for the button, so it never covers the end of the footer. */
