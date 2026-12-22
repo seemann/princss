@@ -29,7 +29,7 @@
     <section class="demo-hero" id="top" aria-labelledby="hero-title">
       <div class="layout">
         <img class="demo-hero-image" src="./castle.svg" alt="" width="800" height="800">
-        <div>
+        <div class="demo-hero-text">
           <h1 id="hero-title">princss</h1>
           <p>A small and simple CSS starting point so you can feel like a princess. Plain CSS, no build step and no classes needed for most elements. Light and dark mode, right-to-left support and visible keyboard focus are included.</p>
           <div class="demo-hero-actions">
@@ -60,6 +60,7 @@
       <section id="start" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#wand"/></svg> Getting started</h2>
         <p>Add one stylesheet and your plain HTML is ready for the ball. No classes needed for most elements.</p>
+        <p>Every spell ends at midnight: the button in the corner turns princss off, so you see what the browser does on its own.</p>
 
         <h3>From a CDN</h3>
         <p>Link it in the <code>head</code> of your page, no install needed:</p>
@@ -546,6 +547,8 @@
       </main>
     </div>
 
+    <button class="demo-midnight" type="button"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#clock"/></svg> <span>Strike midnight</span></button>
+
     <footer class="demo-footer">
       <div class="layout">A fairy tale by <a href="https://github.com/seemann">Manuel Seemann</a> · <a href="https://github.com/seemann/princss">GitHub</a></div>
     </footer>
@@ -569,6 +572,17 @@
         name.textContent = ` for ${heading.textContent.trim()}`;
         example.querySelector('.demo-example-code summary').append(name);
       }
+
+      // Strike midnight: turn princss off and on. The styles are in demo.css.
+      const midnight = document.querySelector('.demo-midnight');
+      midnight.addEventListener('click', () => {
+        // Everything changes its height, so keep what is on screen in place.
+        const inView = [...document.querySelectorAll('.demo-hero, .demo-section > h2, .demo-example')].find((el) => el.getBoundingClientRect().bottom > 100);
+        const top = inView?.getBoundingClientRect().top;
+        const isMidnight = document.documentElement.classList.toggle('demo-is-midnight');
+        midnight.querySelector('span').textContent = isMidnight ? 'Back to the ball' : 'Strike midnight';
+        if (inView) scrollBy({ top: inView.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
 
       // Let the browser bar follow the chosen scheme: "auto" keeps both media
       // variants, light or dark drops the media query from the matching tag.
