@@ -54,4 +54,15 @@
     <circle cx="24" cy="24" r="19" fill="var(--icon-paper)"/>
     <path d="M24 24V11M24 24L18 14"/>
   </symbol>
+  <symbol id="auto" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="16" fill="var(--icon-paper)"/>
+    <path d="M24 8a16 16 0 0 1 0 32z" fill="currentcolor"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="9" fill="var(--icon-gold)"/>
+    <path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3 3M35 35l3 3M38 10l-3 3M13 35l-3 3"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 48 48">
+    <path d="M31 6a19 19 0 1 0 12 25A16 16 0 0 1 31 6z" fill="var(--icon-violet)"/>
+  </symbol>
 </svg>
