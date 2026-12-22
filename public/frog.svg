@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <!-- The Frog King: a frog with a crown and the golden ball -->
+  <rect width="1600" height="900" fill="#FBE4EC"/>
+  <circle cx="800" cy="430" r="320" fill="#FFF2F6"/>
+  <ellipse cx="800" cy="735" rx="230" ry="26" fill="#F2C4D4"/>
+  <g fill="#ED82A6">
+    <path d="M330 220 l10 30 30 10 -30 10 -10 30 -10 -30 -30 -10 30 -10z"/>
+    <path d="M1270 300 l8 24 24 8 -24 8 -8 24 -8 -24 -24 -8 24 -8z"/>
+    <circle cx="1240" cy="640" r="9"/><circle cx="380" cy="600" r="7"/><circle cx="1180" cy="170" r="6"/>
+  </g>
+  <g stroke="#303841" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M610 640 C520 610 500 700 560 724 L690 724 Z" fill="#6FA287"/>
+    <path d="M990 640 C1080 610 1100 700 1040 724 L910 724 Z" fill="#6FA287"/>
+    <path d="M640 480 C590 620 640 724 800 724 C960 724 1010 620 960 480 Z" fill="#8CBFA3"/>
+    <path d="M700 560 C690 660 730 700 800 700 C870 700 910 660 900 560 Z" fill="#E3F1E6" stroke="none"/>
+    <path d="M600 430 C600 340 690 320 800 320 C910 320 1000 340 1000 430 C1000 520 910 560 800 560 C690 560 600 520 600 430 Z" fill="#8CBFA3"/>
+    <circle cx="690" cy="335" r="52" fill="#8CBFA3"/>
+    <circle cx="910" cy="335" r="52" fill="#8CBFA3"/>
+    <circle cx="690" cy="332" r="28" fill="#FFF"/>
+    <circle cx="910" cy="332" r="28" fill="#FFF"/>
+    <circle cx="698" cy="336" r="10" fill="#303841"/>
+    <circle cx="902" cy="336" r="10" fill="#303841"/>
+    <path d="M690 460 C740 505 860 505 910 460" fill="none"/>
+    <path d="M650 440 h26 M924 440 h26" stroke="#ED82A6" stroke-width="16"/>
+    <path d="M740 300 L724 200 L768 240 L800 180 L832 240 L876 200 L860 300 Z" fill="#F5B83D"/>
+    <circle cx="800" cy="270" r="9" fill="#BF406A" stroke="none"/>
+    <path d="M690 724 v-40 M910 724 v-40" fill="none"/>
+    <circle cx="1090" cy="680" r="48" fill="#F5B83D"/>
+    <path d="M1066 664 C1072 650 1082 644 1094 642" fill="none" stroke="#FFF2F6" stroke-width="9"/>
+  </g>
+</svg>
