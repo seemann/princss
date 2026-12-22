@@ -9,12 +9,12 @@ See it all on the [demo page and styleguide](https://princss.manuelseemann.de/).
 
 ## Getting started
 
-Add one stylesheet and your plain HTML is ready for the ball. No classes
-needed for most elements.
+Add one stylesheet and your plain HTML is ready for the ball. Most elements
+need no class.
 
 ### From a CDN
 
-Link it in the `head` of your page, no install needed:
+Link the file in the `head` of your page, no install needed:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css">
@@ -30,7 +30,7 @@ Link it in the `head` of your page, no install needed:
 npm install @seemann/princss
 ```
 
-Then import it in your CSS if you use a bundler such as Vite:
+With a bundler such as Vite, import it in your CSS:
 
 ```css
 @import "@seemann/princss";
@@ -41,8 +41,8 @@ copy the file into your project.
 
 ### As a download
 
-Every [release](https://github.com/seemann/princss/releases) has
-`princss.css` and `princss.min.css` attached.
+Get `princss.css` to read and edit, or the smaller `princss.min.css`, from
+the [latest release](https://github.com/seemann/princss/releases/latest).
 
 ### Make it yours
 
@@ -57,16 +57,18 @@ are custom properties. Override them in your own CSS:
 }
 ```
 
-All of princss sits in the cascade layer `princss`, so your own styles always
-win, whatever their selector or load order. If you use cascade layers
-yourself, name princss first:
+All properties are listed under [Colors](#colors) and
+[Other custom properties](#other-custom-properties).
+
+### Add your own styles
+
+All of princss sits in the cascade layer `princss`. Your own styles outside a
+layer always win, whatever their selector or load order. If you use layers
+yourself, set the order before any stylesheet loads, with princss first:
 
 ```css
 @layer princss, app;
 ```
-
-All properties are listed under [Colors](#colors) and
-[Other custom properties](#other-custom-properties).
 
 ## Elements
 
@@ -74,19 +76,23 @@ princss styles plain HTML elements. Each part has its own section on the
 demo page:
 
 - [Typography](https://princss.manuelseemann.de/#typography): Headings,
-  text, quotes, code, lists and details need no class.
-- [Button](https://princss.manuelseemann.de/#button): Buttons, submit and
-  reset inputs and file inputs need no class. Reset buttons use the
-  secondary color. Add `.button` to a link to make it look the same.
+  text, quotes, code, lists and details need no class. Headings scale with
+  `--font-size`, and lines of text end at `--measure`, about 65 characters.
+- [Button](https://princss.manuelseemann.de/#button): Buttons share one
+  look, whether they are a `button`, an `input` or part of a file field.
+  Reset buttons use the secondary color. To make a link look like a button,
+  add `.button`.
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
-- [Form](https://princss.manuelseemann.de/#form): Form controls need no
-  class. Text fields and selects share one look. Put checkboxes and radios
-  inside their label.
-- [Table](https://princss.manuelseemann.de/#table): Tables need no class.
-  Wrap wide ones in `.table-scroll`.
+- [Form](https://princss.manuelseemann.de/#form): Text fields, selects
+  and textareas share one look and fill the available width. Put checkboxes
+  and radios inside their label, so both line up.
+- [Table](https://princss.manuelseemann.de/#table): Tables fill the
+  available width. Wrap wide ones in `.table-scroll`, so they scroll sideways
+  on small screens.
 - [Media](https://princss.manuelseemann.de/#media): Images, videos, canvas
-  and SVG never grow wider than their container.
+  and SVG never grow wider than their container. Set `width` and `height` on
+  images, so the page doesn't jump while they load.
 
 A checkbox inside its label:
 
@@ -96,12 +102,12 @@ A checkbox inside its label:
 
 ## Colors
 
-Colors follow the system setting. Set `color-scheme: light` or `dark` to
-force one. Each color is a custom property with `light-dark()`:
+Light and dark mode follow the system setting. Each color is a custom
+property with `light-dark()`:
 
 | Property               | Light     | Dark      | Used for                                   |
 | ---------------------- | --------- | --------- | ------------------------------------------ |
-| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus ring, fields, code   |
+| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus, checkboxes, code    |
 | `--color-secondary`    | `#7A43B1` | `#AF86EA` | `mark`, `blockquote`, `kbd`, reset buttons |
 | `--color-bg`           | `#FFF2F6` | `#221D21` | Page background                            |
 | `--color-text`         | `#303841` | `#E6E8EB` | Text, borders of fields and tables         |
@@ -149,9 +155,9 @@ inherits the text color of the page:
 
 ## Layout
 
-`.layout` centers the page. `.grid` fits as many columns as there is room
-for, each at least `--grid-min` wide (default `15rem`); set it on `:root`, a
-parent or the grid.
+`.layout` centers the page and limits its width. `.grid` fits as many columns
+as there is room for, each at least `--grid-min` wide, without a media query.
+Set `--grid-min` (default `15rem`) on `:root`, a parent or the grid.
 
 Styles are mobile first, with two breakpoints as plain range media queries
 in `rem`:
@@ -167,7 +173,7 @@ breakpoint, like `.grid`.
 
 ## Utilities
 
-A few helpers for alignment, overflow and accessibility:
+A few helper classes for alignment, overflow and accessibility:
 
 - `.text-start`, `.text-center`, `.text-end` align text.
 - `.truncate` cuts text off after one line with an ellipsis.

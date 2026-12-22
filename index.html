@@ -59,20 +59,21 @@
       <main id="content">
       <section id="start" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#wand"/></svg> Getting started</h2>
-        <p>Add one stylesheet and your plain HTML is ready for the ball. No classes needed for most elements.</p>
-        <p>Every spell ends at midnight: the button in the corner turns princss off, so you see what the browser does on its own.</p>
+        <p>Add one stylesheet and your plain HTML is ready for the ball. Most elements need no class.</p>
+        <p>Curious what princss does for you? Press “Strike midnight” in the corner to see this page in the browser’s own styles.</p>
 
         <h3>From a CDN</h3>
-        <p>Link it in the <code>head</code> of your page, no install needed:</p>
+        <p>Link the file in the <code>head</code> of your page, no install needed:</p>
         <pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css"&gt;</code></pre>
+        <p><code>@1</code> gets the latest 1.x version.</p>
 
         <h3>With npm</h3>
         <pre tabindex="0"><code>npm install @seemann/princss</code></pre>
-        <p>Then import it in your CSS if you use a bundler such as Vite:</p>
+        <p>With a bundler such as Vite, import it in your CSS:</p>
         <pre tabindex="0"><code>@import "@seemann/princss";</code></pre>
 
         <h3>As a download</h3>
-        <p>Every <a href="https://github.com/seemann/princss/releases">release</a> has <code>princss.css</code> and <code>princss.min.css</code> attached.</p>
+        <p>Get <code>princss.css</code> to read and edit, or the smaller <code>princss.min.css</code>, from the <a href="https://github.com/seemann/princss/releases/latest">latest release</a>.</p>
 
         <h3>Make it yours</h3>
         <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>
@@ -81,13 +82,16 @@
   --font-body: Georgia, serif;
   --radius-button: 0;
 }</code></pre>
-        <p>All of princss sits in the cascade layer <code>princss</code>, so your own styles always win, whatever their selector or load order. If you use cascade layers yourself, name princss first:</p>
+        <p>The README lists all <a href="https://github.com/seemann/princss#colors">colors</a> and <a href="https://github.com/seemann/princss#other-custom-properties">other custom properties</a>.</p>
+
+        <h3>Add your own styles</h3>
+        <p>All of princss sits in the cascade layer <code>princss</code>. Your own styles outside a layer always win, whatever their selector or load order. If you use layers yourself, set the order before any stylesheet loads, with princss first:</p>
         <pre tabindex="0"><code>@layer princss, app;</code></pre>
       </section>
 
       <section id="colors" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#apple"/></svg> Colors</h2>
-        <p>Colors follow the system setting. Set <code>color-scheme: light</code> or <code>dark</code> to force one. Try the switch at the top.</p>
+        <p>Light and dark mode follow the system setting. To force one, set <code>color-scheme: light</code> or <code>dark</code> on <code>:root</code>. The switch at the top shows both.</p>
         <div class="demo-swatches">
           <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-secondary)"><code>--color-secondary</code></div>
@@ -98,9 +102,9 @@
 
       <section id="typography" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#feather"/></svg> Typography</h2>
-        <p>Headings, text, quotes, code, lists and details need no class.</p>
+        <p>Headings, text, quotes, code, lists and details need no class. Headings scale with <code>--font-size</code>, and lines of text end at <code>--measure</code>, about 65 characters.</p>
 
-        <h3>Headlines</h3>
+        <h3>Headings</h3>
         <div class="demo-example">
           <div class="demo-example-preview">
             <h1>Heading 1</h1>
@@ -128,7 +132,7 @@
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
         </div>
 
-        <h3>Inline</h3>
+        <h3>Inline elements</h3>
         <div class="demo-example">
           <div class="demo-example-preview">
             <p>
@@ -197,7 +201,7 @@
 
       <section id="button" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
-        <p>Buttons, submit and reset inputs and file inputs need no class. Reset buttons use the secondary color. Add <code>.button</code> to a link to make it look the same.</p>
+        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Reset buttons use the secondary color. To make a link look like a button, add <code>.button</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button>Button</button>
@@ -213,7 +217,7 @@
 
       <section id="dialog" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#mirror"/></svg> Dialog</h2>
-        <p>Dialogs and popovers need no class and use the page colors.</p>
+        <p>Dialogs and popovers need no class and use the page colors. The buttons below open them without JavaScript.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button command="show-modal" commandfor="invitation">Open the invitation</button>
@@ -238,7 +242,7 @@
 
       <section id="form" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#letter"/></svg> Form</h2>
-        <p>Form controls need no class. Text fields and selects share one look. Put checkboxes and radios inside their label.</p>
+        <p>Text fields, selects and textareas share one look and fill the available width. Put checkboxes and radios inside their label, so both line up.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <fieldset>
@@ -425,7 +429,7 @@
 
       <section id="table" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</h2>
-        <p>Tables need no class. Wrap wide ones in <code>.table-scroll</code>.</p>
+        <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <div class="table-scroll" tabindex="0" role="region" aria-labelledby="places-caption">
@@ -476,7 +480,7 @@
 
       <section id="media" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</h2>
-        <p>Images, videos, canvas and SVG never grow wider than their container.</p>
+        <p>Images, videos, canvas and SVG never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <figure>
@@ -492,7 +496,7 @@
 
       <section id="layout" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#tower"/></svg> Layout</h2>
-        <p><code>.layout</code> centers the page. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide. Styles are mobile first, with two breakpoints: <code>@media (width &gt;= 48rem)</code> and <code>@media (width &gt;= 64rem)</code>.</p>
+        <p><code>.layout</code> centers the page and limits its width. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide, without a media query. For your own media queries, use the same breakpoints as princss: <code>(width &gt;= 48rem)</code> and <code>(width &gt;= 64rem)</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <div class="grid">
@@ -530,7 +534,7 @@
 
       <section id="utilities" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#key"/></svg> Utilities</h2>
-        <p>A few helpers for alignment, overflow and accessibility.</p>
+        <p>A few helper classes for alignment, overflow and accessibility.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <h3>Text alignment</h3>
