@@ -53,7 +53,7 @@ version: see `.nvmrc`. Install with `npm ci`.
 | Serve the built demo                       | `npm run preview`   |
 
 There are no automated tests. CI (`.github/workflows/ci.yml`) runs on every
-pull request: lint, `build:css` and `build`.
+pull request: the attribution check, lint, `build:css` and `build`.
 
 ## Rules for the code
 
@@ -94,7 +94,9 @@ property order and selector specificity order. Beyond that:
   agent's identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By` or `Assisted-by` trailers for
   agents, no session links, no "Generated with …" lines, neither in commits
-  nor in pull request descriptions. Human co-authors are fine.
+  nor in pull request descriptions. Human co-authors are fine. CI checks
+  the commits and the description of every pull request for the standard
+  trailers, footers and session links.
 - Branch names without a tool prefix such as `claude/`.
 - Commit messages, pull request titles and descriptions in English.
 - `master` is protected: pull requests only, squash merge only, CI must pass.
