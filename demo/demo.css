@@ -1,9 +1,15 @@
-/* Demo page styles. Not part of princss. */
+/* Demo page styles. Not part of princss.
+ *
+ * The frame of the page (header, hero, navigation, boxes around the examples)
+ * follows the drawings: a dark outline, flat colors and round corners. The
+ * examples inside the boxes show princss as it is.
+ */
 
 :root {
   --demo-surface: color-mix(in srgb, var(--color-text) 5%, var(--color-bg));
-  --demo-border: color-mix(in srgb, var(--color-text) 15%, var(--color-bg));
   --demo-header-height: 3.5rem;
+  --demo-outline: 2px solid var(--color-text);
+  --demo-radius: 0.75rem;
 }
 
 /* Theme switch: pure CSS via :has(), remembered by a few lines of JS.
@@ -28,7 +34,7 @@ html {
 .demo-header {
   backdrop-filter: blur(8px);
   background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-block-end: 1px solid var(--demo-border);
+  border-block-end: var(--demo-outline);
   inset-block-start: 0;
   position: sticky;
   z-index: 10;
@@ -85,7 +91,7 @@ html {
 /* Segmented control for the theme */
 .demo-theme {
   background-color: var(--demo-surface);
-  border: 1px solid var(--demo-border);
+  border: var(--demo-outline);
   border-radius: 100vmax;
   display: flex;
   gap: 2px;
@@ -131,7 +137,7 @@ html {
 /* Hero: a flat band, lightly tinted with the brand color */
 .demo-hero {
   background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
-  border-block-end: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-bg));
+  border-block-end: var(--demo-outline);
   padding-block: 3.5rem;
 }
 
@@ -174,6 +180,7 @@ html {
 
 .demo-hero-actions .button {
   background-color: var(--color-primary);
+  border: var(--demo-outline);
   color: var(--color-on-primary);
 }
 
@@ -232,7 +239,7 @@ html {
   }
 
   .demo-nav a {
-    border: 1px solid var(--demo-border);
+    border: var(--demo-outline);
     border-radius: 100vmax;
     white-space: nowrap;
   }
@@ -240,14 +247,14 @@ html {
 
 @media (width >= 64rem) {
   .demo-nav ul {
-    border-inline-start: 1px solid var(--demo-border);
+    border-inline-start: var(--demo-outline);
     inset-block-start: calc(var(--demo-header-height) + 2rem);
     position: sticky;
   }
 
   .demo-nav a {
     border-radius: 0;
-    margin-inline-start: -1px;
+    margin-inline-start: -2px;
   }
 
   .demo-nav a:hover {
@@ -278,8 +285,8 @@ html {
 
 /* Example: live preview with its HTML */
 .demo-example {
-  border: 1px solid var(--demo-border);
-  border-radius: 0.75rem;
+  border: var(--demo-outline);
+  border-radius: var(--demo-radius);
   margin-block-end: var(--space);
   overflow: hidden;
 }
@@ -294,7 +301,7 @@ html {
 
 .demo-example-code {
   background-color: var(--demo-surface);
-  border-block-start: 1px solid var(--demo-border);
+  border-block-start: var(--demo-outline);
   margin: 0;
 }
 
@@ -323,15 +330,15 @@ html {
 }
 
 .demo-swatch {
-  border: 1px solid var(--demo-border);
-  border-radius: 0.75rem;
+  border: var(--demo-outline);
+  border-radius: var(--demo-radius);
   overflow: hidden;
 }
 
 .demo-swatch::before {
   background-color: var(--swatch);
   block-size: 4rem;
-  border-block-end: 1px solid var(--demo-border);
+  border-block-end: var(--demo-outline);
   content: '';
   display: block;
 }
@@ -349,7 +356,7 @@ html {
 
 /* Footer */
 .demo-footer {
-  border-block-start: 1px solid var(--demo-border);
+  border-block-start: var(--demo-outline);
   font-size: 0.875rem;
   padding-block: 2rem;
 }
@@ -359,6 +366,12 @@ html {
 .demo-hero pre {
   background-color: var(--color-bg);
   padding-block: 0.5rem;
+}
+
+.demo-hero pre,
+.demo-section > pre {
+  border: var(--demo-outline);
+  border-radius: var(--demo-radius);
 }
 
 @media (width < 48rem) {
@@ -393,12 +406,20 @@ html {
  * the demo stays. This block comes last, so it wins over the rules above.
  */
 .demo-midnight {
-  box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+  background-color: var(--color-secondary);
+  border: var(--demo-outline);
+  color: var(--color-on-secondary);
   inset-block-end: 1rem;
   inset-inline-end: 1rem;
   margin: 0;
   position: fixed;
   z-index: 10;
+}
+
+.demo-midnight:hover,
+.demo-midnight:focus-visible {
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
 }
 
 /* The face would hide the light hands on hover. */
