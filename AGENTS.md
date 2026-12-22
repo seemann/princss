@@ -51,9 +51,11 @@ version: see `.nvmrc`. Install with `npm ci`.
 | Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
 | Build the demo into `site/`                | `npm run build`     |
 | Serve the built demo                       | `npm run preview`   |
+| Check the built demo with axe              | `npm test`          |
 
-There are no automated tests. CI (`.github/workflows/ci.yml`) runs on every
-pull request: lint, `build:css` and `build`.
+`npm test` needs an installed Chrome and a fresh `npm run build`. It is the
+only automated test. CI (`.github/workflows/ci.yml`) runs on every pull
+request: lint, `build:css`, `build` and the test.
 
 ## Rules for the code
 
@@ -133,6 +135,6 @@ property order and selector specificity order. Beyond that:
 
 ## Done means
 
-- `npm run lint`, `npm run build:css` and `npm run build` pass.
+- `npm run lint`, `npm run build:css`, `npm run build` and `npm test` pass.
 - Demo (`index.html`) and `README.md` show the change.
 - `AGENTS.md` and `docs/context/` still match the code.

@@ -50,7 +50,8 @@ that rule.
 ## CI and release
 
 - `.github/workflows/ci.yml`: on every pull request: `npm ci`, lint,
-  `build:css`, `build`. Its job `build` is the required status check for `master`.
+  `build:css`, `build` and `npm test` (`test/a11y.js`, axe on the built
+  demo in Chrome, light and dark). Its job `build` is the required status check for `master`.
 - `.github/workflows/deploy.yml`: on every push to `master`: builds `site/`
   and deploys it to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, checks that
