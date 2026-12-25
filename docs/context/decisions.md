@@ -21,6 +21,7 @@ in every media query instead of being named once.
 **Why:** Styles outside a layer always win over layered ones, whatever their
 selector or load order. Users can override princss without fighting
 specificity.
+**Exception:** `hidden`, see "`hidden` always hides" below.
 
 ## Colors with `light-dark()` (#1)
 
@@ -115,3 +116,14 @@ covers the package. The test uses the installed Chrome, which GitHub's
 runners have too, so nobody has to download a browser.
 **Trade-off:** Only Chrome is checked, in whatever version is installed. axe
 doesn't see everything: hover and focus styles still need a look by hand.
+
+## `hidden` always hides
+
+**Why:** Browsers hide `hidden` elements with a plain `display: none`, so
+every element princss gives a `display`, like buttons and fields, stayed
+visible. `!important` also covers a `display` set by the page itself, so the
+attribute can be relied on. Pico, missing.css, Bootstrap and Tailwind do the
+same.
+**Trade-off:** Inside a layer, `!important` beats styles outside of it. This
+is the only exception to "your own styles always win". To show an element,
+remove the attribute.

@@ -99,6 +99,7 @@
         <h3>Add your own styles</h3>
         <p>All of princss sits in the cascade layer <code>princss</code>. Your own styles outside a layer always win, whatever their selector or load order. If you use layers yourself, set the order before any stylesheet loads, with princss first:</p>
         <pre tabindex="0"><code>@layer princss, app;</code></pre>
+        <p>The one exception is the <code>hidden</code> attribute: it always hides an element, even if your own styles set <code>display</code>. To show the element, remove the attribute.</p>
       </section>
 
       <section id="colors" class="demo-section">
