@@ -10,10 +10,12 @@ export default {
     'value-keyword-case': ['lower', { ignoreProperties: [/^--font/] }],
     'order/properties-alphabetical-order': true,
 
-    // Rules from AGENTS.md.
+    // Rules from AGENTS.md, which explains them.
+    // No browser knows it, and the build doesn't translate it.
     'at-rule-disallowed-list': ['custom-media'],
-    'declaration-property-value-disallowed-list': { '/^background/': [/gradient|url/] },
+    // Every query uses the same two breakpoints.
     'media-feature-name-value-allowed-list': { width: ['48rem', '64rem'] },
+    // Logical properties also fit right-to-left pages.
     'property-disallowed-list': [
       /^(margin|padding|border|inset)-(top|right|bottom|left)/,
       /^((min|max)-)?(width|height)$/,

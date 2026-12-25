@@ -92,6 +92,12 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), 'none');
       });
 
+      test('the arrow of selects is not a background image', async () => {
+        const page = await openDemo();
+        const images = await page.locator('select').evaluateAll((selects) => selects.map((select) => getComputedStyle(select).backgroundImage));
+        assert.deepEqual(images.filter((image) => image !== 'none'), []);
+      });
+
       test('the demo shows every element and class princss styles', async () => {
         const page = await openDemo();
         const missing = await page.evaluate(() => {
