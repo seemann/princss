@@ -63,8 +63,8 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 - Every fixed bug gets a test that fails without the fix.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
-- Every element and class princss styles is in the demo, because the tests
-  check the demo.
+- Every element, class and input type princss styles is in an example of the
+  demo, because the tests check the demo.
 - `test/demo.js` runs in Chrome, Firefox and WebKit.
 - When something can't be tested automatically, like a real iPhone, the pull
   request says what to check by hand.

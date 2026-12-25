@@ -95,7 +95,7 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(images.filter((image) => image !== 'none'), []);
       });
 
-      test('the demo shows every element and class princss styles', async () => {
+      test('the examples show every element, class and input type princss styles', async () => {
         const page = await openDemo();
         const missing = await page.evaluate(() => {
           const selectors = [];
@@ -113,7 +113,15 @@ describe('demo', { concurrency: true }, () => {
           const names = selectors.flatMap((selector) => selector
             .replace(/\[[^\]]*\]|::?[\w-]+/g, '')
             .match(/\.?[a-z][\w-]*/g) ?? []);
-          return [...new Set(names)].filter((name) => !document.querySelector(name));
+          // Types inside `:not()` are left out on purpose. It can be nested once.
+          const types = selectors.flatMap((selector) => selector
+            .replace(/:not\([^()]*\)/g, '')
+            .replace(/:not\([^()]*\)/g, '')
+            .match(/\[type=[^\]]*\]/g) ?? []);
+          // These hold the page, so no example can contain them.
+          const page = ['html', 'body', '.layout'];
+          return [...new Set([...names, ...types])]
+            .filter((name) => !document.querySelector(page.includes(name) ? name : `.demo-example-preview ${name}`));
         });
         assert.deepEqual(missing, []);
       });
