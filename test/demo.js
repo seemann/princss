@@ -107,20 +107,6 @@ describe('demo', { concurrency: true }, () => {
         await page.mouse.down();
         assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
         await page.mouse.up();
-
-      });
-
-      test('links, focus ring and buttons follow a primary color set on a part of the page', async () => {
-        const page = await openDemo();
-        const colors = await page.locator('.demo-example-preview').first().evaluate((preview) => {
-          preview.style.setProperty('--color-primary', 'rgb(0, 0, 255)');
-          preview.innerHTML = '<a href="#">Link</a><button type="submit">Submit</button><input>';
-          const [link, button, input] = [...preview.children].map((node) => getComputedStyle(node));
-          const result = [link.color, button.backgroundColor];
-          preview.lastChild.focus();
-          return [...result, input.outlineColor];
-        });
-        assert.deepEqual(colors, Array(3).fill('rgb(0, 0, 255)'));
       });
 
       test('the arrow of selects is not a background image', async () => {

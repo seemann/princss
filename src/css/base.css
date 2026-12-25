@@ -51,13 +51,13 @@ body {
  * Show a clear focus ring for keyboard users only.
  */
 :focus-visible {
-  outline: 2px solid var(--color-focus, var(--color-primary));
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 /* Anchors */
 a {
-  color: var(--color-link, var(--color-primary));
+  color: var(--color-link);
 }
 
 a:focus-visible,
