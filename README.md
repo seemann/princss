@@ -93,8 +93,8 @@ demo page:
 - [Table](https://princss.manuelseemann.de/#table): Tables fill the
   available width. Wrap wide ones in `.table-scroll`, so they scroll sideways
   on small screens.
-- [Media](https://princss.manuelseemann.de/#media): Images, videos, canvas
-  and SVG never grow wider than their container. Set `width` and `height` on
+- [Media](https://princss.manuelseemann.de/#media): Images, videos, canvas,
+  SVG and iframes never grow wider than their container. Set `width` and `height` on
   images, so the page doesn't jump while they load.
 
 A checkbox inside its label:

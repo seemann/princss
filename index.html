@@ -138,6 +138,10 @@
               <p>Today I bake, tomorrow brew, the next I’ll have the young Queen’s child.</p>
               <p>— <cite>Rumpelstiltskin</cite></p>
             </blockquote>
+            <address>
+              Snow White, care of the seven dwarfs<br>
+              Over the hills, behind the seventh mountain
+            </address>
             <hr>
             <pre tabindex="0">Rapunzel, Rapunzel,
     let down your hair to me.</pre>
@@ -149,10 +153,11 @@
         <div class="demo-example">
           <div class="demo-example-preview">
             <p>
-              <small>small</small> · <strong>strong</strong> · <em>em</em> · <s>s</s> · <u>u</u> ·
+              <small>small</small> · <strong>strong</strong> · <b>b</b> · <em>em</em> · <s>s</s> · <u>u</u> ·
               <del>del</del> · <ins>ins</ins> · <mark>mark</mark> · <abbr title="Internationalization">abbr</abbr> ·
               <cite>cite</cite> · <q>q</q> · x<sub>sub</sub> · x<sup>sup</sup> · <time>20:00</time> ·
-              <kbd>Ctrl + S</kbd> · <code>code</code>
+              <kbd>Ctrl + S</kbd> · <code>code</code> · <samp>samp</samp> ·
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentcolor" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg> svg
             </p>
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
@@ -205,6 +210,12 @@
               <dt>Snow White</dt>
               <dd>Should have skipped the apple.</dd>
             </dl>
+
+            <menu>
+              <li><button type="button">Try the porridge</button></li>
+              <li><button type="button">Try the chair</button></li>
+              <li><button type="button">Try the bed</button></li>
+            </menu>
 
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
@@ -267,6 +278,11 @@
               </p>
 
               <p>
+                <label for="search">Search the forest</label>
+                <input id="search" name="search" type="search"/>
+              </p>
+
+              <p>
                 <label for="number">Number of dwarfs</label>
                 <input id="number" name="number" type="number"/>
               </p>
@@ -279,6 +295,26 @@
               <p>
                 <label for="date">Date of the ball</label>
                 <input id="date" name="date" type="date"/>
+              </p>
+
+              <p>
+                <label for="time">Be home by</label>
+                <input id="time" name="time" type="time"/>
+              </p>
+
+              <p>
+                <label for="datetime-local">Departure of the pumpkin coach</label>
+                <input id="datetime-local" name="datetime-local" type="datetime-local"/>
+              </p>
+
+              <p>
+                <label for="month">Month of the wedding</label>
+                <input id="month" name="month" type="month"/>
+              </p>
+
+              <p>
+                <label for="week">Week off for the dwarfs</label>
+                <input id="week" name="week" type="week"/>
               </p>
 
               <p>
@@ -498,13 +534,44 @@
 
       <section id="media" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</h2>
-        <p>Images, videos, canvas and SVG never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
+        <p>Images, videos, canvas, SVG and iframes never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <figure>
               <img src="./cinderella.svg" alt="A glass slipper in front of a clock at five to midnight" width="1600" height="900">
               <figcaption>Left behind on the stairs at midnight.</figcaption>
             </figure>
+            <div class="grid">
+              <figure>
+                <picture>
+                  <source srcset="./castle-night.svg" media="(width &lt; 48rem)" width="1600" height="900">
+                  <img src="./castle-day.svg" alt="A castle with three towers" width="1600" height="900">
+                </picture>
+                <figcaption><code>picture</code>: night falls on small screens.</figcaption>
+              </figure>
+              <figure>
+                <video src="./midnight.mp4" poster="./cinderella.svg" aria-label="The clock strikes midnight" width="960" height="540" controls muted playsinline preload="none"></video>
+                <figcaption><code>video</code>: five minutes to midnight, in a hurry.</figcaption>
+              </figure>
+              <figure>
+                <canvas id="sky" role="img" aria-label="Golden stars in a night sky" width="960" height="540"></canvas>
+                <script>
+                  const sky = document.getElementById('sky').getContext('2d');
+                  sky.fillStyle = '#303841';
+                  sky.fillRect(0, 0, 960, 540);
+                  sky.fillStyle = '#F5B83D';
+                  for (let i = 1; i <= 40; i++) {
+                    const size = 4 + (i % 3) * 4;
+                    sky.fillRect((i * i * 37) % 960, (i * 97) % 540, size, size);
+                  }
+                </script>
+                <figcaption><code>canvas</code>: the stars that fell as golden coins.</figcaption>
+              </figure>
+              <figure>
+                <iframe title="The magic mirror" srcdoc="&lt;body style='margin: 0'&gt;&lt;img src='./mirror.svg' alt='A smiling mirror with a crown' style='display: block; height: 100vh; object-fit: cover; width: 100%'&gt;" style="aspect-ratio: 16 / 9; block-size: auto; display: block" width="960"></iframe>
+                <figcaption><code>iframe</code>: another page behind the mirror.</figcaption>
+              </figure>
+            </div>
 
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
