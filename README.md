@@ -200,7 +200,7 @@ npm install
 | Build the demo into `site/`        | `npm run build`     |
 | Build `dist/princss(.min).css`     | `npm run build:css` |
 | Lint the CSS                       | `npm run lint`      |
-| Check the built demo with axe      | `npm test`          |
+| Check the built demo               | `npm test`          |
 
 Tooling:
 
@@ -210,7 +210,8 @@ Tooling:
 - [Stylelint](https://stylelint.io/) with `stylelint-config-standard` and
   alphabetical property order.
 - [axe](https://github.com/dequelabs/axe-core) checks the accessibility of
-  the built demo in light and dark mode, in your installed Chrome.
+  the built demo in light and dark mode, in your installed Chrome. The same
+  test makes sure the demo fits a 375px wide screen.
 
 ## License
 

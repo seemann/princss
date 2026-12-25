@@ -51,7 +51,7 @@ version: see `.nvmrc`. Install with `npm ci`.
 | Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
 | Build the demo into `site/`                | `npm run build`     |
 | Serve the built demo                       | `npm run preview`   |
-| Check the built demo with axe              | `npm test`          |
+| Check the built demo (axe, 375px width)    | `npm test`          |
 
 `npm test` needs an installed Chrome and a fresh `npm run build`. It is the
 only automated test. CI (`.github/workflows/ci.yml`) runs on every pull

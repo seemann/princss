@@ -127,3 +127,10 @@ same.
 **Trade-off:** Inside a layer, `!important` beats styles outside of it. This
 is the only exception to "your own styles always win". To show an element,
 remove the attribute.
+
+## The test checks the page width at 375px
+
+**Why:** Single elements, like date and file fields or hidden text in a wide
+table, have pushed the page wider than a phone more than once. Nobody noticed
+until they looked at a narrow screen.
+**Trade-off:** It only finds what the demo shows, and only in Chrome.
