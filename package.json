@@ -41,7 +41,7 @@
     "preview": "vite preview",
     "lint": "stylelint \"src/**/*.css\"",
     "lint:fix": "stylelint \"src/**/*.css\" --fix",
-    "test": "node test/a11y.js",
+    "test": "node --test",
     "prepack": "npm run build:css"
   },
   "devDependencies": {

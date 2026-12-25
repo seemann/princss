@@ -17,4 +17,6 @@ jobs:
       - run: npm run lint
       - run: npm run build:css
       - run: npm run build
+      # Chrome is already on the runner.
+      - run: npx playwright-core install --with-deps firefox webkit
       - run: npm test

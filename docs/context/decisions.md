@@ -112,10 +112,10 @@ doesn't have.
 
 **Why:** The contrast rule (4.5:1) had no automatic check, so a changed color
 could break it unnoticed. The demo shows every element, so checking it
-covers the package. The test uses the installed Chrome, which GitHub's
-runners have too, so nobody has to download a browser.
-**Trade-off:** Only Chrome is checked, in whatever version is installed. axe
-doesn't see everything: hover and focus styles still need a look by hand.
+covers the package. It started in Chrome only and now runs in three browsers,
+see "Fixed rules for tests" below.
+**Trade-off:** axe doesn't see everything: hover and focus colors still need a
+look by hand.
 
 ## `hidden` always hides
 
@@ -133,4 +133,14 @@ remove the attribute.
 **Why:** Single elements, like date and file fields or hidden text in a wide
 table, have pushed the page wider than a phone more than once. Nobody noticed
 until they looked at a narrow screen.
-**Trade-off:** It only finds what the demo shows, and only in Chrome.
+**Trade-off:** It only finds what the demo shows.
+
+## Fixed rules for tests
+
+**Why:** Whether a change got a test depended on what the agent found
+sensible at the time. The rules in `AGENTS.md` settle that, and exceptions are
+up to the maintainer. princss promises the same result in Chrome, Firefox and
+Safari, so the tests run in all three. They use `node --test`, which needs no
+dependency.
+**Trade-off:** CI downloads Firefox and WebKit on every run. WebKit on Linux is
+close to Safari, but not the same: a real iPhone still needs a check by hand.

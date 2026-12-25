@@ -49,9 +49,9 @@ toggles a class, and `demo/demo.css` puts `all: revert` on everything inside
 ## CI and release
 
 - `.github/workflows/ci.yml`: on every pull request: `npm ci`, lint,
-  `build:css`, `build` and `npm test` (`test/a11y.js`, axe on the built
-  demo in Chrome, light and dark, and its width on a 375px screen). Its job
-  `build` is the required status check for `master`.
+  `build:css`, `build` and `npm test` (`test/demo.js` opens the built
+  demo in Chrome, Firefox and WebKit, `test/package.js` reads the files in
+  `dist/`). Its job `build` is the required status check for `master`.
 - `.github/workflows/deploy.yml`: on every push to `master`: builds `site/`
   and deploys it to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, checks that
