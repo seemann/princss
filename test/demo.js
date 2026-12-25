@@ -89,6 +89,26 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), 'none');
       });
 
+      test('submit buttons are filled and `--color-button` colors a single button', async () => {
+        const page = await openDemo({ colorScheme: 'light' });
+        const style = (selector) => page.locator(`#button .demo-example-preview ${selector}`).evaluate((node) => {
+          const { backgroundColor, color } = getComputedStyle(node);
+          return { backgroundColor, color };
+        });
+        const [bg, primary, white, red] = ['rgb(255, 242, 246)', 'rgb(191, 64, 106)', 'rgb(255, 255, 255)', 'rgb(179, 38, 30)'];
+
+        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: bg, color: primary });
+        assert.deepEqual(await style('[type="submit"]'), { backgroundColor: primary, color: white });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
+        await page.hover('#button button[style]');
+        assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: white });
+
+        // Pressed, a button goes back to its normal look.
+        await page.mouse.down();
+        assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
+        await page.mouse.up();
+      });
+
       test('the arrow of selects is not a background image', async () => {
         const page = await openDemo();
         const images = await page.locator('select').evaluateAll((selects) => selects.map((select) => getComputedStyle(select).backgroundImage));

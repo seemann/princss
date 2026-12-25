@@ -2,6 +2,7 @@
  *
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
+ * The colors come from `--color-button` and `--color-on-button`.
  */
 
 button,
@@ -11,9 +12,9 @@ button,
 ::file-selector-button,
 .button {
   background-color: var(--color-bg);
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--color-button);
   border-radius: var(--radius-button);
-  color: var(--color-primary);
+  color: var(--color-button);
   cursor: pointer;
   display: inline-block;
   font-size: var(--font-size);
@@ -46,29 +47,26 @@ button,
   margin-inline-end: calc(var(--space) / 2); /* 8px */
 }
 
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:disabled),
+:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:active, :disabled),
 [type='file']:not(:disabled)::file-selector-button:hover {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-button);
+  color: var(--color-on-button);
 }
 
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):active:not(:disabled) {
-  background-color: var(--color-bg);
-  color: var(--color-primary);
+/* Submit is the main action of a form, so it is filled. A `button` without a
+ * `type` submits too, but stays outlined: often it is only a forgotten type. */
+[type='submit'] {
+  background-color: var(--color-button);
+  border-color: transparent;
+  color: var(--color-on-button);
+}
+
+[type='submit']:is(:hover, :focus-visible):not(:active, :disabled) {
+  background-color: color-mix(in srgb, var(--color-button) 80%, var(--color-text));
 }
 
 /* Reset clears the form, so it stands apart in the secondary color. */
 [type='reset'] {
-  border-color: var(--color-secondary);
-  color: var(--color-secondary);
-}
-
-[type='reset']:is(:hover, :focus-visible):not(:disabled) {
-  background-color: var(--color-secondary);
-  color: var(--color-on-secondary);
-}
-
-[type='reset']:active:not(:disabled) {
-  background-color: var(--color-bg);
-  color: var(--color-secondary);
+  --color-button: var(--color-secondary);
+  --color-on-button: var(--color-on-secondary);
 }

@@ -225,7 +225,7 @@
 
       <section id="button" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
-        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Reset buttons use the secondary color. To make a link look like a button, add <code>.button</code>.</p>
+        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Buttons with <code>type="submit"</code> are filled, reset buttons use the secondary color. Set <code>--color-button</code> on a button to give it its own color. To make a link look like a button, add <code>.button</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button>Button</button>
@@ -233,6 +233,7 @@
             <input type="submit" value="Submit">
             <input type="reset" value="Reset">
             <button disabled>Disabled</button>
+            <button style="--color-button: light-dark(#B3261E, #FF8B73)">Delete</button>
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>
         </div>
@@ -250,7 +251,7 @@
               <h3 id="invitation-title">You are invited</h3>
               <p>The king requests the pleasure of your company at the royal ball.</p>
               <form method="dialog">
-                <button value="accept">Accept</button>
+                <button type="submit" value="accept">Accept</button>
                 <button value="decline">Decline</button>
               </form>
             </dialog>

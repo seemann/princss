@@ -144,3 +144,21 @@ Safari, so the tests run in all three. They use `node --test`, which needs no
 dependency.
 **Trade-off:** CI downloads Firefox and WebKit on every run. WebKit on Linux is
 close to Safari, but not the same: a real iPhone still needs a check by hand.
+
+## Button variants without classes
+
+**Why:** An app needs a main button and a warning button. `.button-primary`
+and `.button-danger` would have been the start of a component library. HTML
+already tells submit and reset buttons apart, so submit is filled and reset
+uses the secondary color. HTML has no type for "delete", so princss only
+offers `--color-button` and leaves the class and the color to the page.
+**Trade-off:** Submit buttons on existing pages look different after the
+update. A `button` without a `type` submits too, but stays outlined.
+
+## Link, focus and button colors are defined on `:root`
+
+**Why:** All custom properties stand with a value in `variables.css`, so
+nobody overlooks them. Leaving these out and using
+`var(--color-link, var(--color-primary))` in the rules was tried and dropped.
+**Trade-off:** They keep the primary color of the page. A part of the page
+with its own `--color-primary` has to set them again.
