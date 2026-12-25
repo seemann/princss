@@ -220,11 +220,16 @@ select:is([multiple], [size]:not([size='1'])) {
  */
 
 label:has(> [type='checkbox'], > [type='radio']) {
-  align-items: center;
   cursor: pointer;
-  display: inline-flex;
-  gap: calc(var(--space) / 2); /* 8px */
+  display: inline-block;
   margin: 0;
+}
+
+/* Lined up with `vertical-align` instead of flexbox, which would put every
+ * link or bold word of the text in a column of its own. */
+label > :is([type='checkbox'], [type='radio']) {
+  margin-inline-end: calc(var(--space) / 4); /* 4px, plus the space before the text */
+  vertical-align: middle;
 }
 
 label:has(> :disabled) {
@@ -232,12 +237,11 @@ label:has(> :disabled) {
 }
 
 /* Browsers draw them at about 13px, which is fiddly to hit. 1.25em grows
- * with the text and stays square when a long label wraps. */
+ * with the text. */
 [type='checkbox'],
 [type='radio'] {
   block-size: 1.25em;
   cursor: inherit;
-  flex: none;
   inline-size: 1.25em;
 }
 

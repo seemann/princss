@@ -89,6 +89,14 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(displays, { closed: ['none', 'none'], open: ['flex', 'grid'] });
       });
 
+      test('the text of a checkbox label flows as one, with links and bold words in it', async () => {
+        const page = await openDemo({ viewport: { width: 375, height: 800 } });
+        // In a column of its own, the link would start on the first line and
+        // the bold words, too. In flowing text they come one line later.
+        const [link, bold] = await page.locator('label:has(#checkbox1) :is(a, strong)').evaluateAll((elements) => elements.map((element) => element.getClientRects()[0].top));
+        assert.ok(bold > link, `link at ${link}, bold words at ${bold}`);
+      });
+
       test('a click shows the focus ring on fields, but not on buttons', async () => {
         const page = await openDemo();
         const outline = async (selector) => {
