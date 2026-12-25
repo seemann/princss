@@ -104,8 +104,8 @@ mark {
   color: var(--color-on-secondary);
 }
 
-/* The link color is unreadable on the secondary color. */
-mark a {
+/* The link color is too weak on these backgrounds. */
+:is(code, kbd, mark, pre) a {
   color: inherit;
 }
 
@@ -144,7 +144,6 @@ kbd,
 pre,
 samp {
   font-family: var(--font-mono);
-  font-size: 1em;
 }
 
 /**

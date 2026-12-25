@@ -216,6 +216,11 @@ select:is([multiple], [size]:not([size='1'])) {
  *
  * <label><input type="checkbox"> Remember me</label>
  *
+ * Flexbox puts every link or bold word in the text in a column of its own.
+ * A `span` around the whole text keeps it together:
+ *
+ * <label><input type="checkbox"> <span>I accept the <a>terms</a></span></label>
+ *
  * The check color comes from `accent-color` (see base.css).
  */
 

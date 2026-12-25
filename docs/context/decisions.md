@@ -162,3 +162,11 @@ nobody overlooks them. Leaving these out and using
 `var(--color-link, var(--color-primary))` in the rules was tried and dropped.
 **Trade-off:** They keep the primary color of the page. A part of the page
 with its own `--color-primary` has to set them again.
+
+## Checkbox labels stay a flexbox
+
+**Why:** Flexbox lines up the box and the text with simple CSS and keeps
+long text next to the box. Aligning the box inline with `vertical-align` and
+margins was tried and dropped as too complicated.
+**Trade-off:** A link or bold word in the text becomes a column of its own,
+unless the whole text is wrapped in a `span`. The README and the demo say so.

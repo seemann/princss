@@ -8,9 +8,14 @@ img,
 picture,
 video,
 canvas {
-  block-size: auto;
   display: block;
   max-inline-size: 100%;
+}
+
+/* Keeps the aspect ratio when the width shrinks. Without a `width`, a
+ * `height` of its own stays, e.g. for a logo. */
+:is(img, video)[width] {
+  block-size: auto;
 }
 
 /* SVGs stay inline, so icons can sit in text and buttons. */
