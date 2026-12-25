@@ -81,6 +81,7 @@ demo page:
 - [Typography](https://princss.manuelseemann.de/#typography): Headings,
   text, quotes, code, lists and details need no class. Headings scale with
   `--font-size`, and lines of text end at `--measure`, about 65 characters.
+  Put buttons in a `menu` to get a toolbar.
 - [Button](https://princss.manuelseemann.de/#button): Buttons share one
   look, whether they are a `button`, an `input` or part of a file field.
   Reset buttons use the secondary color. To make a link look like a button,

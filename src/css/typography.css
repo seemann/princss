@@ -219,8 +219,7 @@ details > :last-child {
 
 /* Lists
  *
- * `menu` is a list of commands and looks like `ul`. Nested lists keep no
- * space below, like in the browser default.
+ * Nested lists keep no space below, like in the browser default.
  */
 ul,
 ol,
@@ -236,9 +235,18 @@ dl {
 /* Bullets and numbers sit in the padding. With less room, numbers from "10."
  * on would be cut off at the edge of the page. */
 ul,
-ol,
-menu {
+ol {
   padding-inline-start: calc(var(--space) * 2); /* 32px */
+}
+
+/* `menu` is a list of commands, so it looks like a toolbar: side by side,
+ * without bullets. Buttons bring their own space above and below. */
+menu {
+  column-gap: calc(var(--space) / 2); /* 8px */
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
 }
 
 dt {
