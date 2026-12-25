@@ -518,10 +518,10 @@
             <div class="grid">
               <figure>
                 <picture>
-                  <source srcset="./castle.svg" media="(width &lt; 48rem)" width="800" height="800">
-                  <img src="./og.png" alt="The castle of princss" width="1200" height="630">
+                  <source srcset="./castle-night.svg" media="(width &lt; 48rem)" width="1600" height="900">
+                  <img src="./castle-day.svg" alt="A castle with three towers" width="1600" height="900">
                 </picture>
-                <figcaption><code>picture</code>: just the castle on small screens.</figcaption>
+                <figcaption><code>picture</code>: night falls on small screens.</figcaption>
               </figure>
               <figure>
                 <video src="./midnight.mp4" poster="./cinderella.svg" aria-label="The clock strikes midnight" width="960" height="540" controls muted playsinline preload="none"></video>
@@ -542,7 +542,7 @@
                 <figcaption><code>canvas</code>: the stars that fell as golden coins.</figcaption>
               </figure>
               <figure>
-                <iframe title="The magic mirror" srcdoc="&lt;body style='margin: 0'&gt;&lt;img src='./mirror.svg' alt='A smiling mirror with a crown' style='display: block; height: 100vh; object-fit: cover; width: 100%'&gt;" width="960" height="200"></iframe>
+                <iframe title="The magic mirror" srcdoc="&lt;body style='margin: 0'&gt;&lt;img src='./mirror.svg' alt='A smiling mirror with a crown' style='display: block; height: 100vh; object-fit: cover; width: 100%'&gt;" style="aspect-ratio: 16 / 9; block-size: auto; display: block" width="960"></iframe>
                 <figcaption><code>iframe</code>: another page behind the mirror.</figcaption>
               </figure>
             </div>
