@@ -38,6 +38,10 @@ tfoot > tr:first-child > :is(th, td) {
 .table-scroll {
   margin-block-end: var(--space); /* 16px */
   overflow-x: auto;
+
+  /* Contains absolutely positioned content like `.visually-hidden`, which
+   * would otherwise widen the page. */
+  position: relative;
 }
 
 .table-scroll > table {
