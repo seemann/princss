@@ -18,8 +18,12 @@
   --color-on-primary: light-dark(#FFF, #221D21);
   --color-on-secondary: light-dark(#FFF, #221D21);
 
+  /* These follow the primary color of the page. A part of the page with its
+   * own `--color-primary` has to set them again. */
   --color-link: var(--color-primary);
   --color-focus: var(--color-primary);
+  --color-button: var(--color-primary);
+  --color-on-button: var(--color-on-primary);
 
   --font-body: system-ui, sans-serif;
 

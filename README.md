@@ -84,8 +84,9 @@ demo page:
   Put buttons in a `menu` to get a toolbar.
 - [Button](https://princss.manuelseemann.de/#button): Buttons share one
   look, whether they are a `button`, an `input` or part of a file field.
-  Reset buttons use the secondary color. To make a link look like a button,
-  add `.button`.
+  Buttons with `type="submit"` are filled, reset buttons use the secondary
+  color. Set `--color-button` on a button to give it its own color. To make a
+  link look like a button, add `.button`.
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
@@ -120,8 +121,26 @@ property with `light-dark()`:
 | `--color-on-secondary` | `#FFFFFF` | `#221D21` | Text on the secondary color                |
 | `--color-link`         | primary   | primary   | Links                                      |
 | `--color-focus`        | primary   | primary   | Keyboard focus ring                        |
+| `--color-button`       | primary   | primary   | Buttons                                    |
+| `--color-on-button`    | on primary | on primary | Text on filled and hovered buttons       |
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes.
+
+Links, the focus ring and buttons follow the primary color of the page. If
+only a part of the page gets its own `--color-primary`, set `--color-link`,
+`--color-focus`, `--color-button` and `--color-on-button` there too.
+
+princss has no warning color. To make a button stand out, for example to
+delete something, set `--color-button` in your own CSS. Hover, focus and the
+pressed state follow:
+
+```css
+.delete {
+  --color-button: light-dark(#B3261E, #FF8B73);
+}
+```
+
+If the button text isn't readable on your color, set `--color-on-button` too.
 
 To force one scheme for the whole page, set `color-scheme` on `:root`:
 
