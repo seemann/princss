@@ -3,8 +3,9 @@
 /* princss
  *
  * Everything sits in the cascade layer `princss`. Your own styles outside a
- * layer always win, whatever their selector or load order. If you use layers
- * yourself, name princss first: `@layer princss, app;`.
+ * layer always win, whatever their selector or load order. The one exception
+ * is the `hidden` attribute (see base.css). If you use layers yourself, name
+ * princss first: `@layer princss, app;`.
  */
 
 @import './css/variables.css' layer(princss);

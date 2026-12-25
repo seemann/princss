@@ -35,6 +35,17 @@ body {
   box-sizing: inherit;
 }
 
+/* Hidden
+ *
+ * Browsers hide `hidden` elements with a plain `display: none`, which every
+ * other `display` overrides. `!important` makes the attribute always win,
+ * even over styles outside the layer. `until-found` is left to the browser:
+ * with `display: none`, find in page couldn't reveal the content.
+ */
+[hidden]:not([hidden='until-found' i]) {
+  display: none !important;
+}
+
 /* Focus
  *
  * Show a clear focus ring for keyboard users only.

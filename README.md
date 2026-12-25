@@ -70,6 +70,9 @@ yourself, set the order before any stylesheet loads, with princss first:
 @layer princss, app;
 ```
 
+The one exception is the `hidden` attribute: it always hides an element, even
+if your own styles set `display`. To show the element, remove the attribute.
+
 ## Elements
 
 princss styles plain HTML elements. Each part has its own section on the
