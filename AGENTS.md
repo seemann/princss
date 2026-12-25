@@ -51,16 +51,31 @@ version: see `.nvmrc`. Install with `npm ci`.
 | Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
 | Build the demo into `site/`                | `npm run build`     |
 | Serve the built demo                       | `npm run preview`   |
-| Check the built demo (axe, 375px width)    | `npm test`          |
+| Test the built demo and the package files  | `npm test`          |
 
-`npm test` needs an installed Chrome and a fresh `npm run build`. It is the
-only automated test. CI (`.github/workflows/ci.yml`) runs on every pull
-request: lint, `build:css`, `build` and the test.
+`npm test` needs a fresh `npm run build` and `npm run build:css`, an installed
+Chrome, and Firefox and WebKit from
+`npx playwright-core install firefox webkit`. CI (`.github/workflows/ci.yml`)
+runs on every pull request: lint, `build:css`, `build` and the tests.
+
+## Rules for tests
+
+- Every fixed bug gets a test that fails without the fix.
+- Every rule in this file that a machine can check is checked in CI, by
+  Stylelint or by `npm test`.
+- Every element and class princss styles is in the demo, because the tests
+  check the demo. `test/demo.js` lists the exceptions.
+- `test/demo.js` runs in Chrome, Firefox and WebKit.
+- When something can't be tested automatically, like a real iPhone, the pull
+  request says what to check by hand.
+- Only the maintainer decides about exceptions: skipping a test, not writing
+  one or adding to a list of exceptions.
 
 ## Rules for the code
 
-Stylelint (`stylelint.config.js`) already enforces formatting, alphabetical
-property order and selector specificity order. Beyond that:
+Stylelint (`stylelint.config.js`) enforces formatting, alphabetical property
+order, selector specificity order, logical properties and the two breakpoints.
+The rules in full:
 
 - Plain CSS only, no transformation: no PostCSS plugins, no browserslist, no
   `@custom-media`, no preprocessor. Keep `cssTarget: 'esnext'` in both Vite
@@ -115,9 +130,9 @@ property order and selector specificity order. Beyond that:
    go in `demo/demo.css`, never in `src/`.
 3. Update the matching item under "Elements" in `README.md`; it uses the same
    sentences as the demo section intro.
-4. Check light and dark mode, a narrow screen (375px) and Chrome, Firefox and
-   Safari. Ask the maintainer to check a real iPhone when you change form
-   controls.
+4. Look at it in light and dark mode, on a narrow screen (375px) and in
+   Chrome, Firefox and Safari: the tests don't judge the look. Ask the
+   maintainer to check a real iPhone when you change form controls.
 
 ### Add or change a custom property
 

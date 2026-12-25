@@ -1,0 +1,119 @@
+// Checks the built demo in Chrome, Firefox and WebKit (the engine of Safari).
+// Uses the installed Chrome; the other two come from Playwright, see README.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { after, before, describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { chromium, firefox, webkit } from 'playwright-core';
+import { preview } from 'vite';
+
+const axeSource = await readFile(fileURLToPath(import.meta.resolve('axe-core/axe.min.js')), 'utf8');
+const server = await preview({ logLevel: 'warn' });
+after(() => server.close());
+
+// Styled, but not in the demo. The maintainer decides about this list.
+const notInDemo = ['address', 'b', 'canvas', 'iframe', 'menu', 'picture', 'samp', 'video'];
+
+const browsers = {
+  Chrome: () => chromium.launch({ channel: 'chrome' }),
+  Firefox: () => firefox.launch(),
+  WebKit: () => webkit.launch(),
+};
+
+describe('demo', { concurrency: true }, () => {
+  for (const [name, launch] of Object.entries(browsers)) {
+    describe(name, () => {
+      let browser;
+      before(async () => { browser = await launch(); });
+      after(() => browser?.close());
+
+      const openDemo = async (options) => {
+        const page = await browser.newPage(options);
+        await page.goto(server.resolvedUrls.local[0]);
+        // The checks skip hidden content, so open the code blocks and the other details.
+        await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
+        return page;
+      };
+
+      for (const colorScheme of ['light', 'dark']) {
+        test(`axe finds nothing in ${colorScheme} mode`, async () => {
+          const page = await openDemo({ colorScheme });
+          await page.evaluate(axeSource);
+
+          const check = async () => {
+            const { violations } = await page.evaluate(() => axe.run());
+            assert.deepEqual(violations.flatMap(({ id, nodes }) => nodes.map(({ target, failureSummary }) => `${id}, ${target}: ${failureSummary}`)), []);
+          };
+
+          await check();
+          await page.click('[command="show-modal"]');
+          await page.waitForSelector('dialog[open]');
+          await check();
+        });
+      }
+
+      test('the page fits a 375px wide screen', async () => {
+        const page = await openDemo({ viewport: { width: 375, height: 800 } });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
+      });
+
+      test('`hidden` hides every element, `until-found` is left to the browser', async () => {
+        const page = await openDemo();
+        const wrong = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview *')].flatMap((element) => {
+          const display = () => getComputedStyle(element).display;
+          if (display() === 'none') return [];
+
+          element.setAttribute('hidden', 'until-found');
+          const untilFound = display();
+          // `hidden` also wins over the page's own styles.
+          element.style.display = 'block';
+          element.setAttribute('hidden', '');
+          const hidden = display();
+          element.removeAttribute('hidden');
+          element.style.display = '';
+
+          return hidden === 'none' && untilFound !== 'none' ? [] : [`${element.outerHTML.slice(0, 80)}: hidden ${hidden}, until-found ${untilFound}`];
+        }));
+        assert.deepEqual(wrong, []);
+      });
+
+      test('a click shows the focus ring on fields, but not on buttons', async () => {
+        const page = await openDemo();
+        const outline = async (selector) => {
+          const element = page.locator(`.demo-example-preview ${selector}`).first();
+          await element.click();
+          return element.evaluate((node) => getComputedStyle(node).outlineStyle);
+        };
+
+        for (const field of ['[type="text"]', '[type="date"]', 'textarea', 'select']) {
+          assert.equal(await outline(field), 'solid', field);
+          await page.keyboard.press('Escape');
+        }
+        assert.equal(await outline('button[type="button"]'), 'none');
+      });
+
+      test('the demo shows every element and class princss styles', async () => {
+        const page = await openDemo();
+        const missing = await page.evaluate(() => {
+          const selectors = [];
+          const collect = (rules) => {
+            for (const rule of rules) {
+              if (rule.selectorText) selectors.push(rule.selectorText);
+              if (rule.cssRules) collect(rule.cssRules);
+            }
+          };
+          for (const sheet of document.styleSheets) {
+            for (const rule of sheet.cssRules) {
+              if (rule instanceof CSSLayerBlockRule) collect(rule.cssRules);
+            }
+          }
+          const names = selectors.flatMap((selector) => selector
+            .replace(/\[[^\]]*\]|::?[\w-]+/g, '')
+            .match(/\.?[a-z][\w-]*/g) ?? []);
+          return [...new Set(names)].filter((name) => !document.querySelector(name)).sort();
+        });
+        assert.deepEqual(missing, notInDemo);
+      });
+    });
+  }
+});
