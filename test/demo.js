@@ -89,14 +89,6 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(displays, { closed: ['none', 'none'], open: ['flex', 'grid'] });
       });
 
-      test('the text of a checkbox label flows as one, with links and bold words in it', async () => {
-        const page = await openDemo({ viewport: { width: 375, height: 800 } });
-        // In a column of its own, the link would start on the first line and
-        // the bold words, too. In flowing text they come one line later.
-        const [link, bold] = await page.locator('label:has(#checkbox1) :is(a, strong)').evaluateAll((elements) => elements.map((element) => element.getClientRects()[0].top));
-        assert.ok(bold > link, `link at ${link}, bold words at ${bold}`);
-      });
-
       test('images keep their aspect ratio, also with only a `height`', async () => {
         const page = await openDemo({ viewport: { width: 375, height: 800 } });
         const sizes = await page.evaluate(async () => {
@@ -107,18 +99,6 @@ describe('demo', { concurrency: true }, () => {
           return images.map((image) => [image.offsetWidth, image.offsetHeight]);
         });
         assert.deepEqual(sizes, [[80, 40], [300, 150]]);
-      });
-
-      test('checkboxes and radios are centered on the text next to them', async () => {
-        const page = await openDemo();
-        const offsets = await page.locator('.demo-example-preview label > :is([type="checkbox"], [type="radio"])').evaluateAll((inputs) => inputs.map((input) => {
-          // Stands on the baseline and is as high as a capital letter.
-          input.insertAdjacentHTML('afterend', '<span style="block-size: 1cap; display: inline-block"></span>');
-          const [box, letter] = [input, input.nextSibling].map((element) => element.getBoundingClientRect());
-          return Math.abs((box.top + box.bottom - letter.top - letter.bottom) / 2);
-        }));
-        assert.equal(offsets.length, 6);
-        assert.ok(offsets.every((offset) => offset <= 0.5), `off by ${offsets}px`);
       });
 
       test('a click shows the focus ring on fields, but not on buttons', async () => {

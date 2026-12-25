@@ -216,24 +216,20 @@ select:is([multiple], [size]:not([size='1'])) {
  *
  * <label><input type="checkbox"> Remember me</label>
  *
+ * Flexbox puts every link or bold word in the text in a column of its own.
+ * A `span` around the whole text keeps it together:
+ *
+ * <label><input type="checkbox"> <span>I accept the <a>terms</a></span></label>
+ *
  * The check color comes from `accent-color` (see base.css).
  */
 
 label:has(> [type='checkbox'], > [type='radio']) {
+  align-items: center;
   cursor: pointer;
-  display: inline-block;
+  display: inline-flex;
+  gap: calc(var(--space) / 2); /* 8px */
   margin: 0;
-}
-
-/* Lined up with `vertical-align` instead of flexbox, which would put every
- * link or bold word of the text in a column of its own. */
-label > :is([type='checkbox'], [type='radio']) {
-  /* `middle` aims at the small letters, so the box would sit too low. These
-   * margins lift it to the middle of the capital letters, and cancel each
-   * other out, so the line doesn't grow. */
-  margin-block: calc((1ex - 1cap) / 2) calc((1cap - 1ex) / 2);
-  margin-inline-end: calc(var(--space) / 4); /* 4px, plus the space before the text */
-  vertical-align: middle;
 }
 
 label:has(> :disabled) {
@@ -241,11 +237,12 @@ label:has(> :disabled) {
 }
 
 /* Browsers draw them at about 13px, which is fiddly to hit. 1.25em grows
- * with the text. */
+ * with the text and stays square when a long label wraps. */
 [type='checkbox'],
 [type='radio'] {
   block-size: 1.25em;
   cursor: inherit;
+  flex: none;
   inline-size: 1.25em;
 }
 

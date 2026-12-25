@@ -91,7 +91,8 @@ demo page:
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
   and textareas share one look and fill the available width. Put checkboxes
-  and radios inside their label, so both line up.
+  and radios inside their label, so both line up. If the text has a link or
+  bold words in it, wrap the whole text in a `span`.
 - [Table](https://princss.manuelseemann.de/#table): Tables fill the
   available width. Wrap wide ones in `.table-scroll`, so they scroll sideways
   on small screens. Add `.text-end` to the cells of a column with numbers, so
@@ -100,10 +101,11 @@ demo page:
   SVG and iframes never grow wider than their container. Set `width` and `height` on
   images, so the page doesn't jump while they load.
 
-A checkbox inside its label:
+Checkboxes inside their label:
 
 ```html
 <label><input type="checkbox"> Remember me</label>
+<label><input type="checkbox"> <span>I accept the <a href="/terms">terms</a></span></label>
 ```
 
 ## Colors
