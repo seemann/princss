@@ -11,9 +11,6 @@ const axeSource = await readFile(fileURLToPath(import.meta.resolve('axe-core/axe
 const server = await preview({ logLevel: 'warn' });
 after(() => server.close());
 
-// Styled, but not in the demo. The maintainer decides about this list.
-const notInDemo = ['address', 'b', 'canvas', 'iframe', 'menu', 'picture', 'samp', 'video'];
-
 const browsers = {
   Chrome: () => chromium.launch({ channel: 'chrome' }),
   Firefox: () => firefox.launch(),
@@ -110,9 +107,9 @@ describe('demo', { concurrency: true }, () => {
           const names = selectors.flatMap((selector) => selector
             .replace(/\[[^\]]*\]|::?[\w-]+/g, '')
             .match(/\.?[a-z][\w-]*/g) ?? []);
-          return [...new Set(names)].filter((name) => !document.querySelector(name)).sort();
+          return [...new Set(names)].filter((name) => !document.querySelector(name));
         });
-        assert.deepEqual(missing, notInDemo);
+        assert.deepEqual(missing, []);
       });
     });
   }

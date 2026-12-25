@@ -64,12 +64,12 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
 - Every element and class princss styles is in the demo, because the tests
-  check the demo. `test/demo.js` lists the exceptions.
+  check the demo.
 - `test/demo.js` runs in Chrome, Firefox and WebKit.
 - When something can't be tested automatically, like a real iPhone, the pull
   request says what to check by hand.
-- Only the maintainer decides about exceptions: skipping a test, not writing
-  one or adding to a list of exceptions.
+- Only the maintainer decides about exceptions: skipping a test or not
+  writing one.
 
 ## Rules for the code
 
