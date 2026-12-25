@@ -144,7 +144,6 @@ kbd,
 pre,
 samp {
   font-family: var(--font-mono);
-  font-size: 1em;
 }
 
 /**
