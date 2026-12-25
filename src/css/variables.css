@@ -18,10 +18,15 @@
   --color-on-primary: light-dark(#FFF, #221D21);
   --color-on-secondary: light-dark(#FFF, #221D21);
 
-  /* Four more colors are not set here: `--color-link`, `--color-focus`,
-   * `--color-button` and `--color-on-button`. Without them, links, the focus
-   * ring and buttons follow the primary color, also where only a part of the
-   * page changes it. */
+  /* Optional colors, set them to override the primary color:
+   *
+   * --color-link       links
+   * --color-focus      focus ring
+   * --color-button     buttons
+   * --color-on-button  text on filled and hovered buttons
+   *
+   * They have no value here on purpose. A value on `:root` would keep the
+   * primary color of the page, even in a part that changes it. */
 
   --font-body: system-ui, sans-serif;
 
