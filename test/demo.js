@@ -97,6 +97,18 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(bold > link, `link at ${link}, bold words at ${bold}`);
       });
 
+      test('images keep their aspect ratio, also with only a `height`', async () => {
+        const page = await openDemo({ viewport: { width: 375, height: 800 } });
+        const sizes = await page.evaluate(async () => {
+          const src = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'/>";
+          document.body.insertAdjacentHTML('beforeend', `<div id="images" style="inline-size: 300px"><img src="${src}" height="40"><img src="${src}" width="600" height="300"></div>`);
+          const images = [...document.querySelectorAll('#images img')];
+          await Promise.all(images.map((image) => image.decode()));
+          return images.map((image) => [image.offsetWidth, image.offsetHeight]);
+        });
+        assert.deepEqual(sizes, [[80, 40], [300, 150]]);
+      });
+
       test('a click shows the focus ring on fields, but not on buttons', async () => {
         const page = await openDemo();
         const outline = async (selector) => {
