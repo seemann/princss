@@ -80,6 +80,13 @@ dialog,
   padding: var(--space); /* 16px */
 }
 
+/* Browsers hide them with a plain `display: none` while closed, which the
+ * `display` of `menu` or `.grid` would override. */
+[popover]:not(:popover-open),
+dialog:not([open]) {
+  display: none;
+}
+
 :is(dialog, [popover]) > :last-child {
   margin-block-end: 0;
 }

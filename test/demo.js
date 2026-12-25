@@ -74,6 +74,21 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(wrong, []);
       });
 
+      test('popovers and dialogs with a `display` of their own stay hidden until opened', async () => {
+        const page = await openDemo();
+        const displays = await page.evaluate(() => {
+          document.body.insertAdjacentHTML('beforeend', '<menu popover></menu><dialog class="grid"></dialog>');
+          const [menu, dialog] = [document.querySelector('menu[popover]'), document.querySelector('dialog.grid')];
+          const display = () => [menu, dialog].map((element) => getComputedStyle(element).display);
+          const closed = display();
+          // In this order, because opening a dialog closes popovers.
+          dialog.show();
+          menu.showPopover();
+          return { closed, open: display() };
+        });
+        assert.deepEqual(displays, { closed: ['none', 'none'], open: ['flex', 'grid'] });
+      });
+
       test('a click shows the focus ring on fields, but not on buttons', async () => {
         const page = await openDemo();
         const outline = async (selector) => {
