@@ -18,12 +18,10 @@
   --color-on-primary: light-dark(#FFF, #221D21);
   --color-on-secondary: light-dark(#FFF, #221D21);
 
-  --color-link: var(--color-primary);
-  --color-focus: var(--color-primary);
-
-  /* `--color-button` and `--color-on-button` color buttons. They are not set
-   * here, so buttons follow `--color-primary` and `--color-on-primary`, also
-   * where only a part of the page changes them. */
+  /* Four more colors are not set here: `--color-link`, `--color-focus`,
+   * `--color-button` and `--color-on-button`. Without them, links, the focus
+   * ring and buttons follow the primary color, also where only a part of the
+   * page changes it. */
 
   --font-body: system-ui, sans-serif;
 

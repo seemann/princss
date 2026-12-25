@@ -154,3 +154,12 @@ uses the secondary color. HTML has no type for "delete", so princss only
 offers `--color-button` and leaves the class and the color to the page.
 **Trade-off:** Submit buttons on existing pages look different after the
 update. A `button` without a `type` submits too, but stays outlined.
+
+## Link, focus and button colors are fallbacks, not set on `:root`
+
+**Why:** Set on `:root` as `var(--color-primary)`, they kept the primary color
+of the page. A section with its own `--color-primary` still had links and
+buttons in the old color. As a fallback, `var(--color-link,
+var(--color-primary))`, each element takes the primary color where it stands.
+**Trade-off:** Pages that read `var(--color-link)` or `var(--color-focus)` in
+their own CSS need the fallback too.

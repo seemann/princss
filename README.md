@@ -125,6 +125,12 @@ property with `light-dark()`:
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes.
 
+`--color-link`, `--color-focus`, `--color-button` and `--color-on-button`
+are not set by default, so links, the focus ring and buttons follow the
+primary color, also in a part of the page that changes it. Set them for
+another color. To read one in your own CSS, add the same fallback:
+`var(--color-link, var(--color-primary))`.
+
 princss has no warning color. To make a button stand out, for example to
 delete something, set `--color-button` in your own CSS. Hover, focus and the
 pressed state follow:
