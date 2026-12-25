@@ -109,6 +109,18 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(sizes, [[80, 40], [300, 150]]);
       });
 
+      test('checkboxes and radios are centered on the text next to them', async () => {
+        const page = await openDemo();
+        const offsets = await page.locator('.demo-example-preview label > :is([type="checkbox"], [type="radio"])').evaluateAll((inputs) => inputs.map((input) => {
+          // Stands on the baseline and is as high as a capital letter.
+          input.insertAdjacentHTML('afterend', '<span style="block-size: 1cap; display: inline-block"></span>');
+          const [box, letter] = [input, input.nextSibling].map((element) => element.getBoundingClientRect());
+          return Math.abs((box.top + box.bottom - letter.top - letter.bottom) / 2);
+        }));
+        assert.equal(offsets.length, 6);
+        assert.ok(offsets.every((offset) => offset <= 0.5), `off by ${offsets}px`);
+      });
+
       test('a click shows the focus ring on fields, but not on buttons', async () => {
         const page = await openDemo();
         const outline = async (selector) => {

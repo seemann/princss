@@ -228,6 +228,10 @@ label:has(> [type='checkbox'], > [type='radio']) {
 /* Lined up with `vertical-align` instead of flexbox, which would put every
  * link or bold word of the text in a column of its own. */
 label > :is([type='checkbox'], [type='radio']) {
+  /* `middle` aims at the small letters, so the box would sit too low. These
+   * margins lift it to the middle of the capital letters, and cancel each
+   * other out, so the line doesn't grow. */
+  margin-block: calc((1ex - 1cap) / 2) calc((1cap - 1ex) / 2);
   margin-inline-end: calc(var(--space) / 4); /* 4px, plus the space before the text */
   vertical-align: middle;
 }
