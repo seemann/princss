@@ -94,7 +94,8 @@ demo page:
   and radios inside their label, so both line up.
 - [Table](https://princss.manuelseemann.de/#table): Tables fill the
   available width. Wrap wide ones in `.table-scroll`, so they scroll sideways
-  on small screens.
+  on small screens. Add `.text-end` to the cells of a column with numbers, so
+  the digits line up.
 - [Media](https://princss.manuelseemann.de/#media): Images, videos, canvas,
   SVG and iframes never grow wider than their container. Set `width` and `height` on
   images, so the page doesn't jump while they load.
