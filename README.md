@@ -181,7 +181,8 @@ A few helper classes for alignment, overflow and accessibility:
 - `.text-start`, `.text-center`, `.text-end` align text.
 - `.truncate` cuts text off after one line with an ellipsis.
 - `.visually-hidden` hides content visually but keeps it for screen readers.
-- `.table-scroll` lets wide tables scroll sideways.
+- `.table-scroll` lets wide tables scroll sideways. Absolutely
+  positioned content inside, like a menu in a cell, scrolls along.
 
 ## Development
 
