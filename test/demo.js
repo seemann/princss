@@ -102,6 +102,15 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
         await page.hover('#button button[style]');
         assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: white });
+
+        // Pressed, a button goes back to its normal look.
+        await page.mouse.down();
+        assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
+        await page.mouse.up();
+
+        // Without `--color-button`, buttons follow a primary color set on a part of the page.
+        await page.locator('#button').evaluate((node) => node.style.setProperty('--color-primary', 'rgb(0, 0, 255)'));
+        assert.deepEqual(await style('[type="submit"]'), { backgroundColor: 'rgb(0, 0, 255)', color: white });
       });
 
       test('the arrow of selects is not a background image', async () => {

@@ -2,7 +2,7 @@
  *
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
- * The colors come from `--color-button` and `--color-on-button`.
+ * `--color-button` and `--color-on-button` replace the primary color.
  */
 
 button,
@@ -12,9 +12,9 @@ button,
 ::file-selector-button,
 .button {
   background-color: var(--color-bg);
-  border: 1px solid var(--color-button);
+  border: 1px solid var(--color-button, var(--color-primary));
   border-radius: var(--radius-button);
-  color: var(--color-button);
+  color: var(--color-button, var(--color-primary));
   cursor: pointer;
   display: inline-block;
   font-size: var(--font-size);
@@ -47,32 +47,22 @@ button,
   margin-inline-end: calc(var(--space) / 2); /* 8px */
 }
 
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:disabled),
+:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:active, :disabled),
 [type='file']:not(:disabled)::file-selector-button:hover {
-  background-color: var(--color-button);
-  color: var(--color-on-button);
-}
-
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):active:not(:disabled) {
-  background-color: var(--color-bg);
-  color: var(--color-button);
+  background-color: var(--color-button, var(--color-primary));
+  color: var(--color-on-button, var(--color-on-primary));
 }
 
 /* Submit is the main action of a form, so it is filled. A `button` without a
  * `type` submits too, but stays outlined: often it is only a forgotten type. */
 [type='submit'] {
-  background-color: var(--color-button);
+  background-color: var(--color-button, var(--color-primary));
   border-color: transparent;
-  color: var(--color-on-button);
+  color: var(--color-on-button, var(--color-on-primary));
 }
 
-[type='submit']:is(:hover, :focus-visible):not(:disabled) {
-  background-color: color-mix(in srgb, var(--color-button) 80%, var(--color-text));
-}
-
-[type='submit']:active:not(:disabled) {
-  background-color: var(--color-button);
-  color: var(--color-on-button);
+[type='submit']:is(:hover, :focus-visible):not(:active, :disabled) {
+  background-color: color-mix(in srgb, var(--color-button, var(--color-primary)) 80%, var(--color-text));
 }
 
 /* Reset clears the form, so it stands apart in the secondary color. */
