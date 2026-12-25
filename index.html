@@ -478,7 +478,7 @@
 
       <section id="table" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</h2>
-        <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens.</p>
+        <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens. Add <code>.text-end</code> to the cells of a column with numbers, so the digits line up.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <div class="table-scroll" tabindex="0" role="region" aria-labelledby="places-caption">
@@ -525,6 +525,40 @@
                 </tfoot>
               </table>
             </div>
+
+            <table>
+              <caption>Bill for the ball</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col" class="text-end">Quantity</th>
+                  <th scope="col" class="text-end">Gold coins</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Glass slippers</th>
+                  <td class="text-end">2</td>
+                  <td class="text-end">1,180.00</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pumpkin coach</th>
+                  <td class="text-end">1</td>
+                  <td class="text-end">711.50</td>
+                </tr>
+                <tr>
+                  <th scope="row">White mice</th>
+                  <td class="text-end">6</td>
+                  <td class="text-end">19.90</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="2">Total</th>
+                  <td class="text-end">1,911.40</td>
+                </tr>
+              </tfoot>
+            </table>
 
           </div>
           <details class="demo-example-code"><summary>HTML</summary><pre tabindex="0"><code></code></pre></details>

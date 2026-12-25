@@ -2,6 +2,9 @@
 
 table {
   border-collapse: collapse;
+
+  /* All digits get the same width, so numbers line up below each other. */
+  font-variant-numeric: tabular-nums;
   inline-size: 100%;
   margin-block-end: var(--space); /* 16px */
 }
