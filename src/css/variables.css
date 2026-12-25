@@ -21,6 +21,11 @@
   --color-link: var(--color-primary);
   --color-focus: var(--color-primary);
 
+  /* Set these two on a single button to give it a color of its own, e.g. red
+   * for "Delete". */
+  --color-button: var(--color-primary);
+  --color-on-button: var(--color-on-primary);
+
   --font-body: system-ui, sans-serif;
 
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
