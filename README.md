@@ -133,7 +133,7 @@ The other colors follow from these. Override one only if you want it to differ:
 | `--color-on-button` | `--color-on-secondary`                  | Text on submit and hovered buttons             |
 | `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |
 | `--color-border`    | text and background                     | Borders of fields                              |
-| `--color-line`      | text and background                     | Lines of tables, `hr`, dialogs                 |
+| `--color-line`      | text and background                     | Lines of tables, `hr`, details, dialogs        |
 | `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |
 | `--color-muted`     | text and background                     | `small`, captions, placeholders, reset buttons |
 

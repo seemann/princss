@@ -335,8 +335,10 @@ html {
 
 .demo-example-code summary {
   cursor: pointer;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: normal;
+  line-height: var(--line-height);
   margin: 0;
   padding: 0.5rem 1.5rem;
 }
@@ -344,14 +346,6 @@ html {
 /* The frame cuts off everything outside, so the focus ring goes inside. */
 .demo-example-code summary {
   outline-offset: -4px;
-
-  &:not(:focus-visible) {
-    outline: 0;
-  }
-}
-
-.demo-example-code[open] summary {
-  border: 0;
 }
 
 .demo-example-code pre {

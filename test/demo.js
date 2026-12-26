@@ -279,7 +279,7 @@ describe('demo', { concurrency: true }, () => {
         const fonts = await page.evaluate(() => {
           document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
-          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote)'), read('.demo-example-preview :is(p:not(blockquote *), label, button, input, td, th, dt)')];
+          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'), read('.demo-example-preview :is(p:not(blockquote *), label, button, input, td, th, dt)')];
         });
         assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
       });
@@ -596,14 +596,13 @@ describe('demo', { concurrency: true }, () => {
 
       test('details below each other are one sheet, closed as high as a field', async () => {
         const page = await openDemo();
-        const { heights, inner, radii, overlaps, starts } = await page.evaluate(() => {
+        const { heights, radii, overlaps, starts } = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = `<input type="text">${'<details><summary>x</summary>Text without an element</details>'.repeat(3)}<hr><details open><summary><i>x</i> <b>x</b></summary><i>x</i></details>`;
           const sheets = [...preview.querySelectorAll('details')].slice(0, 3);
           const box = (element) => element.getBoundingClientRect();
           return {
             heights: [preview.querySelector('input'), ...sheets].map((element) => box(element).height),
-            inner: sheets.map((sheet) => getComputedStyle(sheet.querySelector('summary'))).map((style) => [style.borderTopLeftRadius, style.borderBottomLeftRadius].map(parseFloat)),
             radii: sheets.map((sheet) => [getComputedStyle(sheet).borderTopLeftRadius, getComputedStyle(sheet).borderBottomLeftRadius].map(parseFloat)),
             overlaps: [1, 2].map((index) => Math.round(box(sheets[index - 1]).bottom - box(sheets[index]).top)),
             starts: [...preview.querySelectorAll('i')].map((element) => box(element).left),
@@ -611,9 +610,33 @@ describe('demo', { concurrency: true }, () => {
         });
         assert.deepEqual(heights, [40, 40, 40, 40]);
         assert.deepEqual(radii, [[6, 0], [0, 0], [0, 6]]);
-        assert.deepEqual(inner, [[5, 0], [0, 0], [0, 5]]);
         assert.deepEqual(overlaps, [1, 1]);
         assert.ok(Math.abs(starts[0] - starts[1]) <= 1, starts.join(' '));
+      });
+
+      test('details do not look like a dropdown: a flat sheet with a plus or a minus', async () => {
+        const page = await openDemo();
+        const { closed, open, shadow, outline, borders } = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<details><summary>x</summary>x</details><p><select><option>x</option></select></p><details open><summary>x</summary>x</details>';
+          const [closed, open] = [...preview.querySelectorAll('summary')].map((summary) => {
+            const { clipPath, rotate } = getComputedStyle(summary, '::after');
+            return { clipPath, rotate };
+          });
+          const style = getComputedStyle(preview.querySelector('details'));
+          return {
+            closed,
+            open,
+            shadow: style.boxShadow,
+            outline: getComputedStyle(preview.querySelector('summary')).outlineStyle,
+            borders: [style.borderTopColor, getComputedStyle(preview.querySelector('select')).borderTopColor],
+          };
+        });
+        assert.match(closed.clipPath, /^polygon/);
+        assert.match(open.clipPath, /^inset/);
+        assert.deepEqual([closed.rotate, open.rotate], ['none', 'none']);
+        assert.deepEqual([shadow, outline], ['none', 'none']);
+        assert.notEqual(borders[0], borders[1]);
       });
 
       test('dialogs follow `--radius`, their backdrop does not need shadows', async () => {

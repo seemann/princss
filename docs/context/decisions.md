@@ -279,14 +279,16 @@ Windows the text sat about 1px too low. `text-box` cuts that room off, so the
 text is centered in every font. Fields can't do it, browsers don't trim the
 text inside of inputs.
 
-## Details look like a dropdown
+## Details are a flat sheet with a plus
 
-**Why:** Details are something to click, so they lie on the paper like other
-controls and share the height and the arrow of selects. Plain lines with the
-triangle of the browser were tried and dropped: they looked like text, and
-the triangle has another size in every browser. The arrow is placed on its
-own instead of with flexbox, so a link or bold word in a summary stays in the
-text.
+**Why:** Details open a piece of text, a dropdown selects a value. They
+used to share ground, border, shadow, line and arrow with dropdowns and
+couldn't be told apart. Now they are a flat sheet with a thin border, a title
+in the book face and a plus that becomes a minus; the arrow belongs to
+dropdowns. Tried and dropped: plain lines with the triangle of the browser,
+which looked like text, and an arrow in front of the title. The plus is placed
+on its own instead of with flexbox, so a link or bold word in a summary stays
+in the text.
 
 ## Tables are set like in a book
 
