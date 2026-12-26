@@ -19,7 +19,8 @@ const browsers = {
 
 describe('demo', { concurrency: true }, () => {
   for (const [name, launch] of Object.entries(browsers)) {
-    describe(name, () => {
+    // More pages at once make Firefox so slow that tests run into the timeout.
+    describe(name, { concurrency: 8 }, () => {
       let browser;
       before(async () => { browser = await launch(); });
       after(() => browser?.close());
@@ -27,7 +28,7 @@ describe('demo', { concurrency: true }, () => {
       const openDemo = async (options) => {
         const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
         await page.goto(server.resolvedUrls.local[0]);
-        // The checks skip hidden content, so open the code blocks and the other details.
+        // The checks skip hidden content, so open the details.
         await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
         return page;
       };
@@ -254,7 +255,7 @@ describe('demo', { concurrency: true }, () => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<menu><li><button>A</button></li><li><button>B</button></li></menu>';
           const [a, b] = [...preview.querySelectorAll('button')].map((button) => button.getBoundingClientRect());
-          return b.left - a.right;
+          return Math.round((b.left - a.right) * 100) / 100;
         });
         assert.equal(gap, 8);
       });
@@ -550,9 +551,12 @@ describe('demo', { concurrency: true }, () => {
 
       test('at midnight no drawing of princss is left in the examples', async () => {
         const page = await openDemo();
-        await page.locator('.demo-midnight').click();
+        await page.locator('.demo-header .demo-midnight').click();
         const mark = await page.locator('#checkbox2').evaluate((box) => getComputedStyle(box, '::before').content);
         assert.match(mark, /^(none|normal)$/);
+        // `all: revert` also drops attributes like `d` and `fill`.
+        assert.ok(await page.locator('.demo-example-preview svg path').first().evaluate((path) => path.getBoundingClientRect().width > 0), 'drawings of the examples themselves stay');
+        assert.deepEqual(await page.locator('.demo-midnight span').allTextContents(), ['Back to the ball', 'Back to the ball']);
         const [closed, summary] = await page.locator('.demo-example-preview details').first().evaluate((details) => {
           details.open = false;
           return [details, details.firstElementChild].map((element) => element.getBoundingClientRect().height);
@@ -684,6 +688,49 @@ describe('demo', { concurrency: true }, () => {
         assert.match(dropdown, base ? /^linear-gradient/ : /^none$/);
         assert.equal(shadow.includes('inset'), !base);
         assert.equal(list, 'none');
+      });
+
+      test('the code of an example stands next to it, centered and never higher than 18rem', async () => {
+        const page = await openDemo({ viewport: { width: 1280, height: 900 } });
+        const examples = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].map((example) => {
+          const code = example.querySelector('.demo-example-code');
+          const [first, last, box] = [example.firstElementChild, example.querySelector('.demo-example-preview'), code].map((element) => element.getBoundingClientRect());
+          return {
+            name: code.ariaLabel,
+            beside: box.left >= last.right,
+            off: Math.abs((first.top + last.bottom) - (box.top + box.bottom)) / 2,
+            height: box.height,
+            // Only code that goes on below fades out there.
+            fades: code.classList.contains('demo-example-code-long') === code.scrollHeight > code.clientHeight + 1,
+          };
+        }));
+        assert.ok(examples.length > 10);
+        assert.deepEqual(examples.filter(({ beside, off, height, fades }) => !beside || off > 1 || height > 288 || !fades), []);
+
+        await page.setViewportSize({ width: 375, height: 800 });
+        const below = await page.evaluate(() => [...document.querySelectorAll('.demo-example')]
+          .every((example) => example.querySelector('.demo-example-code').getBoundingClientRect().top >= example.querySelector('.demo-example-preview').getBoundingClientRect().bottom));
+        assert.ok(below, 'on a narrow screen the code follows below');
+      });
+
+      test('every picture and icon of the demo exists, the contents list every chapter', async () => {
+        const page = await openDemo();
+        const { broken, chapters, contents } = await page.evaluate(async () => {
+          const icons = new DOMParser().parseFromString(await (await fetch('./icons.svg')).text(), 'image/svg+xml');
+          const images = [...document.images];
+          for (const image of images) image.loading = 'eager';
+          await Promise.allSettled(images.map((image) => image.decode()));
+          return {
+            broken: [
+              ...images.filter((image) => !image.naturalWidth).map((image) => image.src),
+              ...[...document.querySelectorAll('use')].map((use) => use.getAttribute('href')).filter((href) => !icons.getElementById(href.split('#')[1])),
+            ],
+            chapters: [...document.querySelectorAll('main > section')].map(({ id }) => `#${id}`),
+            contents: [...document.querySelectorAll('.demo-nav a')].map((link) => link.getAttribute('href')),
+          };
+        });
+        assert.deepEqual(broken, []);
+        assert.deepEqual(contents, chapters);
       });
 
       test('the examples show every element, class and input type princss styles', async () => {

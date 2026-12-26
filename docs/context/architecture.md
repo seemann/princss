@@ -9,7 +9,7 @@ rules.
   layer `princss` and carries the license banner.
 - `src/css/variables.css`: all custom properties. Load first; every other
   file uses them.
-- `src/css/*.css`: one file per area (base, typography, form, button,
+- `src/css/*.css`: one file per area (base, typography, form, button, focus,
   layout, table, media, utilities). Order of the imports in `src/index.css`
   is the cascade order inside the layer.
 
@@ -32,18 +32,21 @@ Both folders are build output and ignored by git.
 
 `index.html` is the demo and styleguide. It links `src/index.css` directly,
 so `npm start` shows changes without a build. `demo/demo.css` styles only
-the demo (header, hero, navigation, theme switch) and is not part of the
-package. The theme switch works with `:has()` on radio buttons; a small inline
-script at the end of `index.html` only remembers the choice and updates
+the demo (header, book, contents, chapters, theme switch) and is not part of
+the package. The theme switch works with `:has()` on radio buttons; a small
+inline script at the end of `index.html` only remembers the choice and updates
 `theme-color`. The same script fills the code block of every
 `.demo-example` from the HTML in its `.demo-example-preview`, so examples
-are written once. `public/` holds the drawings and `icons.svg`, the icons of
-the sections and controls. It also holds `favicon.svg`,
-`apple-touch-icon.png` and `og.png`, the image for link previews. The two PNG
-files and `midnight.mp4` are rendered from the drawings by hand, not by the
-build.
+are written once, and marks code that is longer than its block, so it fades out.
 
-The "Strike midnight" button shows the examples without princss: the script
+`public/` holds the pictures, the icons of the chapters and controls
+(`icons.svg`), the video, `favicon.svg`, `apple-touch-icon.png` and `og.png`,
+the image for link previews. All of them are drawn by
+`node demo/drawings/draw.mjs` from the shapes in `demo/drawings/motifs.js`. Run
+it by hand after a change, the build doesn't. It needs Chrome, ffmpeg and, for
+the name in `og.png`, a Palatino such as P052 (`fonts-urw-base35` on Debian).
+
+The "Strike midnight" buttons show the examples without princss: the script
 toggles a class, and `demo/demo.css` puts `all: revert` on everything inside
 `.demo-example-preview`. The rest of the page keeps its look.
 

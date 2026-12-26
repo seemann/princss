@@ -1,19 +1,15 @@
 /* Demo page styles. Not part of princss.
  *
- * The frame of the page follows the drawings: flat colors, round corners and
- * no outline on what you can use (buttons, theme switch, install command).
- * Areas like the boxes around the examples get a fine pink line, so they don't
- * compete with the examples. Those show princss as it is.
- *
- * Borders that should not show are transparent instead of removed: high
- * contrast mode draws them, because it replaces the background colors.
+ * On top lies an open book: a title page with an example next to it. Below it
+ * everything is one open page in the page color of princss, so the examples
+ * look like they do on any other page. Only the desk under the book is darker.
  */
 
 :root {
-  --demo-surface: color-mix(in srgb, var(--color-text) 5%, var(--color-bg));
+  --demo-desk: light-dark(color-mix(in srgb, var(--color-secondary) 13%, var(--color-bg)), color-mix(in srgb, var(--color-bg) 55%, #000));
   --demo-header-height: 3.5rem;
-  --demo-line: 1px solid color-mix(in srgb, var(--color-primary) 40%, var(--color-bg));
-  --demo-radius: 0.75rem;
+  --demo-line: 1px solid var(--color-line);
+  --demo-page: clamp(1.25rem, 4vw, 3rem);
 }
 
 /* Theme switch: pure CSS via :has(), remembered by a few lines of JS.
@@ -34,11 +30,17 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* The desk ends below the book. */
+body > .layout:has(> .demo-book) {
+  background-color: var(--demo-desk);
+  max-inline-size: none;
+  padding-block: 1.5rem 4rem;
+  padding-inline: max(var(--space), (100% - var(--layout-max)) / 2 + var(--space) * 2);
+}
+
 /* Header */
 .demo-header {
-  backdrop-filter: blur(8px);
-  background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-block-end: var(--demo-line);
+  background-color: var(--demo-desk);
   inset-block-start: 0;
   position: sticky;
   z-index: 10;
@@ -55,8 +57,9 @@ html {
   align-items: center;
   color: var(--color-text);
   display: flex;
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
   gap: 0.5rem;
   margin-inline-end: auto;
   text-decoration: none;
@@ -67,45 +70,44 @@ html {
 @property --icon-blue { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --icon-gold { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --icon-paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --icon-pink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-green { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --icon-red { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --icon-violet { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --icon-rose { syntax: "<color>"; inherits: true; initial-value: transparent; }
 
 /* Icons: the outline is the text color, the fills are darker in dark mode so
  * the light outline stays visible. */
 .demo-icon {
-  --icon-blue: light-dark(#D6EAF8, #45657D);
-  --icon-gold: light-dark(#F5B83D, #A8741A);
-  --icon-paper: light-dark(#FFF2F6, #5C4752);
-  --icon-pink: light-dark(#ED82A6, #BF406A);
-  --icon-red: #BF406A;
-  --icon-violet: light-dark(#AF86EA, #7A43B1);
+  --icon-blue: light-dark(#A9BFC8, #6C828B);
+  --icon-gold: light-dark(#DDA23A, #C98F33);
+  --icon-green: light-dark(#7E9A7C, #64805F);
+  --icon-paper: light-dark(#F1DAD4, #7A5F5B);
+  --icon-red: light-dark(#B02A3F, #C2405A);
+  --icon-rose: light-dark(#DDA29B, #A8706A);
 
   block-size: 1.3em;
-  fill: none;
   inline-size: 1.3em;
   margin-inline-end: 0.2em;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.5;
   vertical-align: -0.3em;
 }
 
-.demo-logo .demo-icon {
-  margin-inline-end: 0;
+.demo-logo .demo-icon,
+.demo-theme .demo-icon {
+  margin: 0;
+}
+
+/* The icon is higher than the trimmed text and must not stretch the button. */
+.demo-midnight .demo-icon {
+  margin: -0.5em 0;
 }
 
 .demo-header-link {
   color: var(--color-text);
-  font-weight: normal;
 }
 
-/* Segmented control for the theme: half circle, sun and moon */
+/* Theme switch: the choice lies on the paper, the others are pressed in. */
 .demo-theme {
-  background-color: var(--demo-surface);
-  border: 1px solid transparent;
-  border-radius: 100vmax;
+  background-color: color-mix(in srgb, var(--color-text) 7%, transparent);
+  border-radius: var(--radius);
   display: flex;
   gap: 2px;
   margin: 0;
@@ -113,260 +115,410 @@ html {
 }
 
 .demo-theme label {
-  align-items: center;
-  border-radius: 100vmax;
-  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
   display: flex;
-  margin: 0;
-  padding: 0.25rem 0.625rem;
+  padding: 0.1875rem 0.5rem;
   position: relative;
 }
 
-.demo-theme .demo-icon {
-  margin: 0;
-}
-
-.demo-theme label:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
-}
-
 .demo-theme input {
-  appearance: none;
-  cursor: pointer;
   inset: 0;
-  margin: 0;
   opacity: 0;
   position: absolute;
 }
 
-/* Strong enough to stand out from the track, light enough for the icons. */
 .demo-theme label:has(:checked) {
-  background-color: color-mix(in srgb, var(--color-primary) 70%, var(--color-bg));
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
 }
 
-/* High contrast mode replaces the background, so mark the choice differently. */
-@media (forced-colors: active) {
-  .demo-theme label:has(:checked) {
-    outline: 2px solid;
+.demo-midnight {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.demo-header .demo-midnight {
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+}
+
+/* The open book: two stacks of pages on two covers. Towards the fold the pages
+ * bend down, so their edges run together and the light gets lost. The covers
+ * follow them to the spine, only stiffer. */
+.demo-book {
+  --cover: light-dark(color-mix(in oklab, var(--color-secondary) 38%, var(--demo-desk)), color-mix(in oklab, var(--color-secondary) 15%, var(--demo-desk)));
+  --fold: light-dark(color-mix(in srgb, var(--color-shadow) 14%, transparent), rgb(0 0 0 / 28%));
+  --bend: 1rem;
+  --cover-bend: 0.75rem;
+  /* Lines glow in the dark, so the edges of the pages are fainter there and
+   * the two at the fold are gone. */
+  --edge: light-dark(var(--color-line), color-mix(in srgb, var(--color-text) 7%, var(--color-bg)));
+  --fold-edge: light-dark(var(--color-line), transparent);
+  --cover-radius: calc(var(--radius) + 0.625rem);
+
+  display: grid;
+  isolation: isolate;
+  margin-block: 0;
+  padding: 0.625rem 0.625rem 1.25rem;
+
+  &::before,
+  &::after {
+    background-color: var(--cover);
+    border: 1px solid color-mix(in srgb, var(--cover) 75%, #000);
+    box-shadow: 0 1.375rem 2.25rem color-mix(in srgb, var(--color-shadow) 30%, transparent);
+    content: '';
+    z-index: -1;
+  }
+
+  /* One below the other, the spine lies across. */
+  &::before {
+    background-image: linear-gradient(to top, rgb(0 0 0 / 22%), transparent 2.5rem);
+    border-radius: var(--cover-radius) var(--cover-radius) 0.5rem 0.5rem / var(--cover-radius) var(--cover-radius) 30% 30%;
+    grid-area: 1 / 1;
+    margin: -0.625rem -0.625rem 0;
+  }
+
+  &::after {
+    background-image: linear-gradient(to bottom, rgb(0 0 0 / 22%), transparent 2.5rem);
+    border-radius: 0.5rem 0.5rem var(--cover-radius) var(--cover-radius) / 30% 30% var(--cover-radius) var(--cover-radius);
+    grid-area: 2 / 1;
+    margin: 0 -0.625rem -1.25rem;
   }
 }
 
-.demo-theme label:has(:focus-visible) {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.demo-book > * {
+  background-color: var(--color-bg);
+  background-origin: border-box;
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 3px 0 -1px var(--color-bg), 0 3px 0 0 var(--edge),
+    0 6px 0 -1px var(--color-bg), 0 6px 0 0 var(--edge),
+    0 9px 0 -1px var(--color-bg), 0 9px 0 0 var(--edge);
+  min-inline-size: 0;
+  padding: var(--demo-page);
 }
 
-/* Hero: a flat band, lightly tinted with the brand color */
-.demo-hero {
-  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
-  border-block-end: var(--demo-line);
-  padding-block: 3.5rem;
+/* One below the other, the fold lies across. */
+.demo-book-title {
+  grid-area: 1 / 1;
+  border-block-end-color: var(--fold-edge);
+  padding-block-end: 3rem;
 }
 
-.demo-hero .layout {
-  align-items: center;
-  display: grid;
-  gap: 1rem 2.5rem;
+.demo-book-example {
+  grid-area: 2 / 1;
+  border-block-start-color: var(--fold-edge);
+  padding-block-start: 3rem;
+}
+
+.demo-book-title {
+  background-image: linear-gradient(to top, var(--fold), color-mix(in srgb, var(--fold) 30%, transparent) 1rem, transparent 3.5rem);
+  border-radius: var(--radius) var(--radius) 0.75rem 0.75rem / var(--radius) var(--radius) 30% 30%;
+}
+
+.demo-book-example {
+  background-image: linear-gradient(to bottom, var(--fold), color-mix(in srgb, var(--fold) 25%, transparent) 1rem, transparent 3.5rem);
+  border-radius: 0.75rem 0.75rem var(--radius) var(--radius) / 30% 30% var(--radius) var(--radius);
 }
 
 @media (width >= 48rem) {
-  .demo-hero .layout {
-    grid-template-columns: auto minmax(0, 1fr);
+  .demo-book {
+    grid-template-columns: 1fr 1fr;
+
+    &::before {
+      background-image: linear-gradient(to left, rgb(0 0 0 / 24%), transparent 3rem);
+      border-radius: var(--cover-radius) 40% 40% var(--cover-radius) / var(--cover-radius) var(--cover-bend) var(--cover-bend) var(--cover-radius);
+      margin: -0.625rem 0 -1.25rem -0.625rem;
+    }
+
+    &::after {
+      background-image: linear-gradient(to right, rgb(0 0 0 / 24%), transparent 3rem);
+      border-radius: 40% var(--cover-radius) var(--cover-radius) 40% / var(--cover-bend) var(--cover-radius) var(--cover-radius) var(--cover-bend);
+    }
+
+    &::after,
+    .demo-book-example {
+      grid-area: 1 / 2;
+    }
+
+    &::after {
+      margin: -0.625rem -0.625rem -1.25rem 0;
+    }
+  }
+
+  .demo-book > * {
+    padding-block: calc(var(--demo-page) + 0.5rem);
+  }
+
+  .demo-book-title {
+    border-block-end-color: var(--edge);
+    border-inline-end-color: var(--fold-edge);
+    background-image: linear-gradient(to left, var(--fold), color-mix(in srgb, var(--fold) 35%, transparent) 1.25rem, transparent 6rem);
+    border-radius: var(--radius) 45% 45% var(--radius) / var(--radius) var(--bend) var(--bend) var(--radius);
+  }
+
+  .demo-book-example {
+    border-block-start-color: var(--edge);
+    border-inline-start-color: var(--fold-edge);
+    background-image: linear-gradient(to right, var(--fold), color-mix(in srgb, var(--fold) 25%, transparent) 1rem, transparent 5rem);
+    border-radius: 45% var(--radius) var(--radius) 45% / var(--bend) var(--radius) var(--radius) var(--bend);
   }
 }
 
-.demo-hero-image {
-  inline-size: clamp(9rem, 28vw, 18rem);
+.demo-book-title {
+  align-content: center;
+  text-align: center;
 }
 
-.demo-hero h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  letter-spacing: -0.03em;
-  margin-block-end: 0.5rem;
+.demo-book-title img {
+  inline-size: clamp(13rem, 28vw, 21rem);
+  margin-inline: auto;
 }
 
-
-
-.demo-hero p {
-  font-size: 1.25rem;
-  max-inline-size: 36rem;
+.demo-book-title h1 {
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-block: 0.75rem 1rem;
 }
 
-.demo-hero-actions {
+.demo-book-title > p {
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-style: italic;
+  margin-inline: auto;
+  max-inline-size: 26rem;
+  text-wrap: balance;
+}
+
+.demo-actions {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space);
-  margin-block: 2rem 0;
+  justify-content: center;
+  margin-block-start: 2rem;
 }
 
-.demo-hero-actions .button {
-  background-color: var(--color-primary);
-  border: 1px solid transparent;
-  color: var(--color-on-primary);
-}
-
-.demo-hero-actions .button:hover,
-.demo-hero-actions .button:focus-visible {
-  background-color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
-}
-
-.demo-hero-actions pre {
+.demo-actions > * {
   margin: 0;
 }
 
-/* Page: sidebar + content */
-.demo-page {
-  display: grid;
+.demo-actions pre {
+  font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+  padding-block: calc(var(--space) / 2 - 1px);
+}
+
+.demo-actions .button {
+  --color-button: var(--color-secondary);
+}
+
+.demo-book-example {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.demo-book-note {
+  align-items: center;
+  border-block-start: var(--demo-line);
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--space);
+  justify-content: space-between;
+  margin-block: 1.5rem 0;
+  padding-block-start: 1.5rem;
+}
+
+/* Page: contents and chapters */
+.demo-nav ol {
+  columns: 3 14rem;
+  counter-reset: chapter;
+  font-family: var(--font-heading);
   gap: 3rem;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 3rem;
-}
-
-@media (width >= 64rem) { /* large */
-  .demo-page {
-    grid-template-columns: 12rem minmax(0, 1fr);
-  }
-}
-
-.demo-nav ul {
   list-style: none;
-  margin: 0;
+  margin: 3.5rem auto 0;
+  max-inline-size: 56rem;
   padding: 0;
 }
 
 .demo-nav a {
-  border-radius: 0.375rem;
+  align-items: baseline;
   color: var(--color-text);
-  display: block;
-  padding: 0.25rem 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
   text-decoration: none;
 }
 
-.demo-nav a:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+/* Dots lead to the number of the chapter. */
+.demo-nav a::before {
+  border-block-end: 2px dotted var(--color-line);
+  content: '';
+  flex: 1;
+  order: 1;
 }
 
-/* Small screens: links wrap onto as many rows as they need. */
-@media (width < 64rem) {
-  .demo-nav {
-    margin-block-start: -1.5rem;
-  }
-
-  .demo-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-  }
-
-  .demo-nav a {
-    border: var(--demo-line);
-    border-radius: 100vmax;
-    white-space: nowrap;
-  }
+.demo-nav a::after {
+  color: var(--color-primary);
+  content: counter(chapter, upper-roman);
+  counter-increment: chapter;
+  min-inline-size: 1.75em;
+  order: 2;
+  text-align: end;
 }
 
-@media (width >= 64rem) {
-  .demo-nav ul {
-    border-inline-start: var(--demo-line);
-    inset-block-start: calc(var(--demo-header-height) + 2rem);
-    position: sticky;
-  }
-
-  .demo-nav a {
-    border-radius: 0;
-    margin-inline-start: -1px;
-  }
-
+@media (hover: hover) {
   .demo-nav a:hover {
-    border-inline-start: 2px solid var(--color-primary);
+    color: var(--color-primary);
   }
 }
 
-/* Sections */
+/* Chapters open like in a book: number, drawing and title in the middle. */
+main {
+  counter-reset: chapter;
+}
+
 .demo-section {
-  margin-block-end: 4rem;
+  padding-block-start: clamp(5rem, 11vw, 8rem);
 }
 
 .demo-section > h2 {
-  margin-block-end: 0.5rem;
+  align-items: center;
+  counter-increment: chapter;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  margin-block-end: 1rem;
+  text-align: center;
 }
 
-/* Muted with a color instead of opacity, so code inside keeps its contrast. */
+.demo-section > h2 .demo-icon {
+  block-size: 5rem;
+  inline-size: 5rem;
+  margin: 0 0 0.5rem;
+}
+
+.demo-section > h2::before {
+  color: var(--color-primary);
+  content: counter(chapter, upper-roman);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-block-end: 0.75rem;
+}
+
 .demo-section > h2 + p {
-  color: color-mix(in srgb, var(--color-text) 80%, var(--color-bg));
   font-size: 1.125rem;
-  margin-block-end: 2rem;
+  margin: 0 auto;
+  max-inline-size: 44rem;
+  text-align: center;
+  text-wrap: pretty;
 }
 
-.demo-section > h3 {
-  font-size: 1.125rem;
-  margin-block: 2rem 0.75rem;
+.demo-section > .demo-swatches {
+  margin-block-start: 3rem;
 }
 
-/* Example: live preview with its HTML */
+#start > :not(h2, h2 + p) {
+  margin-inline: auto;
+  max-inline-size: 44rem;
+}
+
+#start > h2 + p + p {
+  margin-block-start: 1rem;
+  text-align: center;
+}
+
+#start > h3 {
+  margin-block-start: 3rem;
+}
+
+/* Example: live preview, next to it its HTML. Without frames, the space
+ * keeps them apart. */
 .demo-example {
-  border: var(--demo-line);
-  border-radius: var(--demo-radius);
-  margin-block-end: var(--space);
-  overflow: hidden;
+  margin-block-start: clamp(3.5rem, 8vw, 6rem);
 }
 
-.demo-example-preview {
-  padding: 1.5rem;
+.demo-example > h3 {
+  margin-block: 0 1.25rem;
 }
 
 .demo-example-preview > :last-child:not(dialog, [popover]) {
   margin-block-end: 0;
 }
 
+/* The code steps back: no ground, muted, and it fades out where it goes on.
+ * The script marks code that is longer than the block. */
 .demo-example-code {
-  background-color: var(--demo-surface);
+  --fade-below: 0rem;
+
+  background: none;
   border: 0;
-  border-block-start: var(--demo-line);
-  border-radius: 0;
-  box-shadow: none;
-  margin: 0;
-}
-
-.demo-example-code::details-content {
-  padding: 0;
-}
-
-.demo-example-code summary {
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: normal;
-  line-height: var(--line-height);
-  margin: 0;
-  padding: 0.5rem 1.5rem;
-}
-
-/* The frame cuts off everything outside, so the focus ring goes inside. */
-.demo-example-code summary {
-  outline-offset: -4px;
-}
-
-.demo-example-code pre {
-  background-color: transparent;
-  border: 0;
-  border-radius: 0;
-  margin: 0;
-  max-block-size: 24rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin: 1.5rem 0 0;
+  mask: linear-gradient(to left, transparent, #000 8rem) intersect, linear-gradient(to top, transparent, #000 var(--fade-below));
+  max-block-size: 18rem;
   overflow: auto;
+  padding: 0 8rem var(--fade-below) 0;
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+
+  &:is(:hover, :focus-visible) {
+    mask: none;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  code {
+    color: var(--color-muted);
+  }
+}
+
+.demo-example-code-long {
+  --fade-below: 9rem;
+}
+
+/* Both centered, the code doesn't grow with the example. */
+@media (width >= 64rem) {
+  .demo-example {
+    align-items: center;
+    column-gap: 4rem;
+    display: grid;
+    grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+
+    > h3,
+    > .demo-example-preview {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    > h3 + .demo-example-preview {
+      grid-row: 3;
+    }
+
+    > .demo-example-code {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      margin: 0;
+    }
+  }
 }
 
 /* Color swatches */
 .demo-swatches {
   display: grid;
   gap: var(--space);
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
 }
 
 .demo-swatch {
   border: var(--demo-line);
-  border-radius: var(--demo-radius);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -382,47 +534,40 @@ html {
   background-color: transparent;
   border: 0;
   display: block;
-  font-size: 0.875rem;
-  overflow: hidden;
+  font-size: 0.8125rem;
   padding: 0.5rem 0.625rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Footer */
 .demo-footer {
-  border-block-start: var(--demo-line);
-  font-size: 0.875rem;
-  padding-block: 2rem;
+  padding-block: 7rem 4rem;
+  text-align: center;
 }
 
-/* The install command is a code block like any other, just more compact.
- * The hero is tinted already, so the block takes the page color. */
-.demo-hero pre {
-  background-color: var(--color-bg);
-  padding-block: 0.5rem;
+.demo-footer p {
+  margin: 0 auto;
 }
 
-.demo-hero pre,
-.demo-section > pre {
-  border: var(--demo-line);
-  border-radius: var(--demo-radius);
+.demo-footer p:first-child {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+  margin-block-end: 0.5rem;
 }
 
-.demo-hero pre {
-  border: 1px solid transparent;
-}
-
+/* Small screens: only the clock, the name is for screen readers. */
 @media (width < 48rem) {
   .demo-header .layout {
-    gap: 0.75rem;
+    gap: 0.625rem;
   }
-}
 
-/* Very small screens: the GitHub link is also in the footer. */
-@media (width < 22rem) {
   .demo-header-link {
     display: none;
+  }
+
+  .demo-header .demo-midnight span {
+    clip-path: inset(50%);
+    position: absolute;
   }
 }
 
@@ -434,39 +579,6 @@ html {
   z-index: 20;
 }
 
-/* Midnight
- *
- * The button in the corner takes princss away from the examples: `all: revert`
- * goes back to the browser's own styles. The rest of the page stays. This
- * block comes last, so it wins over the rules above.
- */
-.demo-midnight {
-  background-color: var(--color-secondary);
-  border: 1px solid transparent;
-  color: var(--color-on-secondary);
-  inset-block-end: 1rem;
-  inset-inline-end: 1rem;
-  margin: 0;
-  position: fixed;
-  z-index: 10;
-}
-
-.demo-midnight:hover,
-.demo-midnight:focus-visible {
-  background-color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
-}
-
-/* The button is violet in both modes, so its icon keeps the light mode colors. */
-.demo-midnight .demo-icon {
-  color-scheme: light;
-  stroke: #303841;
-}
-
-/* Room for the button, so it never covers the end of the footer. */
-.demo-footer {
-  padding-block-end: 5rem;
-}
-
 .demo-is-midnight .demo-example-preview {
   accent-color: auto;
   color: canvastext;
@@ -476,7 +588,8 @@ html {
   overflow-x: auto;
 }
 
-.demo-is-midnight .demo-example-preview * {
+/* Not inside of drawings: there it would drop attributes like `d` and `fill`. */
+.demo-is-midnight .demo-example-preview :not(svg, svg *) {
   &,
   &::after,
   &::before,
@@ -507,3 +620,4 @@ html {
     all: revert;
   }
 }
+

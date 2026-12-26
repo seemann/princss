@@ -103,14 +103,23 @@ deploy steps. `deploy.yml` runs only on pushes to `master`.
 **Trade-off:** Deploy runs neither lint nor `build:css`. It relies on
 `master` changing only through pull requests with green CI.
 
-## The demo is drawn like a fairy tale
+## The demo is a fairy tale book
 
-**Why:** The texts already played with fairy tales. Drawings in one style
-(dark outline, flat colors) replace the emojis, which look different on every
-system. Quotes come from the public domain (Grimm, Andersen, Perrault), so
-names from films stay out. Only the frame of the page follows the drawings;
-the examples show princss unchanged, so the demo promises nothing the package
-doesn't have.
+**Why:** The texts already played with fairy tales, and the new look is made
+of paper and ink. The page opens with a book: the title on the left, a real
+form on the right. Below it everything lies open on one page, without boxes
+around the chapters and examples, because frames in frames looked restless.
+The code always stands on the right, muted, no higher than 18rem and fading
+out, so the examples come first. Swapping the sides from example to example was
+tried and dropped.
+The pictures are ink drawings with watercolor (before: flat vector drawings,
+before that: emojis, which look different on every system). Quotes come from the
+public domain (Grimm, Andersen, Perrault), so names from films stay out. Only
+the frame of the page follows the drawings; the examples show princss unchanged,
+so the demo promises nothing the package doesn't have.
+**Trade-off:** The pictures are WebP files instead of small SVGs, because the
+watercolor filters are slow and look different in every browser. The script that
+draws them is in the repository.
 
 ## axe checks the demo in CI
 
