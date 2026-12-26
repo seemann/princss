@@ -1,9 +1,9 @@
 /* Focus
  *
  * Like a bookplate: whatever has the focus lies on a plate of paper with a
- * line in the focus color around it and a shadow below. The ring has the same
- * shape everywhere. This file is imported after the controls, because the
- * ring replaces their own outline and shadow.
+ * fine line in the focus color around it and a hint of shadow below. The ring
+ * has the same shape everywhere. This file is imported after the controls,
+ * because the ring replaces their own outline and shadow.
  *
  * Most elements show it for keyboard users only. Fields show it on every
  * focus: browsers disagree on which fields count as typing, so with
@@ -15,11 +15,10 @@
 label:has(> :is([type='checkbox'], [type='radio']):focus-visible),
 :is(input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']), select, textarea):focus-within {
   box-shadow:
-    0 0 0 5px var(--color-surface),
-    0 3px 3px 5px color-mix(in srgb, var(--color-shadow) 18%, transparent),
-    0 8px 16px 4px color-mix(in srgb, var(--color-shadow) 30%, transparent);
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
+    0 0 0 4px var(--color-surface),
+    0 2px 4px 3px color-mix(in srgb, var(--color-shadow) 16%, transparent);
+  outline: 1px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 /* These have no corners or ground of their own. */
@@ -38,6 +37,6 @@ label > :is([type='checkbox'], [type='radio']):focus-visible {
  * field nor the icon matches `:focus`, only the field `:focus-within`. */
 input:focus-within:not(:focus)::-webkit-calendar-picker-indicator {
   border-radius: calc(var(--radius) / 2); /* 3px */
-  outline: 2px solid var(--color-focus);
+  outline: 1px solid var(--color-focus);
   outline-offset: 1px;
 }

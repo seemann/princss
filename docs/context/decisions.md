@@ -241,7 +241,10 @@ read, the page has to check its own colors.
 
 **Why:** The ring used to differ from element to element and filled buttons,
 which looked like hover. Now it is one shape everywhere, with paper between
-the element and the line, and changes nothing inside.
+the element and the line, and changes nothing inside. A 2px line with a strong
+shadow was too loud, because fields show it on every click.
+**Trade-off:** The strictest level of WCAG (AAA) asks for a line of 2px. The
+color has enough contrast for AA.
 
 ## Hovered buttons swap their colors, but not on touch screens
 

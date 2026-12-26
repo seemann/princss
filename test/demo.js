@@ -298,7 +298,7 @@ describe('demo', { concurrency: true }, () => {
           });
         });
         const expected = rings[0][1];
-        assert.match(expected, /^2px solid .* 4px 6px$/);
+        assert.match(expected, /^1px solid .* 3px 6px$/);
         assert.deepEqual(rings.filter(([, ring]) => ring !== expected), []);
       });
 
@@ -372,7 +372,7 @@ describe('demo', { concurrency: true }, () => {
           .filter((element) => {
             element.focus({ focusVisible: true });
             const { outlineStyle, outlineWidth } = getComputedStyle(element);
-            return outlineStyle !== 'solid' || parseFloat(outlineWidth) < 2;
+            return outlineStyle !== 'solid' || parseFloat(outlineWidth) < 1;
           })
           .map((element) => element.outerHTML.slice(0, 80)));
         assert.deepEqual(missing, []);
