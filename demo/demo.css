@@ -322,9 +322,14 @@ html {
 
 .demo-example-code {
   background-color: var(--demo-surface);
-  border-block-end: 0;
+  border: 0;
   border-block-start: var(--demo-line);
+  border-radius: 0;
+  box-shadow: none;
   margin: 0;
+}
+
+.demo-example-code::details-content {
   padding: 0;
 }
 
@@ -334,6 +339,19 @@ html {
   font-weight: normal;
   margin: 0;
   padding: 0.5rem 1.5rem;
+}
+
+/* The frame cuts off everything outside, so the focus ring goes inside. */
+.demo-example-code summary {
+  outline-offset: -4px;
+
+  &:not(:focus-visible) {
+    outline: 0;
+  }
+}
+
+.demo-example-code[open] summary {
+  border: 0;
 }
 
 .demo-example-code pre {
@@ -466,8 +484,10 @@ html {
 
 .demo-is-midnight .demo-example-preview * {
   &,
+  &::after,
   &::before,
   &::backdrop,
+  &::details-content,
   &::file-selector-button,
   &::placeholder,
   &::-webkit-color-swatch,

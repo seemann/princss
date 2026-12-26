@@ -96,9 +96,11 @@ The rules in full:
 - Colors use `light-dark()`. Text colors must reach WCAG AA (4.5:1) in light
   and dark mode.
 - Select: `appearance: base-select` with `::picker-icon` drawn by
-  `clip-path`; Firefox keeps its native arrow. Never draw the arrow with a
-  gradient or a background image. The only one a select has is the soft
-  gradient of the buttons.
+  `clip-path`; without support (Firefox) the parent of the select draws the
+  same arrow in `::after`. Never draw the arrow with a gradient or a
+  background image. The only one a select has is the soft gradient of the
+  buttons, in Firefox an inner shadow, because the open list takes over the
+  background.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
   `:focus-visible`. The ring looks the same on all of them, see

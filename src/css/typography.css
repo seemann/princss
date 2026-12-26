@@ -231,27 +231,64 @@ pre code {
 
 /* Details
  *
- * Between two thin lines, like an entry in a table of contents. Details below
- * each other share the line between them. The open content gets some space.
+ * A sheet of paper: closed it looks like a dropdown and is as high as one,
+ * open it holds the content. Details below each other become one sheet.
  */
 details {
-  border-block: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
   margin-block-end: var(--space); /* 16px */
-  padding-block: calc(var(--space) / 2); /* 8px */
+}
+
+details:has(+ details) {
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+  margin-block-end: 0;
 }
 
 details + details {
-  border-block-start: 0;
-  margin-block-start: calc(var(--space) * -1);
+  border-start-end-radius: 0;
+  border-start-start-radius: 0;
+  margin-block-start: -1px; /* the two borders become one */
 }
 
+/* The fine line is the one of fields and buttons, see button.css. */
 summary {
+  border-radius: calc(var(--radius) - 1px); /* less the border of the sheet */
   cursor: pointer;
+  display: block; /* without the triangle of the browser */
   font-weight: 600;
+  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  outline-offset: -3px;
+  padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
+  padding-inline: calc(var(--space) * 0.75) calc(var(--space) * 1.5 + 0.75em); /* 12px, 36px with the arrow */
+  position: relative;
 }
 
-summary::marker {
-  color: var(--color-primary);
+/* Square where the sheet is square. */
+details:has(+ details) > summary {
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+}
+
+details + details > summary {
+  border-start-end-radius: 0;
+  border-start-start-radius: 0;
+}
+
+/* The arrow of selects, see form.css. */
+summary::after {
+  background-color: currentcolor;
+  block-size: 0.55em;
+  clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
+  content: '';
+  inline-size: 0.75em;
+  inset-block: 0;
+  inset-inline-end: calc(var(--space) * 0.75); /* 12px */
+  margin-block: auto;
+  position: absolute;
 }
 
 @media (hover: hover) {
@@ -261,11 +298,34 @@ summary::marker {
 }
 
 details[open] > summary {
-  margin-block-end: calc(var(--space) / 2); /* 8px */
+  border-block-end: 1px solid var(--color-line);
+}
+
+/* Open, the line goes. The focus ring is an outline, too, and stays. */
+details[open] > summary:not(:focus-visible) {
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+  outline: 0;
+}
+
+details[open] > summary::after {
+  rotate: 180deg;
+}
+
+/* Only while open: the padding would show below a closed summary. */
+details[open]::details-content {
+  padding: calc(var(--space) * 0.75); /* 12px */
 }
 
 details > :last-child {
   margin-block-end: 0;
+}
+
+/* High contrast mode replaces background colors, except system colors. */
+@media (forced-colors: active) {
+  summary::after {
+    background-color: canvastext;
+  }
 }
 
 /* Lists

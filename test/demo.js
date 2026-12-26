@@ -247,7 +247,7 @@ describe('demo', { concurrency: true }, () => {
         const rings = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = `<a href="#">x</a> <button>x</button> <a class="button" href="#">x</a><input type="submit"><input type="text"><input type="range"><input type="file"><input type="color">
-            <select><option>x</option></select><textarea></textarea><details><summary>x</summary></details><label><input type="checkbox"> x</label><label><input type="radio"> x</label>`;
+            <select><option>x</option></select><textarea></textarea><details><summary>x</summary></details><details open><summary>x</summary>x</details><label><input type="checkbox"> x</label><label><input type="radio"> x</label>`;
           return [...preview.querySelectorAll('a, button, input, select, textarea, summary')].map((element) => {
             element.focus({ focusVisible: true });
             const box = element.matches('label > *') ? element.parentElement : element;
@@ -258,6 +258,82 @@ describe('demo', { concurrency: true }, () => {
         const expected = rings[0][1];
         assert.match(expected, /^2px solid .* 4px 6px$/);
         assert.deepEqual(rings.filter(([, ring]) => ring !== expected), []);
+      });
+
+      test('the text of buttons is centered on its capital letters in any font', async () => {
+        const page = await openDemo();
+        const offsets = await page.evaluate(async () => {
+          // A font that sits low in its line, with the measures of Segoe UI on Windows.
+          const face = new FontFace('Low', ['Liberation Sans', 'DejaVu Sans', 'Inter', 'Arial'].map((name) => `local('${name}')`).join(), { ascentOverride: '108%', descentOverride: '25%' });
+          document.fonts.add(await face.load());
+          const preview = document.querySelector('.demo-example-preview');
+          preview.style.setProperty('--font-body', 'Low');
+          preview.style.fontFamily = 'Low';
+          preview.innerHTML = '<button>H<i></i></button><a class="button" href="#">H<i></i></a><i id="cap" style="block-size: 1cap"></i>';
+          preview.querySelectorAll('i').forEach((strut) => { strut.style.display = 'inline-block'; });
+          const cap = preview.querySelector('#cap').getBoundingClientRect().height;
+          return [...preview.querySelectorAll('button, .button')].map((button) => {
+            const { top, height } = button.getBoundingClientRect();
+            return [height, button.querySelector('i').getBoundingClientRect().bottom - cap / 2 - top - height / 2];
+          });
+        });
+        for (const [height, offset] of offsets) {
+          assert.ok(Math.abs(height - 40) < 0.1, `height ${height}`);
+          assert.ok(Math.abs(offset) <= 0.6, `off by ${offset}px`);
+        }
+      });
+
+      test('every dropdown has the chevron of princss, not the one of the browser', async () => {
+        const page = await openDemo();
+        const arrows = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<p><label>x</label><select><option>x</option></select></p><label>x <select><option>x</option></select></label><p id="hidden"><select style="display: none"><option>x</option></select></p>';
+          return [...preview.children].map((parent) => {
+            const select = parent.querySelector('select');
+            if (CSS.supports('appearance: base-select')) return getComputedStyle(select).appearance === 'base-select' ? 'icon' : 'native';
+            const arrow = getComputedStyle(parent, '::after');
+            return [getComputedStyle(select).appearance, getComputedStyle(select).backgroundImage, arrow.position, parseFloat(arrow.blockSize) > 0].join(' ');
+          });
+        });
+        const base = await page.evaluate(() => CSS.supports('appearance: base-select'));
+        assert.deepEqual(arrows, base ? ['icon', 'icon', 'icon'] : ['none none absolute true', 'none none absolute true', 'none none absolute false']);
+      });
+
+      test('the chevron of a dropdown is inside of it, also from right to left', async () => {
+        const page = await openDemo();
+        const sides = await page.evaluate(() => {
+          if (CSS.supports('appearance: base-select')) return [];
+          const preview = document.querySelector('.demo-example-preview');
+          return ['ltr', 'rtl'].map((dir) => {
+            preview.innerHTML = `<p dir="${dir}" style="position: relative"><select><option>x</option></select></p>`;
+            const { left, right } = getComputedStyle(preview.firstChild, '::after');
+            return Math.round(parseFloat(dir === 'ltr' ? right : left));
+          });
+        });
+        assert.ok(sides.every((side) => side === 13), sides.join(' '));
+      });
+
+      test('disabled controls lie flat', async () => {
+        const page = await openDemo();
+        const raised = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<fieldset disabled><button>x</button><input type="submit"><input type="text"><input type="checkbox"><select><option>x</option></select><select multiple></select><textarea></textarea></fieldset>';
+          return [...preview.querySelectorAll('fieldset > *')].map((element) => getComputedStyle(element)).filter(({ boxShadow, cursor }) => boxShadow !== 'none' || cursor !== 'not-allowed').length;
+        });
+        assert.equal(raised, 0);
+      });
+
+      test('everything on the demo page itself shows its focus, too', async () => {
+        const page = await openDemo();
+        const missing = await page.evaluate(() => [...document.querySelectorAll('body :is(a, button, summary, pre[tabindex])')]
+          .filter((element) => element.checkVisibility() && !element.closest('.demo-example-preview'))
+          .filter((element) => {
+            element.focus({ focusVisible: true });
+            const { outlineStyle, outlineWidth } = getComputedStyle(element);
+            return outlineStyle !== 'solid' || parseFloat(outlineWidth) < 2;
+          })
+          .map((element) => element.outerHTML.slice(0, 80)));
+        assert.deepEqual(missing, []);
       });
 
       test('focus alone does not fill a button', async () => {
@@ -444,15 +520,26 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(colors.length, 1, colors.join(' '));
       });
 
-      test('details below each other share one line', async () => {
+      test('details below each other are one sheet, closed as high as a field', async () => {
         const page = await openDemo();
-        const [gap, ...lines] = await page.evaluate(() => {
+        const { heights, inner, radii, overlaps, starts } = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
-          preview.innerHTML = '<details><summary>x</summary><p>x</p></details><details><summary>x</summary></details><p>x</p>';
-          const [first, second] = preview.querySelectorAll('details');
-          return [second.getBoundingClientRect().top - first.getBoundingClientRect().bottom, getComputedStyle(first).borderBlockEndWidth, getComputedStyle(second).borderBlockStartWidth, getComputedStyle(second).borderBlockEndWidth];
+          preview.innerHTML = `<input type="text">${'<details><summary>x</summary>Text without an element</details>'.repeat(3)}<hr><details open><summary><i>x</i> <b>x</b></summary><i>x</i></details>`;
+          const sheets = [...preview.querySelectorAll('details')].slice(0, 3);
+          const box = (element) => element.getBoundingClientRect();
+          return {
+            heights: [preview.querySelector('input'), ...sheets].map((element) => box(element).height),
+            inner: sheets.map((sheet) => getComputedStyle(sheet.querySelector('summary'))).map((style) => [style.borderTopLeftRadius, style.borderBottomLeftRadius].map(parseFloat)),
+            radii: sheets.map((sheet) => [getComputedStyle(sheet).borderTopLeftRadius, getComputedStyle(sheet).borderBottomLeftRadius].map(parseFloat)),
+            overlaps: [1, 2].map((index) => Math.round(box(sheets[index - 1]).bottom - box(sheets[index]).top)),
+            starts: [...preview.querySelectorAll('i')].map((element) => box(element).left),
+          };
         });
-        assert.deepEqual([Math.round(gap), ...lines], [0, '1px', '0px', '1px']);
+        assert.deepEqual(heights, [40, 40, 40, 40]);
+        assert.deepEqual(radii, [[6, 0], [0, 0], [0, 6]]);
+        assert.deepEqual(inner, [[5, 0], [0, 0], [0, 5]]);
+        assert.deepEqual(overlaps, [1, 1]);
+        assert.ok(Math.abs(starts[0] - starts[1]) <= 1, starts.join(' '));
       });
 
       test('dialogs follow `--radius`, their backdrop does not need shadows', async () => {
@@ -474,7 +561,10 @@ describe('demo', { concurrency: true }, () => {
         const [button, dropdown, list] = await page.evaluate(() => ['#button button', '#select', '#select-multiple']
           .map((selector) => getComputedStyle(document.querySelector(selector)).backgroundImage));
         assert.match(button, /^linear-gradient/);
-        assert.equal(dropdown, button);
+        // Firefox shows the gradient in the open list, too, so an inner shadow draws it there.
+        const { base, shadow } = await page.evaluate(() => ({ base: CSS.supports('appearance: base-select'), shadow: getComputedStyle(document.querySelector('#select')).boxShadow }));
+        assert.equal(dropdown, base ? button : 'none');
+        assert.equal(shadow.includes('inset'), !base);
         assert.equal(list, 'none');
       });
 

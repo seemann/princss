@@ -70,10 +70,13 @@ Buttons, checkboxes, radios and links keep `:focus-visible`.
 ## Select arrow from `::picker-icon` and `clip-path` (#6)
 
 **Why:** `appearance: base-select` lets the arrow be styled with plain CSS in
-Chrome and Safari. Firefox doesn't support it yet and keeps its native
-arrow.
-**Trade-off:** Firefox ignores `line-height` and `padding-inline-end` on the
-native arrow, so it looks smaller there.
+Chrome and Safari. Firefox doesn't support it yet, and its native arrow
+sticks to the edge whatever the padding. So the parent of the select draws the
+chevron in `::after`, placed on the select with anchor positioning. A wrapper
+element would do the same, but everyone would have to write it.
+**Trade-off:** This uses up the `::after` of the parent and works for one
+select per parent. With several, Firefox keeps the native arrows. Both rules
+can go once Firefox supports `base-select`.
 
 ## Checkboxes and radios at `1.25em` (#6)
 
@@ -247,6 +250,22 @@ marks what you can click and what is active.
 and set them in italics, which works for one line and for several paragraphs.
 The source goes into the `figcaption` of a `figure`, because HTML doesn't
 want it inside the `blockquote`.
+
+## The text of buttons is centered on its capital letters
+
+**Why:** Fonts leave more room above the letters than below. With Segoe UI on
+Windows the text sat about 1px too low. `text-box` cuts that room off, so the
+text is centered in every font. Fields can't do it, browsers don't trim the
+text inside of inputs.
+
+## Details look like a dropdown
+
+**Why:** Details are something to click, so they lie on the paper like other
+controls and share the height and the arrow of selects. Plain lines with the
+triangle of the browser were tried and dropped: they looked like text, and
+the triangle has another size in every browser. The arrow is placed on its
+own instead of with flexbox, so a link or bold word in a summary stays in the
+text.
 
 ## Tables are set like in a book
 

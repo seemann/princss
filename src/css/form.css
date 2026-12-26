@@ -187,7 +187,8 @@ textarea {
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 }
 
-select:not([multiple], [size]:not([size='1'])) {
+/* `:where()` keeps the specificity low, so disabled selects can lie flat. */
+select:where(:not([multiple], [size]:not([size='1']))) {
   background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
   background-origin: border-box;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
@@ -263,9 +264,9 @@ textarea {
  *
  * Selects share the field look (see Fields above). Where the browser supports
  * `appearance: base-select` (Chrome, Edge, Safari), princss draws the arrow
- * as a chevron in the text color via `::picker-icon`. Other browsers, like
- * Firefox, keep their native arrow. The open list of options always stays
- * native.
+ * as a chevron in the text color via `::picker-icon`. In other browsers, like
+ * Firefox, the element around the select draws the same chevron. The open list
+ * of options always stays native.
  */
 
 /* Only dropdowns: list boxes show their options and need no arrow. */
@@ -273,7 +274,7 @@ textarea {
   /* A long option in a narrow select breaks onto a second line in Chrome. The
    * fixed height and the clipping hide it, so the select stays one line high
    * and the arrow stays visible. */
-  select:not([multiple], [size]:not([size='1'])) {
+  select:where(:not([multiple], [size]:not([size='1']))) {
     align-items: start;
     appearance: base-select;
     block-size: calc(1lh + var(--space)); /* 40px */
@@ -318,12 +319,58 @@ textarea {
  * padding, which includes the border.
  */
 @supports not (appearance: base-select) {
-  select:not([multiple], [size]:not([size='1'])) {
+  select:where(:not([multiple], [size]:not([size='1']))) {
+    /* The list takes over the background, so an inner shadow stands in for
+     * the gradient. */
+    background-image: none;
+    box-shadow:
+      inset 0 -1.5em 1em -1em color-mix(in srgb, var(--color-shadow) 3%, transparent),
+      0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
     min-block-size: calc(1em * var(--line-height) + var(--space));
+  }
+
+  /* The native arrow sticks to the edge and can't be moved. The parent draws
+   * the chevron instead, and anchor positioning puts it on the select. That
+   * works for one select per parent, others keep the native arrow. */
+  @supports (anchor-scope: --princss-select) {
+    :has(> select:not([multiple], [size]:not([size='1']))):not(:has(> select ~ select)) {
+      anchor-scope: --princss-select;
+
+      &::after {
+        background-color: currentcolor;
+        block-size: min(0.55em, anchor-size(block, 0px)); /* nothing without a visible select */
+        clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
+        content: '';
+        font-size: var(--font-size);
+        inline-size: 0.75em;
+        inset-block: anchor(start, 0) anchor(end, 0);
+        inset-inline-end: calc(anchor(self-end, 0px) + var(--space) * 0.75 + 1px); /* 13px */
+        margin-block: auto;
+        pointer-events: none;
+        position: absolute;
+        position-anchor: --princss-select;
+      }
+
+      &:has(> select:disabled)::after {
+        opacity: 0.5;
+      }
+
+      > select {
+        anchor-name: --princss-select;
+        appearance: none;
+        padding-inline-end: calc(var(--space) * 1.5 + 0.75em); /* 36px */
+      }
+    }
+
+    @media (forced-colors: active) {
+      :has(> select:not([multiple], [size]:not([size='1']))):not(:has(> select ~ select))::after {
+        background-color: canvastext;
+      }
+    }
   }
 }
 
-select:is([multiple], [size]:not([size='1'])) {
+select:where([multiple], [size]:not([size='1'])) {
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 }
 
@@ -420,7 +467,7 @@ label:has(> :disabled) {
  * Show that disabled controls can't be used, including controls inside a
  * disabled fieldset. They lie flat, without a shadow.
  */
-:disabled {
+:is(button, fieldset, input, select, textarea):disabled {
   cursor: not-allowed;
 }
 

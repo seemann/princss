@@ -40,6 +40,31 @@ button,
 }
 
 /**
+ * Fonts leave more room above the letters than below, on Windows about 2px, so
+ * the text sits too low. Cut that room off and center the capital letters.
+ * The padding makes up for it, the button stays one line plus `--space` high.
+ */
+@supports (text-box: trim-both cap alphabetic) {
+  button,
+  .button {
+    padding-block: calc((1lh - 1cap + var(--space)) / 2 - 1px);
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Safari doesn't trim the text of inputs, so they would only grow. It is the
+   * only browser with `hanging-punctuation`. */
+  @supports not (hanging-punctuation: first) {
+    [type='button'],
+    [type='reset'],
+    [type='submit'],
+    ::file-selector-button {
+      padding-block: calc((1lh - 1cap + var(--space)) / 2 - 1px);
+      text-box: trim-both cap alphabetic;
+    }
+  }
+}
+
+/**
  * Buttons sit in the line like words. A little space around them keeps
  * buttons apart when they stand side by side or wrap onto the next line.
  */
