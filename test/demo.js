@@ -157,6 +157,90 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(after.filter((color, index) => color === before[index]), []);
       });
 
+      test('headings and code keep the text on a grid of `--space` / 4', async () => {
+        const page = await openDemo();
+        for (const space of ['1rem', '1.25rem']) {
+          await page.addStyleTag({ content: `:root { --space: ${space}; }` });
+          const off = await page.evaluate(() => {
+            const step = parseFloat(getComputedStyle(document.documentElement).fontSize) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')) / 4;
+            const headings = [...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)')]
+              .map((element) => [element.localName, parseFloat(getComputedStyle(element).lineHeight) / step])
+              .filter(([, lines]) => Math.abs(lines - Math.round(lines)) > 0.02);
+            const p = document.querySelector('.demo-example-preview').appendChild(document.createElement('p'));
+            p.textContent = 'x';
+            const { height } = p.getBoundingClientRect();
+            p.innerHTML = 'x <code>x</code> <kbd>x</kbd> <small>x</small> <sup>x</sup>';
+            const mixed = p.getBoundingClientRect().height;
+            p.remove();
+            return Math.abs(mixed - height) > 0.5 ? [...headings, ['code line', mixed]] : headings;
+          });
+          assert.deepEqual(off, [], `--space: ${space}`);
+        }
+      });
+
+      test('the last element in a fieldset or table cell adds no space of its own', async () => {
+        const page = await openDemo();
+        const rest = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<fieldset><p>x</p></fieldset><table><tr><td><p>x</p></td></tr></table>';
+          return [...preview.querySelectorAll('p')].map((p) => getComputedStyle(p).marginBlockEnd);
+        });
+        assert.deepEqual(rest, ['0px', '0px']);
+      });
+
+      test('a button in a table cell has the same space above and below', async () => {
+        const page = await openDemo();
+        const off = await page.evaluate(() => {
+          const button = document.querySelector('.demo-example-preview td > button');
+          const [inner, outer] = [button, button.parentElement].map((element) => element.getBoundingClientRect());
+          return Math.abs((inner.top - outer.top) - (outer.bottom - inner.bottom));
+        });
+        assert.ok(off <= 1, `${off}px off center`);
+      });
+
+      test('text uses two weights, normal and 600', async () => {
+        const page = await openDemo();
+        const weights = await page.evaluate(() => [...new Set([...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, p, legend, label, caption, th, td, dt, summary, button, input, select)')]
+          .map((element) => getComputedStyle(element).fontWeight))].sort());
+        assert.deepEqual(weights, ['400', '600']);
+      });
+
+      test('buttons in a `menu` are as far apart as `--space` / 2', async () => {
+        const page = await openDemo();
+        const gap = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<menu><li><button>A</button></li><li><button>B</button></li></menu>';
+          const [a, b] = [...preview.querySelectorAll('button')].map((button) => button.getBoundingClientRect());
+          return b.left - a.right;
+        });
+        assert.equal(gap, 8);
+      });
+
+      test('`--space` on a part of the page changes all spacing there', async () => {
+        const page = await openDemo();
+        const same = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<h2>x</h2><p>x</p><label>x</label><button>x</button><input><ul><li>x</li></ul><table><tr><td>x</td><td>x</td></tr></table><hr><p>x</p>';
+          const properties = { h2: 'marginBlockEnd', p: 'marginBlockEnd', label: 'marginBlockEnd', button: 'paddingBlockStart', input: 'paddingBlockStart', ul: 'paddingInlineStart', td: 'paddingBlockStart', hr: 'marginBlockStart' };
+          const read = () => Object.entries(properties).map(([element, property]) => [element, parseFloat(getComputedStyle(preview.querySelector(element))[property])]);
+          const before = read();
+          preview.style.setProperty('--space', '2rem');
+          const after = read();
+          return before.filter(([, value], index) => !(after[index][1] > value));
+        });
+        assert.deepEqual(same, []);
+      });
+
+      test('headings use `--font-heading`, everything else `--font-body`', async () => {
+        const page = await openDemo();
+        const fonts = await page.evaluate(() => {
+          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont';
+          const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
+          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)'), read('.demo-example-preview :is(p, label, button, input, td, th, dt)')];
+        });
+        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
+      });
+
       test('the arrow of selects is not a background image', async () => {
         const page = await openDemo();
         const images = await page.locator('select').evaluateAll((selects) => selects.map((select) => getComputedStyle(select).backgroundImage));

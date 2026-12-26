@@ -10,9 +10,13 @@ table {
 }
 
 caption {
-  font-weight: bold;
+  font-weight: 600;
   padding-block-end: calc(var(--space) / 2); /* 8px */
   text-align: start;
+}
+
+th {
+  font-weight: 600;
 }
 
 th,
@@ -21,6 +25,11 @@ td {
   padding-block: calc(var(--space) / 2); /* 8px */
   padding-inline: calc(var(--space) / 2); /* 8px */
   text-align: start;
+}
+
+/* The space around a cell is its padding, text adds none of its own. */
+:is(th, td) > :is(dl, menu, ol, p, ul):last-child {
+  margin-block-end: 0;
 }
 
 thead th {

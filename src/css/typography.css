@@ -4,7 +4,9 @@
  * Headlines
  *
  * More space above than below, so a heading belongs to the text it
- * introduces. No space above when it opens a container.
+ * introduces. No space above when it opens a container. The line height is
+ * rounded up to a quarter of `--space`, so headings of every size keep the
+ * text below on the same grid.
  */
 h1,
 h2,
@@ -12,8 +14,11 @@ h3,
 h4,
 h5,
 h6 {
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 48px for h1 */
   margin-block: calc(var(--space) * 2) calc(var(--space) / 2); /* 32px 8px */
+  text-wrap: balance;
 }
 
 :is(h1, h2, h3, h4, h5, h6):first-child {
@@ -25,23 +30,29 @@ h6 {
  * smaller one, starting at `--font-size` for h6 (see variables.css).
  */
 h1 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 5)); /* 40px, 49px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 5)); /* 32px, 40px */
 }
 
 h2 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 33px, 39px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 28px, 33px */
+}
+
+/* Large type looks more widely set than small type. */
+h1,
+h2 {
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 28px, 31px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 24px, 28px */
 }
 
 h4 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* 23px, 25px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* 21px, 23px */
 }
 
 h5 {
-  font-size: calc(var(--font-size) * var(--scale)); /* 19px, 20px */
+  font-size: calc(var(--font-size) * var(--scale)); /* 18px, 19px */
 }
 
 h6 {
@@ -71,6 +82,14 @@ h4,
 h5,
 h6 {
   max-inline-size: var(--measure);
+}
+
+/* Keep single words off the last line. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
 }
 
 /* Quotes */
@@ -167,8 +186,12 @@ kbd {
   white-space: nowrap;
 }
 
+/* Monospace looks larger than the text around it. With its own line height
+ * it would also push the lines of a paragraph apart. */
 code,
 kbd {
+  font-size: 0.9em;
+  line-height: 1;
   padding-block: 0.125em;
   padding-inline: 0.25em;
 }
@@ -193,6 +216,8 @@ pre {
 /* Code blocks are usually written as `<pre><code>`: the `pre` draws the box. */
 pre code {
   background-color: transparent;
+  font-size: inherit;
+  line-height: inherit;
   padding: 0;
 }
 
@@ -206,7 +231,7 @@ details {
 
 summary {
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 details[open] > summary {
@@ -240,9 +265,10 @@ ol {
 }
 
 /* `menu` is a list of commands, so it looks like a toolbar: side by side,
- * without bullets. Buttons bring their own space above and below. */
+ * without bullets. Buttons bring half of the space between them and all of
+ * the space above and below. */
 menu {
-  column-gap: calc(var(--space) / 2); /* 8px */
+  column-gap: calc(var(--space) / 4); /* 4px */
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -250,7 +276,7 @@ menu {
 }
 
 dt {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 dd {

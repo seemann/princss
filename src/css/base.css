@@ -58,11 +58,12 @@ body {
 /* Anchors */
 a {
   color: var(--color-link);
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 0.2em;
 }
 
-a:focus-visible,
 a:hover {
-  text-decoration: none;
+  text-decoration-color: currentcolor;
 }
 
 /* Dialog and popover
@@ -104,5 +105,5 @@ dialog::backdrop {
 hr {
   border: 0;
   border-block-start: 1px solid var(--color-line);
-  margin-block: 0 var(--space); /* 16px */
+  margin-block: calc(var(--space) * 2); /* 32px */
 }

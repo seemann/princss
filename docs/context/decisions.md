@@ -181,3 +181,25 @@ base colors looks right without changing more.
 **Trade-off:** `--color-button` no longer follows the primary color. Buttons
 are ink and the main action uses the secondary color, so the primary color
 stands out where it marks something.
+
+## Headings in a book face from the device
+
+**Why:** A serif for headings gives the page its book look, without loading a
+font. `--font-heading` lists faces of the same kind that are already on macOS,
+iOS, Windows, Linux and Android, so headings look related, not identical.
+**Trade-off:** Setting only `--font-body` no longer changes the headings.
+
+## Spacing is computed from `--space` where it is used
+
+**Why:** Named steps like `--space-s` on `:root` were tried and dropped. They
+would be computed there once, so `--space` on a part of the page would no
+longer change its spacing. `calc(var(--space) / 2)` in the rules does.
+**Trade-off:** The multiples are written out in every rule: a quarter, a
+half, one or two times `--space`.
+
+## Line heights on a grid, two font weights
+
+**Why:** Line heights of headings are rounded up to a quarter of `--space`
+and inline code no longer stretches its line, so text keeps an even rhythm.
+Emphasis uses the weight 600 everywhere; 500 looks like normal text in fonts
+without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.

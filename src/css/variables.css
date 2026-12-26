@@ -39,18 +39,22 @@
 
   --font-body: system-ui, sans-serif;
 
+  /* A book face that is already on the device: macOS and iOS, Windows,
+   * Linux, Android. */
+  --font-heading: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, 'Noto Serif', serif;
+
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Body text size. Headings are multiples of it. */
   --font-size: 1rem; /* 16px */
   --line-height: 1.5;
 
-  /* Ratio between heading levels: Minor Third on small screens, Major
-   * Third from the medium breakpoint up. */
-  --scale: 1.2;
+  /* Ratio between heading levels, a bit larger from the medium breakpoint
+   * up (Minor Third). */
+  --scale: 1.15;
 
   /* Spacing unit. Space between blocks and inside fields and buttons is
-   * a multiple of it (/ 2, * 1, * 2). Space that belongs to the text, like
+   * a multiple of it (/ 4, / 2, * 1, * 2). Space that belongs to the text, like
    * the padding of `code` or the offset of `sup`, uses `em` instead, so it
    * grows with the font size. */
   --space: 1rem; /* 16px */
@@ -71,6 +75,6 @@
 
 @media (width >= 48rem) { /* medium, 768px */
   :root {
-    --scale: 1.25;
+    --scale: 1.2;
   }
 }
