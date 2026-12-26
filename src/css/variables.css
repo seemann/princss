@@ -37,6 +37,10 @@
   --color-line: color-mix(in srgb, var(--color-text) 18%, var(--color-bg));
   --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
 
+  /* Buttons, fields and dialogs cast small shadows. `transparent` makes the
+   * whole page flat. */
+  --color-shadow: light-dark(var(--color-text), #000);
+
   --font-body: system-ui, sans-serif;
 
   /* A book face that is already on the device: macOS and iOS, Windows,
@@ -65,9 +69,10 @@
   /* Maximum content width of `.layout`. */
   --layout-max: 70rem; /* 1120px */
 
-  /* Corners of fields and code, and of buttons. */
-  --radius: 0.25rem; /* 4px */
-  --radius-button: 100vmax;
+  /* Corners of fields and dialogs, and of buttons. Small things like
+   * checkboxes and code get half of it. */
+  --radius: 0.375rem; /* 6px */
+  --radius-button: var(--radius);
 
   /* Minimum column width of `.grid`. */
   --grid-min: 15rem; /* 240px */

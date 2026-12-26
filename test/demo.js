@@ -25,7 +25,7 @@ describe('demo', { concurrency: true }, () => {
       after(() => browser?.close());
 
       const openDemo = async (options) => {
-        const page = await browser.newPage(options);
+        const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
         await page.goto(server.resolvedUrls.local[0]);
         // The checks skip hidden content, so open the code blocks and the other details.
         await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
@@ -106,14 +106,15 @@ describe('demo', { concurrency: true }, () => {
         const outline = async (selector) => {
           const element = page.locator(`.demo-example-preview ${selector}`).first();
           await element.click();
-          return element.evaluate((node) => getComputedStyle(node).outlineStyle);
+          // The ring sits outside, the fine line of buttons and fields inside.
+          return element.evaluate((node) => parseFloat(getComputedStyle(node).outlineOffset) > 0);
         };
 
         for (const field of ['[type="text"]', '[type="date"]', 'textarea', 'select']) {
-          assert.equal(await outline(field), 'solid', field);
+          assert.equal(await outline(field), true, field);
           await page.keyboard.press('Escape');
         }
-        assert.equal(await outline('button[type="button"]'), 'none');
+        assert.equal(await outline('button[type="button"]'), false);
       });
 
       test('submit buttons are filled and `--color-button` colors a single button', async () => {
@@ -239,6 +240,145 @@ describe('demo', { concurrency: true }, () => {
           return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)'), read('.demo-example-preview :is(p, label, button, input, td, th, dt)')];
         });
         assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
+      });
+
+      test('the keyboard shows the same focus ring on everything', async () => {
+        const page = await openDemo();
+        const rings = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = `<a href="#">x</a> <button>x</button> <a class="button" href="#">x</a><input type="submit"><input type="text"><input type="range"><input type="file"><input type="color">
+            <select><option>x</option></select><textarea></textarea><details><summary>x</summary></details><label><input type="checkbox"> x</label><label><input type="radio"> x</label>`;
+          return [...preview.querySelectorAll('a, button, input, select, textarea, summary')].map((element) => {
+            element.focus({ focusVisible: true });
+            const box = element.matches('label > *') ? element.parentElement : element;
+            const { borderTopLeftRadius, outlineColor, outlineOffset, outlineStyle, outlineWidth } = getComputedStyle(box);
+            return [element.type || element.localName, [outlineWidth, outlineStyle, outlineColor, outlineOffset, borderTopLeftRadius].join(' ')];
+          });
+        });
+        const expected = rings[0][1];
+        assert.match(expected, /^2px solid .* 4px 6px$/);
+        assert.deepEqual(rings.filter(([, ring]) => ring !== expected), []);
+      });
+
+      test('focus alone does not fill a button', async () => {
+        const page = await openDemo();
+        const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
+          const { backgroundColor } = getComputedStyle(button);
+          button.focus({ focusVisible: true });
+          return [backgroundColor, getComputedStyle(button).backgroundColor];
+        });
+        assert.equal(after, before);
+      });
+
+      test('buttons, fields and selects have the same height', async () => {
+        const page = await openDemo();
+        for (const space of ['1rem', '0.625rem']) {
+          await page.addStyleTag({ content: `:root { --space: ${space}; }` });
+          const { heights, expected } = await page.evaluate(() => {
+            const preview = document.querySelector('.demo-example-preview');
+            preview.innerHTML = `<button>x</button><a class="button" href="#">x</a><input type="submit"><input type="reset"><input type="button" value="x"><select><option>x</option></select>
+              <select style="inline-size: 6rem"><option>A much longer name than fits</option></select>
+              ${['text', 'search', 'number', 'email', 'password', 'date', 'time', 'datetime-local', 'month', 'week', 'color'].map((type) => `<input type="${type}">`).join('')}`;
+            return {
+              expected: 24 + 16 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')),
+              heights: [...preview.children].map((element) => [element.type || element.localName, element.getBoundingClientRect().height]),
+            };
+          });
+          assert.deepEqual(heights.filter(([, height]) => Math.abs(height - expected) > 0.5), [], `--space: ${space}`);
+        }
+      });
+
+      test('`--radius: 0` makes every corner of buttons and fields square', async () => {
+        const page = await openDemo();
+        await page.addStyleTag({ content: ':root { --radius: 0px; }' });
+        const round = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview :is(button, .button, input, select, textarea)')]
+          .filter((element) => !['radio', 'range', 'file'].includes(element.type) && parseFloat(getComputedStyle(element).borderTopLeftRadius))
+          .map((element) => element.type || element.localName));
+        assert.deepEqual(round, []);
+      });
+
+      test('a checked box stays where the empty one was', async () => {
+        const page = await openDemo();
+        const tops = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          // The first and last row differ in their borders, so compare the two in between.
+          preview.innerHTML = `<table>${['', '', ' checked', ''].map((state) => `<tr><td>x</td><td><input type="checkbox"${state}></td></tr>`).join('')}</table>`;
+          return [...preview.querySelectorAll('input')].slice(1, 3).map((input) => {
+            const [inner, outer] = [input, input.closest('td')].map((element) => element.getBoundingClientRect());
+            return [inner.top - outer.top, outer.height, (inner.top + inner.bottom - outer.top - outer.bottom) / 2];
+          });
+        });
+        assert.deepEqual(tops[1], tops[0]);
+        assert.ok(Math.abs(tops[0][2]) <= 1.1, `${tops[0][2]}px off center`);
+      });
+
+      for (const colorScheme of ['light', 'dark']) {
+        test(`buttons and fields keep their contrast in every state in ${colorScheme} mode`, async () => {
+          const page = await openDemo({ colorScheme });
+          // axe doesn't hover and skips text on gradients, so compare the colors here.
+          const contrast = (locator, first, second) => locator.evaluate((element, properties) => {
+            const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+            const luminance = (color) => {
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+              const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => value / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const [a, b] = properties.map((property) => luminance(getComputedStyle(property === 'page' ? document.body : element)[property === 'page' ? 'backgroundColor' : property])).sort((x, y) => y - x);
+            return (a + 0.05) / (b + 0.05);
+          }, [first, second]);
+
+          for (const selector of ['button:not([style], :disabled)', '[type="submit"]', '[type="reset"]', 'button[style]']) {
+            const button = page.locator(`#button .demo-example-preview ${selector}`).first();
+            await page.mouse.move(0, 0);
+            const rest = await contrast(button, 'color', 'backgroundColor');
+            await button.hover();
+            const hover = await contrast(button, 'color', 'backgroundColor');
+            assert.ok(Math.min(rest, hover) >= 4.5, `${selector}: ${rest}, hover ${hover}`);
+          }
+          for (const selector of ['#text', '#checkbox1', '#radio1', '#button button']) {
+            const control = page.locator(selector).first();
+            assert.ok(await contrast(control, 'borderTopColor', 'page') >= 3, `border of ${selector}`);
+          }
+        });
+      }
+
+      test('hover styles only apply where the pointer can hover', async () => {
+        const page = await openDemo();
+        const rules = await page.evaluate(() => {
+          const found = [];
+          const collect = (list, media) => {
+            for (const rule of list) {
+              const inside = media || (rule instanceof CSSMediaRule && rule.conditionText.replace(/\s/g, '') === '(hover:hover)');
+              if (rule.selectorText?.includes(':hover') && !inside) found.push(rule.selectorText);
+              if (rule.cssRules) collect(rule.cssRules, inside);
+            }
+          };
+          for (const sheet of document.styleSheets) collect([...sheet.cssRules].filter((rule) => rule instanceof CSSLayerBlockRule), false);
+          return found;
+        });
+        assert.deepEqual(rules, []);
+      });
+
+      test('`--color-shadow: transparent` makes everything flat', async () => {
+        const page = await openDemo();
+        const shadows = () => page.evaluate(() => [...document.querySelectorAll('.demo-example-preview :is(button, input, select, textarea)')]
+          .filter((element) => (getComputedStyle(element).boxShadow.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => {
+            const context = document.createElement('canvas').getContext('2d');
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            return context.getImageData(0, 0, 1, 1).data[3] > 0;
+          })).length);
+        assert.notEqual(await shadows(), 0);
+        await page.addStyleTag({ content: ':root { --color-shadow: transparent; }' });
+        assert.equal(await shadows(), 0);
+      });
+
+      test('at midnight no drawing of princss is left in the examples', async () => {
+        const page = await openDemo();
+        await page.locator('.demo-midnight').click();
+        const mark = await page.locator('#checkbox2').evaluate((box) => getComputedStyle(box, '::before').content);
+        assert.match(mark, /^(none|normal)$/);
       });
 
       test('the arrow of selects is not a background image', async () => {

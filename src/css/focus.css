@@ -1,0 +1,43 @@
+/* Focus
+ *
+ * Like a bookplate: whatever has the focus lies on a plate of paper with a
+ * line in the focus color around it and a shadow below. The ring has the same
+ * shape everywhere. This file is imported after the controls, because the
+ * ring replaces their own outline and shadow.
+ *
+ * Most elements show it for keyboard users only. Fields show it on every
+ * focus: browsers disagree on which fields count as typing, so with
+ * `:focus-visible` a click on a date or select field showed the ring in one
+ * browser and not in the next. `:focus-within` also covers the parts inside a
+ * date field. For checkboxes and radios the ring goes around the label.
+ */
+:focus-visible,
+label:has(> :is([type='checkbox'], [type='radio']):focus-visible),
+:is(input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']), select, textarea):focus-within {
+  box-shadow:
+    0 0 0 5px var(--color-surface),
+    0 3px 3px 5px color-mix(in srgb, var(--color-shadow) 18%, transparent),
+    0 8px 16px 4px color-mix(in srgb, var(--color-shadow) 30%, transparent);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+/* These have no corners or ground of their own. */
+:is(a:not(.button), summary, [type='file'], [type='range']):focus-visible,
+label:has(> :is([type='checkbox'], [type='radio']):focus-visible) {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+label > :is([type='checkbox'], [type='radio']):focus-visible {
+  box-shadow: none;
+  outline: 0;
+}
+
+/* The clock and calendar icon in Chrome. While it has the focus, neither the
+ * field nor the icon matches `:focus`, only the field `:focus-within`. */
+input:focus-within:not(:focus)::-webkit-calendar-picker-indicator {
+  border-radius: calc(var(--radius) / 2); /* 3px */
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}

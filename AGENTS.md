@@ -98,8 +98,13 @@ The rules in full:
 - Select: `appearance: base-select` with `::picker-icon` drawn by
   `clip-path`; Firefox keeps its native arrow. Never draw the arrow with a
   gradient or a background image.
-- Fields (text, date, select, textarea) show the focus ring on `:focus`;
-  buttons, checkboxes, radios and links on `:focus-visible`.
+- Fields (text, date, select, textarea) show the focus ring on every focus
+  (`:focus-within`); buttons, checkboxes, radios and links on
+  `:focus-visible`. The ring looks the same on all of them, see
+  `src/css/focus.css`.
+- Nested corners: inner radius = outer radius minus the distance between them.
+  Buttons and fields are one line of text plus `--space` high.
+- `:hover` styles go inside `@media (hover: hover)`.
 - Comment the why, and the pixel value next to rem values (`/* 16px */`), as
   the existing files do.
 - Media queries use the two breakpoints `(width >= 48rem)` and

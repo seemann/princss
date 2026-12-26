@@ -3,6 +3,10 @@
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
  * The colors come from `--color-button` and `--color-on-button`.
+ *
+ * Buttons lie on the paper of the page: a soft shadow, a hint of a gradient
+ * and a fine line inside. The line is an outline, because its corners follow
+ * those of the button at any `--radius`.
  */
 
 button,
@@ -12,15 +16,20 @@ button,
 ::file-selector-button,
 .button {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-button);
+  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
+  background-origin: border-box;
+  border: 1px solid color-mix(in srgb, var(--color-button) 55%, var(--color-surface));
   border-radius: var(--radius-button);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
   color: var(--color-button);
   cursor: pointer;
   display: inline-block;
   font-size: var(--font-size);
   font-weight: 600;
   line-height: var(--line-height);
-  padding-block: calc(var(--space) / 2); /* 8px */
+  outline: 1px solid color-mix(in srgb, currentcolor 16%, transparent);
+  outline-offset: -4px;
+  padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: var(--space); /* 16px */
   text-align: center;
   text-decoration: none;
@@ -47,10 +56,33 @@ button,
   margin-inline-end: calc(var(--space) / 2); /* 8px */
 }
 
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:active, :disabled),
-[type='file']:not(:disabled)::file-selector-button:hover {
-  background-color: var(--color-button);
-  color: var(--color-on-button);
+/**
+ * Hovered, a button swaps its two colors. Only where the pointer can hover:
+ * on a touch screen a button would stay swapped after a tap.
+ */
+@media (hover: hover) {
+  :is(button, [type='button'], [type='reset'], [type='submit'], .button):hover:not(:active, :disabled),
+  [type='file']:not(:disabled)::file-selector-button:hover {
+    background-color: var(--color-button);
+    border-color: var(--color-button);
+    color: var(--color-on-button);
+  }
+}
+
+/* Pressed, it sinks into the paper. */
+:is(button, [type='button'], [type='reset'], [type='submit'], .button):active:not(:disabled) {
+  background-image: none;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  [type='button'],
+  [type='reset'],
+  [type='submit'],
+  .button {
+    transition: background-color 0.15s, color 0.15s;
+  }
 }
 
 /* Submit is the main action of a form, so it is filled with the secondary
@@ -61,15 +93,18 @@ button,
   --color-on-button: var(--color-on-secondary);
 
   background-color: var(--color-button);
-  border-color: transparent;
+  background-image: linear-gradient(rgb(255 255 255 / 8%), transparent 60%);
+  border-color: color-mix(in srgb, var(--color-button) 85%, #000);
   color: var(--color-on-button);
 }
 
-[type='submit']:is(:hover, :focus-visible):not(:active, :disabled) {
-  background-color: light-dark(
-    color-mix(in oklab, var(--color-button) 65%, var(--color-text)),
-    color-mix(in oklab, var(--color-button) 72%, var(--color-primary))
-  );
+@media (hover: hover) {
+  [type='submit']:hover:not(:active, :disabled) {
+    background-color: light-dark(
+      color-mix(in oklab, var(--color-button) 65%, var(--color-text)),
+      color-mix(in oklab, var(--color-button) 72%, var(--color-primary))
+    );
+  }
 }
 
 /* Reset clears the form, so it steps back in the muted color. */

@@ -3,7 +3,8 @@
 /**
  * The root font size stays untouched, which keeps the user's browser setting.
  * So 1rem = 16px by default and grows when the user picks a larger font.
- * `accent-color` colors checkboxes, radios, ranges and progress bars.
+ * `accent-color` colors what the browser still draws itself, like a progress
+ * bar without a value.
  */
 html {
   accent-color: var(--color-primary);
@@ -46,15 +47,6 @@ body {
   display: none !important;
 }
 
-/* Focus
- *
- * Show a clear focus ring for keyboard users only.
- */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 /* Anchors */
 a {
   color: var(--color-link);
@@ -62,8 +54,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:hover {
-  text-decoration-color: currentcolor;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentcolor;
+  }
 }
 
 /* Dialog and popover

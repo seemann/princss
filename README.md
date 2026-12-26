@@ -133,6 +133,7 @@ The other colors follow from these. Override one only if you want it to differ:
 | `--color-surface`   | background and white, in dark mode text | Buttons, fields, dialogs                       |
 | `--color-border`    | text and background                     | Borders of fields                              |
 | `--color-line`      | text and background                     | Lines of tables, `hr`, dialogs                 |
+| `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |
 | `--color-muted`     | text and background                     | `small`, captions, placeholders, reset buttons |
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes. If you
@@ -175,20 +176,20 @@ inherits the text color of the page:
 
 ## Other custom properties
 
-| Property          | Default         | Used for                         |
-| ----------------- | --------------- | -------------------------------- |
-| `--font-body`     | `system-ui`     | Body text                        |
-| `--font-heading`  | book serifs     | Headings and `legend`            |
-| `--font-mono`     | monospace fonts | `code`, `kbd`, `pre`, `samp`     |
-| `--font-size`     | `1rem`          | Body text, headings scale with it |
-| `--line-height`   | `1.5`           | Line height of text and controls |
-| `--scale`         | `1.15` / `1.2`  | Ratio between heading levels     |
-| `--space`         | `1rem`          | Margins, paddings and gaps       |
-| `--measure`       | `65ch`          | Maximum line length of text      |
-| `--layout-max`    | `70rem`         | Maximum width of `.layout`       |
-| `--radius`        | `0.25rem`       | Corners of fields and code       |
-| `--radius-button` | `100vmax`       | Corners of buttons (a pill)      |
-| `--grid-min`      | `15rem`         | Minimum column width of `.grid`  |
+| Property          | Default         | Used for                            |
+| ----------------- | --------------- | ----------------------------------- |
+| `--font-body`     | `system-ui`     | Body text                           |
+| `--font-heading`  | book serifs     | Headings and `legend`               |
+| `--font-mono`     | monospace fonts | `code`, `kbd`, `pre`, `samp`        |
+| `--font-size`     | `1rem`          | Body text, headings scale with it   |
+| `--line-height`   | `1.5`           | Line height of text and controls    |
+| `--scale`         | `1.15` / `1.2`  | Ratio between heading levels        |
+| `--space`         | `1rem`          | Margins, paddings and gaps          |
+| `--measure`       | `65ch`          | Maximum line length of text         |
+| `--layout-max`    | `70rem`         | Maximum width of `.layout`          |
+| `--radius`        | `0.375rem`      | Corners, half of it on small things |
+| `--radius-button` | `--radius`      | Corners of buttons                  |
+| `--grid-min`      | `15rem`         | Minimum column width of `.grid`     |
 
 All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
 page to make only that part tighter or looser:

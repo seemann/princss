@@ -59,12 +59,13 @@ pages would have appeared under it. The demo got its own subdomain,
 **Why:** A build on Windows wrote CRLF line endings into the output.
 `.gitattributes` checks out every text file with LF.
 
-## Fields show focus on `:focus`, buttons on `:focus-visible` (#6)
+## Fields show every focus, buttons only `:focus-visible` (#6)
 
 **Why:** Browsers disagree whether a click on a date field or a select counts
 as keyboard use, so `:focus-visible` showed the ring in some browsers and
-not in others. All fields now behave the same. Buttons, checkboxes, radios
-and links keep `:focus-visible`.
+not in others. All fields now behave the same, with `:focus-within`, because
+the calendar button inside a date field doesn't match `:focus` in Chrome.
+Buttons, checkboxes, radios and links keep `:focus-visible`.
 
 ## Select arrow from `::picker-icon` and `clip-path` (#6)
 
@@ -203,3 +204,33 @@ half, one or two times `--space`.
 and inline code no longer stretches its line, so text keeps an even rhythm.
 Emphasis uses the weight 600 everywhere; 500 looks like normal text in fonts
 without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
+
+## Controls lie on the paper, the page stays flat
+
+**Why:** What you can use should stand out a little from what you read.
+Buttons get a soft shadow, a hint of a gradient and a fine line inside, fields
+the same line and a shadow inwards. Everything else is flat paper.
+`--color-shadow: transparent` takes the shadows away. Selects have no
+gradient, so the rule about their arrow stays simple to check.
+
+## Focus looks like a bookplate
+
+**Why:** The ring used to differ from element to element and filled buttons,
+which looked like hover. Now it is one shape everywhere, with paper between
+the element and the line, and changes nothing inside.
+
+## Hovered buttons swap their colors, but not on touch screens
+
+**Why:** Swapping works with any `--color-button` and keeps its contrast. On a
+touch screen a button would stay swapped after a tap, so hover styles only
+apply where the pointer can hover.
+
+## Checkboxes, radios, ranges and progress bars are drawn by princss
+
+**Why:** `accent-color` only changes one color; the gray around it belongs to
+the browser and doesn't fit the paper. Meters stay native, because their
+colors carry meaning.
+**Trade-off:** More CSS, and two copies of the rules for ranges, because
+browsers drop selectors they don't know. A range doesn't fill the side it has
+passed: Chrome and Safari offer no element for it. In high contrast mode the
+browser's own controls come back.
