@@ -97,7 +97,8 @@ The rules in full:
   and dark mode.
 - Select: `appearance: base-select` with `::picker-icon` drawn by
   `clip-path`; Firefox keeps its native arrow. Never draw the arrow with a
-  gradient or a background image.
+  gradient or a background image. The only one a select has is the soft
+  gradient of the buttons.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
   `:focus-visible`. The ring looks the same on all of them, see

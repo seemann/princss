@@ -209,9 +209,9 @@ without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
 
 **Why:** What you can use should stand out a little from what you read.
 Buttons get a soft shadow, a hint of a gradient and a fine line inside, fields
-the same line and a shadow inwards. Everything else is flat paper.
-`--color-shadow: transparent` takes the shadows away. Selects have no
-gradient, so the rule about their arrow stays simple to check.
+the same line and a shadow inwards. Dropdowns are pressed like buttons, so
+they look like them. Everything else is flat paper. `--color-shadow:
+transparent` takes shadows and gradients away.
 
 ## Focus looks like a bookplate
 

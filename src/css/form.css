@@ -188,6 +188,8 @@ textarea {
 }
 
 select:not([multiple], [size]:not([size='1'])) {
+  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
+  background-origin: border-box;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
   cursor: pointer;
 }

@@ -288,6 +288,14 @@ describe('demo', { concurrency: true }, () => {
         }
       });
 
+      test('fields fill the available width', async () => {
+        const page = await openDemo();
+        const narrow = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview p > :is(input, select, textarea)')]
+          .filter((element) => !['file', 'color'].includes(element.type) && Math.abs(element.getBoundingClientRect().width - element.parentElement.getBoundingClientRect().width) > 0.5)
+          .map((element) => element.id));
+        assert.deepEqual(narrow, []);
+      });
+
       test('`--radius: 0` makes every corner of buttons and fields square', async () => {
         const page = await openDemo();
         await page.addStyleTag({ content: ':root { --radius: 0px; }' });
@@ -381,10 +389,13 @@ describe('demo', { concurrency: true }, () => {
         assert.match(mark, /^(none|normal)$/);
       });
 
-      test('the arrow of selects is not a background image', async () => {
+      test('dropdowns have the gradient of buttons and no arrow as a background image', async () => {
         const page = await openDemo();
-        const images = await page.locator('select').evaluateAll((selects) => selects.map((select) => getComputedStyle(select).backgroundImage));
-        assert.deepEqual(images.filter((image) => image !== 'none'), []);
+        const [button, dropdown, list] = await page.evaluate(() => ['#button button', '#select', '#select-multiple']
+          .map((selector) => getComputedStyle(document.querySelector(selector)).backgroundImage));
+        assert.match(button, /^linear-gradient/);
+        assert.equal(dropdown, button);
+        assert.equal(list, 'none');
       });
 
       test('the examples show every element, class and input type princss styles', async () => {
