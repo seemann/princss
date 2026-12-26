@@ -484,6 +484,27 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
+      for (const colorScheme of ['light', 'dark']) {
+        test(`submit is as raised as other buttons and clearly changes on hover in ${colorScheme} mode`, async () => {
+          const page = await openDemo({ colorScheme });
+          const submit = page.locator('#button .demo-example-preview [type="submit"]');
+          const read = (locator) => locator.evaluate((element) => {
+            const { backgroundColor, backgroundImage } = getComputedStyle(element);
+            const context = document.createElement('canvas').getContext('2d');
+            context.fillStyle = backgroundColor;
+            context.fillRect(0, 0, 1, 1);
+            const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => (value / 255) ** 2.2);
+            return { backgroundImage, luminance: 0.2126 * r + 0.7152 * g + 0.0722 * b };
+          });
+          const rest = await read(submit);
+          assert.equal(rest.backgroundImage, (await read(page.locator('#button .demo-example-preview button').first())).backgroundImage);
+          await submit.hover();
+          const [dark, light] = [rest.luminance, (await read(submit)).luminance].sort((a, b) => a - b);
+          const ratio = (light + 0.05) / (dark + 0.05);
+          assert.ok(ratio >= 1.35, `only ${ratio} apart`);
+        });
+      }
+
       test('hover styles only apply where the pointer can hover', async () => {
         const page = await openDemo();
         const rules = await page.evaluate(() => {

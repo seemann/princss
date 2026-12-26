@@ -248,6 +248,9 @@ the element and the line, and changes nothing inside.
 **Why:** Filling the button with its text color works with any `--color-button`
 and keeps its contrast. On a touch screen a button would stay swapped after a
 tap, so hover styles only apply where the pointer can hover.
+**Exception:** Submit is already filled, so it turns to ink, in the dark to
+white. Swapped, it would look like the normal button next to it; a slightly
+darker brown was hardly visible.
 
 ## Checkboxes, radios, ranges and progress bars are drawn by princss
 

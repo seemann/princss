@@ -129,17 +129,17 @@ button,
  * forgotten type. */
 [type='submit'] {
   background-color: var(--color-button);
-  background-image: linear-gradient(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.08)), transparent 60%);
   border-color: color-mix(in srgb, var(--color-button) 85%, #000);
   color: var(--color-on-button);
 }
 
+/* It already has the color others get on hover, so it turns to ink. The text
+ * color in the dark is too close to the button, white is not. */
 @media (hover: hover) {
   [type='submit']:hover:not(:active, :disabled) {
-    background-color: light-dark(
-      color-mix(in oklab, var(--color-button) 65%, var(--color-text)),
-      color-mix(in oklab, var(--color-button) 72%, var(--color-primary))
-    );
+    background-color: light-dark(var(--color-text), color-mix(in oklab, #FFF 80%, var(--color-text)));
+    border-color: light-dark(var(--color-text), color-mix(in oklab, #FFF 80%, var(--color-text)));
+    color: var(--color-bg);
   }
 }
 
