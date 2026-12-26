@@ -352,7 +352,7 @@ describe('demo', { concurrency: true }, () => {
           await page.addStyleTag({ content: `:root { --space: ${space}; }` });
           const { heights, expected } = await page.evaluate(() => {
             const preview = document.querySelector('.demo-example-preview');
-            preview.innerHTML = `<button>x</button><a class="button" href="#">x</a><input type="submit"><input type="reset"><input type="button" value="x"><select><option>x</option></select>
+            preview.innerHTML = `<button>x</button><button type="submit">x</button><button style="display: inline-flex">x</button><a class="button" href="#">x</a><input type="submit"><input type="reset"><input type="button" value="x"><select><option>x</option></select>
               <select style="inline-size: 6rem"><option>A much longer name than fits</option></select>
               ${['text', 'search', 'number', 'email', 'password', 'date', 'time', 'datetime-local', 'month', 'week', 'color'].map((type) => `<input type="${type}">`).join('')}`;
             return {
@@ -463,6 +463,11 @@ describe('demo', { concurrency: true }, () => {
         await page.locator('.demo-midnight').click();
         const mark = await page.locator('#checkbox2').evaluate((box) => getComputedStyle(box, '::before').content);
         assert.match(mark, /^(none|normal)$/);
+        const [closed, summary] = await page.locator('.demo-example-preview details').first().evaluate((details) => {
+          details.open = false;
+          return [details, details.firstElementChild].map((element) => element.getBoundingClientRect().height);
+        });
+        assert.equal(closed, summary);
       });
 
       test('the text of a table starts and ends at the edge of the page text', async () => {

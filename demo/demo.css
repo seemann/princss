@@ -487,7 +487,6 @@ html {
   &::after,
   &::before,
   &::backdrop,
-  &::details-content,
   &::file-selector-button,
   &::placeholder,
   &::-webkit-color-swatch,
@@ -499,6 +498,11 @@ html {
   &::-webkit-slider-runnable-track,
   &::-webkit-slider-thumb {
     all: revert;
+  }
+
+  /* Reverted, Chrome would show the content of closed details. */
+  &::details-content {
+    padding: 0;
   }
 
   /* Other browsers drop a list with these. */
