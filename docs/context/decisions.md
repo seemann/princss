@@ -239,7 +239,14 @@ browser's own controls come back.
 
 **Why:** Code used to be set in the primary color and looked like a link.
 Now code, keys and highlighted text keep the text color; the primary color
-marks what you can click, what is active, and quotes.
+marks what you can click and what is active.
+
+## Quotes are indented, without a line
+
+**Why:** A line at the side is a habit of the web. Books indent long quotes
+and set them in italics, which works for one line and for several paragraphs.
+The source goes into the `figcaption` of a `figure`, because HTML doesn't
+want it inside the `blockquote`.
 
 ## Tables are set like in a book
 

@@ -232,12 +232,12 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(same, []);
       });
 
-      test('headings use `--font-heading`, everything else `--font-body`', async () => {
+      test('headings and quotes use `--font-heading`, everything else `--font-body`', async () => {
         const page = await openDemo();
         const fonts = await page.evaluate(() => {
           document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
-          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)'), read('.demo-example-preview :is(p, label, button, input, td, th, dt)')];
+          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote)'), read('.demo-example-preview :is(p:not(blockquote *), label, button, input, td, th, dt)')];
         });
         assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
       });
@@ -412,6 +412,26 @@ describe('demo', { concurrency: true }, () => {
           return [getComputedStyle(table.querySelector('tbody tr:last-child > *')).borderBlockEndStyle, getComputedStyle(table.querySelector('tfoot tr > *')).borderBlockStartStyle];
         });
         assert.deepEqual([above, below], ['none', 'solid']);
+      });
+
+      test('quotes are set in the book face, their source lines up with them', async () => {
+        const page = await openDemo();
+        const [faces, lines, starts, gap] = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<h2>x</h2><figure><blockquote><p><i>x</i></p></blockquote><figcaption><i>x</i></figcaption></figure><p>x</p>';
+          const [quote, source] = preview.querySelectorAll('i');
+          const box = (selector) => preview.querySelector(selector).getBoundingClientRect();
+          return [
+            ['h2', 'blockquote p'].map((selector) => getComputedStyle(preview.querySelector(selector)).fontFamily),
+            parseFloat(getComputedStyle(quote).lineHeight) / 4,
+            [quote, source].map((element) => element.getBoundingClientRect().left),
+            box('figcaption').top - box('blockquote').bottom,
+          ];
+        });
+        assert.equal(faces[1], faces[0]);
+        assert.equal(lines, Math.round(lines), `line height of ${lines * 4}px`);
+        assert.ok(Math.abs(starts[0] - starts[1]) <= 1, starts.join(' '));
+        assert.equal(Math.round(gap), 8);
       });
 
       test('code and marked text have the color of the text, red is for links', async () => {

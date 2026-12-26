@@ -117,7 +117,7 @@ property with `light-dark()`:
 | ---------------------- | --------- | --------- | ---------------------------------------- |
 | `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background, text on hovered buttons |
 | `--color-text`         | `#2D2423` | `#EFE1E0` | Text, buttons                            |
-| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, `mark`, quotes |
+| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, `mark`         |
 | `--color-secondary`    | `#693D2D` | `#EFE1E0` | Submit buttons                           |
 | `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                |
 | `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color              |
@@ -179,7 +179,7 @@ inherits the text color of the page:
 | Property          | Default         | Used for                            |
 | ----------------- | --------------- | ----------------------------------- |
 | `--font-body`     | `system-ui`     | Body text                           |
-| `--font-heading`  | book serifs     | Headings and `legend`               |
+| `--font-heading`  | book serifs     | Headings, `legend` and quotes       |
 | `--font-mono`     | monospace fonts | `code`, `kbd`, `pre`, `samp`        |
 | `--font-size`     | `1rem`          | Body text, headings scale with it   |
 | `--line-height`   | `1.5`           | Line height of text and controls    |
