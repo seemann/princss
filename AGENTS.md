@@ -60,6 +60,8 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 
 ## Rules for tests
 
+- Before each step of a change, think about what could break and which tests
+  make sense. Write those tests first and see them fail, then make the change.
 - Every fixed bug gets a test that fails without the fix.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
