@@ -19,9 +19,9 @@ button,
   background-color: var(--color-button-bg);
   background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
   background-origin: border-box;
-  border: 1px solid color-mix(in srgb, var(--color-button) 55%, var(--color-surface));
+  border: 1px solid var(--color-button);
   border-radius: var(--radius-button);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
   color: var(--color-button);
   cursor: pointer;
   display: inline-block;
@@ -127,8 +127,11 @@ button,
   }
 }
 
-/* Reset clears the form, so it steps back in the muted color. */
+/* Reset clears the form, so it steps back in the muted color. Half the tint
+ * keeps that readable. */
 [type='reset'] {
   --color-button: var(--color-muted);
   --color-on-button: var(--color-bg);
+
+  background-color: color-mix(in srgb, var(--color-button-bg), var(--color-surface));
 }

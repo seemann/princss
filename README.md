@@ -150,11 +150,12 @@ pressed state follow:
 
 ```css
 .delete {
-  --color-button: light-dark(#B3261E, #FF8B73);
+  --color-button: light-dark(#B3261E, #FFA08C);
 }
 ```
 
-If the button text isn't readable on your color, set `--color-on-button` too.
+Check that your color is readable on `--color-button-bg`. If the text of the
+hovered button isn't, set `--color-on-button` too.
 
 To force one scheme for the whole page, set `color-scheme` on `:root`:
 

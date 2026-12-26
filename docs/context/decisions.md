@@ -223,6 +223,10 @@ things differ: buttons have a hint of the primary color and lie on the paper,
 fields are plain and pressed into it, without the fine line. Dropdowns are
 opened, not typed into, so they are plain like fields but lie on the paper.
 `--color-button-bg: var(--color-surface)` gives plain buttons.
+The tint alone was too weak to find a button, and a stronger one makes muted
+and red text unreadable. So the border has the full text color, and reset
+buttons get half the tint. Thin lines look weaker in the dark, so borders and
+surfaces differ more from the page there.
 
 ## Focus looks like a bookplate
 

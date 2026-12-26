@@ -31,13 +31,17 @@
    * border of fields, thin lines, and text that steps back. */
   --color-surface: light-dark(
     color-mix(in oklab, #FFF 65%, var(--color-bg)),
-    color-mix(in oklab, var(--color-text) 7%, var(--color-bg))
+    color-mix(in oklab, var(--color-text) 12%, var(--color-bg))
   );
 
   /* Buttons have a hint of the primary color, so they don't look like fields. */
-  --color-button-bg: color-mix(in srgb, var(--color-primary) 15%, var(--color-surface));
+  --color-button-bg: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface));
 
-  --color-border: color-mix(in srgb, var(--color-text) 58%, var(--color-bg));
+  /* Thin lines look weaker in the dark. */
+  --color-border: light-dark(
+    color-mix(in srgb, var(--color-text) 58%, var(--color-bg)),
+    color-mix(in srgb, var(--color-text) 78%, var(--color-bg))
+  );
   --color-line: color-mix(in srgb, var(--color-text) 18%, var(--color-bg));
   --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
 

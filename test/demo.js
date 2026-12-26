@@ -172,7 +172,7 @@ describe('demo', { concurrency: true }, () => {
             });
           });
           const [buttons, fields, [dropdown]] = [looks.slice(0, 4), looks.slice(4, 9), looks.slice(9)];
-          assert.deepEqual(buttons.filter(({ tint, pressed, line }) => tint < 30 || pressed || !line), []);
+          assert.deepEqual(buttons.filter(({ name, tint, pressed, line }) => tint < (name === 'reset' ? 30 : 60) || pressed || !line), []);
           assert.deepEqual(fields.filter(({ tint, pressed, line }) => tint || !pressed || line), []);
           // A dropdown is white like a field, but lies on the paper like a button.
           assert.deepEqual([dropdown.tint, dropdown.pressed, dropdown.line], [0, false, true]);
@@ -453,10 +453,16 @@ describe('demo', { concurrency: true }, () => {
             const hover = await contrast(button, 'color', 'backgroundColor');
             assert.ok(Math.min(rest, hover) >= 4.5, `${selector}: ${rest}, hover ${hover}`);
           }
-          for (const selector of ['#text', '#checkbox1', '#radio1', '#button button']) {
-            const control = page.locator(selector).first();
-            assert.ok(await contrast(control, 'borderTopColor', 'page') >= 3, `border of ${selector}`);
+          // WCAG asks for 3. Thin lines look weaker in the dark, and buttons must stand out more than fields.
+          const field = colorScheme === 'dark' ? 7 : 3;
+          for (const [selector, minimum] of [['#text', field], ['#select', field], ['#checkbox1', field], ['#radio1', field], ['#button button', 10]]) {
+            const border = await contrast(page.locator(selector).first(), 'borderTopColor', 'page');
+            assert.ok(border >= minimum, `border of ${selector}: ${border}`);
           }
+          const placeholder = page.locator('#text');
+          await placeholder.evaluate((element) => { element.style.color = 'var(--color-muted)'; });
+          const muted = await contrast(placeholder, 'color', 'backgroundColor');
+          assert.ok(muted >= 4.5, `placeholder: ${muted}`);
         });
       }
 
