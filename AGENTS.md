@@ -105,6 +105,9 @@ The rules in full:
   (`:focus-within`); buttons, checkboxes, radios and links on
   `:focus-visible`. The ring looks the same on all of them, see
   `src/css/focus.css`.
+- Buttons and fields must not look alike: buttons are tinted
+  (`--color-button-bg`) and raised, fields plain and pressed in. Dropdowns are
+  plain and raised.
 - Nested corners: inner radius = outer radius minus the distance between them.
   Buttons and fields are one line of text plus `--space` high.
 - `:hover` styles go inside `@media (hover: hover)`.

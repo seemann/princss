@@ -128,9 +128,10 @@ The other colors follow from these. Override one only if you want it to differ:
 | ------------------- | --------------------------------------- | ---------------------------------------------- |
 | `--color-link`      | `--color-primary`                       | Links                                          |
 | `--color-focus`     | `--color-primary`                       | Keyboard focus ring                            |
-| `--color-button`    | `--color-text`                          | Buttons                                        |
+| `--color-button`    | `--color-text`                          | Text and border of buttons                     |
+| `--color-button-bg` | `--color-primary`, a hint on surface    | Ground of buttons                              |
 | `--color-on-button` | `--color-bg`                            | Text on hovered buttons                        |
-| `--color-surface`   | background and white, in dark mode text | Buttons, fields, dialogs                       |
+| `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |
 | `--color-border`    | text and background                     | Borders of fields                              |
 | `--color-line`      | text and background                     | Lines of tables, `hr`, dialogs                 |
 | `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |

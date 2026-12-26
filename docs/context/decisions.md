@@ -184,7 +184,7 @@ line and muted are mixed from background and text, so a page with its own
 base colors looks right without changing more.
 **Trade-off:** `--color-button` no longer follows the primary color. Buttons
 are ink and the main action uses the secondary color, so the primary color
-stands out where it marks something.
+stands out where it marks something. Only a hint of it tints the buttons.
 
 ## Headings in a book face from the device
 
@@ -212,9 +212,17 @@ without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
 
 **Why:** What you can use should stand out a little from what you read.
 Buttons get a soft shadow, a hint of a gradient and a fine line inside, fields
-the same line and a shadow inwards. Dropdowns are pressed like buttons, so
-they look like them. Everything else is flat paper. `--color-shadow:
+a shadow inwards. Everything else is flat paper. `--color-shadow:
 transparent` takes shadows and gradients away.
+
+## Buttons are tinted, fields are plain
+
+**Why:** Buttons and fields had the same ground, border, line and height. Next
+to each other, as in a search form, they were hard to tell apart. Now two
+things differ: buttons have a hint of the primary color and lie on the paper,
+fields are plain and pressed into it, without the fine line. Dropdowns are
+opened, not typed into, so they are plain like fields but lie on the paper.
+`--color-button-bg: var(--color-surface)` gives plain buttons.
 
 ## Focus looks like a bookplate
 
@@ -224,9 +232,9 @@ the element and the line, and changes nothing inside.
 
 ## Hovered buttons swap their colors, but not on touch screens
 
-**Why:** Swapping works with any `--color-button` and keeps its contrast. On a
-touch screen a button would stay swapped after a tap, so hover styles only
-apply where the pointer can hover.
+**Why:** Filling the button with its text color works with any `--color-button`
+and keeps its contrast. On a touch screen a button would stay swapped after a
+tap, so hover styles only apply where the pointer can hover.
 
 ## Checkboxes, radios, ranges and progress bars are drawn by princss
 

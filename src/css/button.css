@@ -2,7 +2,8 @@
  *
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
- * The colors come from `--color-button` and `--color-on-button`.
+ * The colors come from `--color-button`, `--color-button-bg` and
+ * `--color-on-button`.
  *
  * Buttons lie on the paper of the page: a soft shadow, a hint of a gradient
  * and a fine line inside. The line is an outline, because its corners follow
@@ -15,7 +16,7 @@ button,
 [type='submit'],
 ::file-selector-button,
 .button {
-  background-color: var(--color-surface);
+  background-color: var(--color-button-bg);
   background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
   background-origin: border-box;
   border: 1px solid color-mix(in srgb, var(--color-button) 55%, var(--color-surface));

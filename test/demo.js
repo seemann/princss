@@ -131,29 +131,62 @@ describe('demo', { concurrency: true }, () => {
           probe.remove();
           return value;
         }, name);
-        const [bg, surface, text, secondary, onSecondary] = await Promise.all(['--color-bg', '--color-surface', '--color-text', '--color-secondary', '--color-on-secondary'].map(color));
+        const [bg, ground, text, secondary, onSecondary] = await Promise.all(['--color-bg', '--color-button-bg', '--color-text', '--color-secondary', '--color-on-secondary'].map(color));
         const red = 'rgb(179, 38, 30)';
 
-        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: surface, color: text });
+        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: ground, color: text });
         assert.deepEqual(await style('[type="submit"]'), { backgroundColor: secondary, color: onSecondary });
-        assert.deepEqual(await style('button[style]'), { backgroundColor: surface, color: red });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: ground, color: red });
         await page.hover('#button button[style]');
         assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: bg });
 
         // Pressed, a button goes back to its normal look.
         await page.mouse.down();
-        assert.deepEqual(await style('button[style]'), { backgroundColor: surface, color: red });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: ground, color: red });
         await page.mouse.up();
       });
+
+      for (const colorScheme of ['light', 'dark']) {
+        test(`buttons are tinted and raised, fields are plain and pressed in, in ${colorScheme} mode`, async () => {
+          const page = await openDemo({ colorScheme });
+          const looks = await page.evaluate(() => {
+            const preview = document.querySelector('.demo-example-preview');
+            preview.innerHTML = `<button>x</button><input type="button" value="x"><input type="reset"><a class="button" href="#">x</a>
+              <input><input type="search"><input type="date"><textarea></textarea><select multiple></select><select><option>x</option></select>`;
+            const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+            const rgb = (color) => {
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+              return [...context.getImageData(0, 0, 1, 1).data];
+            };
+            const surface = rgb(getComputedStyle(preview.querySelector('textarea')).backgroundColor);
+            return [...preview.children].map((element) => {
+              const { backgroundColor, boxShadow, outlineStyle } = getComputedStyle(element);
+              return {
+                name: element.type || element.localName,
+                // Black and white differ by 765.
+                tint: rgb(backgroundColor).reduce((sum, value, index) => sum + Math.abs(value - surface[index]), 0),
+                pressed: /^[^,]*(\([^)]*\))?[^,]*inset$/.test(boxShadow),
+                line: outlineStyle === 'solid',
+              };
+            });
+          });
+          const [buttons, fields, [dropdown]] = [looks.slice(0, 4), looks.slice(4, 9), looks.slice(9)];
+          assert.deepEqual(buttons.filter(({ tint, pressed, line }) => tint < 30 || pressed || !line), []);
+          assert.deepEqual(fields.filter(({ tint, pressed, line }) => tint || !pressed || line), []);
+          // A dropdown is white like a field, but lies on the paper like a button.
+          assert.deepEqual([dropdown.tint, dropdown.pressed, dropdown.line], [0, false, true]);
+        });
+      }
 
       test('mixed colors follow the base colors of the page', async () => {
         const page = await openDemo({ colorScheme: 'light' });
         const styles = () => page.evaluate(() => {
           const style = (selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`));
-          return [style('[type="text"]').backgroundColor, style('[type="text"]').borderTopColor, style('td').borderBottomColor, style('figcaption').color, style('[type="submit"]').backgroundColor];
+          return [style('[type="text"]').backgroundColor, style('[type="text"]').borderTopColor, style('td').borderBottomColor, style('figcaption').color, style('[type="submit"]').backgroundColor, style('button:not([style], :disabled)').backgroundColor];
         });
         const before = await styles();
-        await page.addStyleTag({ content: ':root { --color-bg: #EEF; --color-text: #114; --color-secondary: #226; }' });
+        await page.addStyleTag({ content: ':root { --color-bg: #EEF; --color-text: #114; --color-primary: #22F; --color-secondary: #226; }' });
         const after = await styles();
         assert.deepEqual(after.filter((color, index) => color === before[index]), []);
       });

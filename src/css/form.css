@@ -158,9 +158,9 @@ progress[value] {
 /* Fields
  *
  * Text inputs, textareas and selects share one look. Every input type that
- * takes text is styled. Like a picture in a mount, a field has a fine line
- * inside its border (see button.css). With the border, a field is one line
- * of text plus `--space` high, the same as a button.
+ * takes text is styled. A field is plain and pressed into the paper, buttons
+ * are tinted and lie on it, so nobody mixes them up. With the border, a field
+ * is one line of text plus `--space` high, the same as a button.
  */
 
 input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']),
@@ -169,30 +169,26 @@ textarea {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--color-shadow) 20%, transparent);
   color: var(--color-text);
   display: block;
   font-size: var(--font-size);
   inline-size: 100%;
   line-height: var(--line-height);
-  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
-  outline-offset: -4px;
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: calc(var(--space) * 0.75); /* 12px */
 }
 
-/* What you type into is pressed into the paper, a dropdown lies on it like a
- * button. */
-input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']),
-textarea {
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
-}
-
-/* `:where()` keeps the specificity low, so disabled selects can lie flat. */
+/* A dropdown is opened, not typed into: it lies on the paper and has the fine
+ * line of a button. `:where()` keeps the specificity low, so disabled ones can
+ * lie flat. */
 select:where(:not([multiple], [size]:not([size='1']))) {
   background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
   background-origin: border-box;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
   cursor: pointer;
+  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  outline-offset: -4px;
 }
 
 /* A color field is a field with the color in its mount. */
@@ -370,10 +366,6 @@ textarea {
   }
 }
 
-select:where([multiple], [size]:not([size='1'])) {
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
-}
-
 /* Checkbox and radio
  *
  * Put the input inside its label to line both up:
@@ -412,7 +404,7 @@ label:has(> :disabled) {
   block-size: 1.25em;
   border: 1px solid var(--color-border);
   border-radius: min(var(--radius) / 2, 0.35em); /* 3px, never a circle */
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 20%, transparent);
   cursor: inherit;
   flex: none;
   inline-size: 1.25em;
