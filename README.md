@@ -113,14 +113,14 @@ Checkboxes inside their label:
 Light and dark mode follow the system setting. Each color is a custom
 property with `light-dark()`:
 
-| Property               | Light     | Dark      | Used for                                    |
-| ---------------------- | --------- | --------- | ------------------------------------------- |
-| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background, text on hovered buttons    |
-| `--color-text`         | `#2D2423` | `#EFE1E0` | Text, buttons                               |
-| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, code              |
-| `--color-secondary`    | `#693D2D` | `#EFE1E0` | Submit buttons, `mark`, `blockquote`, `kbd` |
-| `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                   |
-| `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color                 |
+| Property               | Light     | Dark      | Used for                                 |
+| ---------------------- | --------- | --------- | ---------------------------------------- |
+| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background, text on hovered buttons |
+| `--color-text`         | `#2D2423` | `#EFE1E0` | Text, buttons                            |
+| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, `mark`, quotes |
+| `--color-secondary`    | `#693D2D` | `#EFE1E0` | Submit buttons                           |
+| `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                |
+| `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color              |
 
 The other colors follow from these. Override one only if you want it to differ:
 

@@ -234,3 +234,22 @@ colors carry meaning.
 browsers drop selectors they don't know. A range doesn't fill the side it has
 passed: Chrome and Safari offer no element for it. In high contrast mode the
 browser's own controls come back.
+
+## Red is for links and states, code is ink
+
+**Why:** Code used to be set in the primary color and looked like a link.
+Now code, keys and highlighted text keep the text color; the primary color
+marks what you can click, what is active, and quotes.
+
+## Tables are set like in a book
+
+**Why:** The text of the outer columns starts and ends where the page text
+does, with strong lines around the header and above the footer.
+**Trade-off:** Rows with a background color of their own need padding from the
+page. Tables with a `rowspan` keep the padding, because the first cell of a
+row can then sit in the second column.
+
+## Dialogs are a stack of paper
+
+**Why:** The sheets lie straight below each other. A stack moved sideways was
+tried and dropped: at round corners the gap got wider and looked like a lip.

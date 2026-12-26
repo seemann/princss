@@ -322,8 +322,10 @@ html {
 
 .demo-example-code {
   background-color: var(--demo-surface);
+  border-block-end: 0;
   border-block-start: var(--demo-line);
   margin: 0;
+  padding: 0;
 }
 
 .demo-example-code summary {

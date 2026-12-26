@@ -99,7 +99,7 @@ q {
 }
 
 blockquote {
-  border-inline-start: 0.25rem solid var(--color-secondary); /* 4px */
+  border-inline-start: 2px solid var(--color-primary);
   margin: 0;
   margin-block-end: var(--space); /* 16px */
   padding-inline-start: var(--space); /* 16px */
@@ -118,10 +118,12 @@ small {
   font-size: 0.875em; /* 14px */
 }
 
-/* The secondary color keeps highlights apart from links. */
+/* Like a highlighter on paper: the text keeps its color. */
 mark {
-  background-color: var(--color-secondary);
-  color: var(--color-on-secondary);
+  background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));
+  border-radius: calc(var(--radius) / 2); /* 3px */
+  color: inherit;
+  padding-inline: 0.15em;
 }
 
 /* The link color is too weak on these backgrounds. */
@@ -166,23 +168,20 @@ samp {
   font-family: var(--font-mono);
 }
 
-/**
- * Code sits on a light tint of the primary color and is set in a slightly
- * darker primary, mixed with the text color so it keeps 4.5:1 contrast.
- */
+/* Ink on tinted paper. The primary color is left to links and controls, so
+ * code never looks like something to click. */
 code,
+kbd,
 pre {
-  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg));
-  border-radius: var(--radius);
-  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  background-color: color-mix(in oklab, var(--color-text) 6%, var(--color-bg));
+  color: var(--color-text);
 }
 
-/* Keys look like code, in the secondary color. A key combination like
+/* A key has an edge, thicker at the bottom. A key combination like
  * "Ctrl + S" stays on one line. */
 kbd {
-  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-bg));
-  border-radius: var(--radius);
-  color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+  border: 1px solid var(--color-line);
+  border-block-end-width: 2px;
   white-space: nowrap;
 }
 
@@ -190,6 +189,7 @@ kbd {
  * it would also push the lines of a paragraph apart. */
 code,
 kbd {
+  border-radius: calc(var(--radius) / 2); /* 3px */
   font-size: 0.9em;
   line-height: 1;
   padding-block: 0.125em;
@@ -207,7 +207,8 @@ code {
 }
 
 pre {
-  border-inline-start: 0.25rem solid; /* 4px, in the code color */
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
   margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
   padding: var(--space);
@@ -223,15 +224,33 @@ pre code {
 
 /* Details
  *
- * The summary shows it can be clicked; the open content gets some space.
+ * Between two thin lines, like an entry in a table of contents. Details below
+ * each other share the line between them. The open content gets some space.
  */
 details {
+  border-block: 1px solid var(--color-line);
   margin-block-end: var(--space); /* 16px */
+  padding-block: calc(var(--space) / 2); /* 8px */
+}
+
+details + details {
+  border-block-start: 0;
+  margin-block-start: calc(var(--space) * -1);
 }
 
 summary {
   cursor: pointer;
   font-weight: 600;
+}
+
+summary::marker {
+  color: var(--color-primary);
+}
+
+@media (hover: hover) {
+  summary:hover {
+    color: var(--color-primary);
+  }
 }
 
 details[open] > summary {

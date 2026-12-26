@@ -389,6 +389,66 @@ describe('demo', { concurrency: true }, () => {
         assert.match(mark, /^(none|normal)$/);
       });
 
+      test('the text of a table starts and ends at the edge of the page text', async () => {
+        const page = await openDemo();
+        const { edges, columns } = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<table><tr><td><i>x</i></td><td><i>x</i></td><td class="text-end"><i>x</i></td></tr></table><table><tr><td rowspan="2">x</td><td><i>x</i></td></tr><tr><td><i>x</i></td></tr></table>';
+          const [plain, spanned] = [...preview.querySelectorAll('table')].map((table) => {
+            const { left, right } = table.getBoundingClientRect();
+            return [...table.querySelectorAll('i')].map((text) => [text.getBoundingClientRect().left - left, right - text.getBoundingClientRect().right]);
+          });
+          return { edges: [plain[0][0], plain[2][1]], columns: spanned.map(([start]) => start) };
+        });
+        assert.ok(edges.every((edge) => Math.abs(edge) <= 1), `${edges}px from the edge`);
+        assert.equal(columns[0], columns[1], 'cells below a rowspan stay in their column');
+      });
+
+      test('only the strong line stands between the rows and the footer of a table', async () => {
+        const page = await openDemo();
+        // Of two collapsed borders with the same width, the one of the upper cell wins.
+        const [above, below] = await page.evaluate(() => {
+          const table = document.querySelector('.demo-example-preview table:has(tfoot)');
+          return [getComputedStyle(table.querySelector('tbody tr:last-child > *')).borderBlockEndStyle, getComputedStyle(table.querySelector('tfoot tr > *')).borderBlockStartStyle];
+        });
+        assert.deepEqual([above, below], ['none', 'solid']);
+      });
+
+      test('code and marked text have the color of the text, red is for links', async () => {
+        const page = await openDemo();
+        const colors = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<p>x <code>x</code> <kbd>x</kbd> <mark>x</mark></p><pre>x</pre>';
+          return [...new Set([...preview.querySelectorAll('*')].map((element) => getComputedStyle(element).color))];
+        });
+        assert.equal(colors.length, 1, colors.join(' '));
+      });
+
+      test('details below each other share one line', async () => {
+        const page = await openDemo();
+        const [gap, ...lines] = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<details><summary>x</summary><p>x</p></details><details><summary>x</summary></details><p>x</p>';
+          const [first, second] = preview.querySelectorAll('details');
+          return [second.getBoundingClientRect().top - first.getBoundingClientRect().bottom, getComputedStyle(first).borderBlockEndWidth, getComputedStyle(second).borderBlockStartWidth, getComputedStyle(second).borderBlockEndWidth];
+        });
+        assert.deepEqual([Math.round(gap), ...lines], [0, '1px', '0px', '1px']);
+      });
+
+      test('dialogs follow `--radius`, their backdrop does not need shadows', async () => {
+        const page = await openDemo();
+        await page.addStyleTag({ content: ':root { --radius: 11px; --color-shadow: transparent; }' });
+        await page.click('[commandfor="invitation"]');
+        const [radius, alpha] = await page.locator('#invitation').evaluate((dialog) => {
+          const context = document.createElement('canvas').getContext('2d');
+          context.fillStyle = getComputedStyle(dialog, '::backdrop').backgroundColor;
+          context.fillRect(0, 0, 1, 1);
+          return [getComputedStyle(dialog).borderTopLeftRadius, context.getImageData(0, 0, 1, 1).data[3]];
+        });
+        assert.equal(radius, '11px');
+        assert.ok(alpha > 100, `backdrop alpha ${alpha}`);
+      });
+
       test('dropdowns have the gradient of buttons and no arrow as a background image', async () => {
         const page = await openDemo();
         const [button, dropdown, list] = await page.evaluate(() => ['#button button', '#select', '#select-multiple']
