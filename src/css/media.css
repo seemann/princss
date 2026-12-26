@@ -35,6 +35,7 @@ figure {
 }
 
 figcaption {
+  color: var(--color-muted);
   font-size: 0.875em; /* 14px */
   margin-block-start: calc(var(--space) / 2); /* 8px */
 }

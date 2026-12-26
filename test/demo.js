@@ -122,18 +122,39 @@ describe('demo', { concurrency: true }, () => {
           const { backgroundColor, color } = getComputedStyle(node);
           return { backgroundColor, color };
         });
-        const [bg, primary, white, red] = ['rgb(255, 242, 246)', 'rgb(191, 64, 106)', 'rgb(255, 255, 255)', 'rgb(179, 38, 30)'];
+        // Mixed colors compute to a different notation in each browser, so let the browser resolve them.
+        const color = (name) => page.evaluate((property) => {
+          const probe = document.body.appendChild(document.createElement('i'));
+          probe.style.color = `var(${property})`;
+          const value = getComputedStyle(probe).color;
+          probe.remove();
+          return value;
+        }, name);
+        const [bg, surface, text, secondary, onSecondary] = await Promise.all(['--color-bg', '--color-surface', '--color-text', '--color-secondary', '--color-on-secondary'].map(color));
+        const red = 'rgb(179, 38, 30)';
 
-        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: bg, color: primary });
-        assert.deepEqual(await style('[type="submit"]'), { backgroundColor: primary, color: white });
-        assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
+        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: surface, color: text });
+        assert.deepEqual(await style('[type="submit"]'), { backgroundColor: secondary, color: onSecondary });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: surface, color: red });
         await page.hover('#button button[style]');
-        assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: white });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: bg });
 
         // Pressed, a button goes back to its normal look.
         await page.mouse.down();
-        assert.deepEqual(await style('button[style]'), { backgroundColor: bg, color: red });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: surface, color: red });
         await page.mouse.up();
+      });
+
+      test('mixed colors follow the base colors of the page', async () => {
+        const page = await openDemo({ colorScheme: 'light' });
+        const styles = () => page.evaluate(() => {
+          const style = (selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`));
+          return [style('[type="text"]').backgroundColor, style('[type="text"]').borderTopColor, style('td').borderBottomColor, style('figcaption').color, style('[type="submit"]').backgroundColor];
+        });
+        const before = await styles();
+        await page.addStyleTag({ content: ':root { --color-bg: #EEF; --color-text: #114; --color-secondary: #226; }' });
+        const after = await styles();
+        assert.deepEqual(after.filter((color, index) => color === before[index]), []);
       });
 
       test('the arrow of selects is not a background image', async () => {

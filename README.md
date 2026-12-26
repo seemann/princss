@@ -84,9 +84,9 @@ demo page:
   Put buttons in a `menu` to get a toolbar.
 - [Button](https://princss.manuelseemann.de/#button): Buttons share one
   look, whether they are a `button`, an `input` or part of a file field.
-  Buttons with `type="submit"` are filled, reset buttons use the secondary
-  color. Set `--color-button` on a button to give it its own color. To make a
-  link look like a button, add `.button`.
+  Buttons with `type="submit"` are filled with the secondary color, reset
+  buttons use the muted color. Set `--color-button` on a button to give it its
+  own color. To make a link look like a button, add `.button`.
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
@@ -113,24 +113,34 @@ Checkboxes inside their label:
 Light and dark mode follow the system setting. Each color is a custom
 property with `light-dark()`:
 
-| Property               | Light     | Dark      | Used for                                   |
-| ---------------------- | --------- | --------- | ------------------------------------------ |
-| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus, checkboxes, code    |
-| `--color-secondary`    | `#7A43B1` | `#AF86EA` | `mark`, `blockquote`, `kbd`, reset buttons |
-| `--color-bg`           | `#FFF2F6` | `#221D21` | Page background                            |
-| `--color-text`         | `#303841` | `#E6E8EB` | Text, borders of fields and tables         |
-| `--color-on-primary`   | `#FFFFFF` | `#221D21` | Text on the primary color                  |
-| `--color-on-secondary` | `#FFFFFF` | `#221D21` | Text on the secondary color                |
-| `--color-link`         | primary   | primary   | Links                                      |
-| `--color-focus`        | primary   | primary   | Keyboard focus ring                        |
-| `--color-button`       | primary   | primary   | Buttons                                    |
-| `--color-on-button`    | on primary | on primary | Text on filled and hovered buttons       |
+| Property               | Light     | Dark      | Used for                                    |
+| ---------------------- | --------- | --------- | ------------------------------------------- |
+| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background, text on hovered buttons    |
+| `--color-text`         | `#2D2423` | `#EFE1E0` | Text, buttons                               |
+| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, code              |
+| `--color-secondary`    | `#693D2D` | `#EFE1E0` | Submit buttons, `mark`, `blockquote`, `kbd` |
+| `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                   |
+| `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color                 |
 
-All text colors meet WCAG AA contrast (at least 4.5:1) in both modes.
+The other colors follow from these. Override one only if you want it to differ:
 
-Links, the focus ring and buttons follow the primary color of the page. If
-only a part of the page gets its own `--color-primary`, set `--color-link`,
-`--color-focus`, `--color-button` and `--color-on-button` there too.
+| Property            | Made from                               | Used for                                       |
+| ------------------- | --------------------------------------- | ---------------------------------------------- |
+| `--color-link`      | `--color-primary`                       | Links                                          |
+| `--color-focus`     | `--color-primary`                       | Keyboard focus ring                            |
+| `--color-button`    | `--color-text`                          | Buttons                                        |
+| `--color-on-button` | `--color-bg`                            | Text on hovered buttons                        |
+| `--color-surface`   | background and white, in dark mode text | Buttons, fields, dialogs                       |
+| `--color-border`    | text and background                     | Borders of fields                              |
+| `--color-line`      | text and background                     | Lines of tables, `hr`, dialogs                 |
+| `--color-muted`     | text and background                     | `small`, captions, placeholders, reset buttons |
+
+All text colors meet WCAG AA contrast (at least 4.5:1) in both modes. If you
+change the primary or secondary color, check that the text on it is still
+readable, and set `--color-on-primary` or `--color-on-secondary` if not.
+
+If only a part of the page gets its own base colors, set the colors that
+follow from them there too.
 
 princss has no warning color. To make a button stand out, for example to
 delete something, set `--color-button` in your own CSS. Hover, focus and the

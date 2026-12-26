@@ -68,13 +68,13 @@ a:hover {
 /* Dialog and popover
  *
  * Browsers draw them in the system colors (`Canvas`, `CanvasText`), which
- * don't match the page. Use the page colors and the field look instead,
+ * don't match the page. Use the colors of the page instead,
  * with the same space inside as around blocks.
  */
 dialog,
 [popover] {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius);
   color: var(--color-text);
   padding: var(--space); /* 16px */
@@ -103,6 +103,6 @@ dialog::backdrop {
  */
 hr {
   border: 0;
-  border-block-start: 1px solid var(--color-text);
+  border-block-start: 1px solid var(--color-line);
   margin-block: 0 var(--space); /* 16px */
 }

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A small and simple CSS starting point so you can feel like a princess.">
-    <meta name="theme-color" content="#FFF2F6" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#221D21" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#FDF1F0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1F1717" media="(prefers-color-scheme: dark)">
     <!-- Link previews need absolute URLs. -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://princss.manuelseemann.de/">
@@ -104,12 +104,16 @@
 
       <section id="colors" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#apple"/></svg> Colors</h2>
-        <p>Light and dark mode follow the system setting. To force one, set <code>color-scheme: light</code> or <code>dark</code> on <code>:root</code>. The switch at the top shows both.</p>
+        <p>Light and dark mode follow the system setting. To force one, set <code>color-scheme: light</code> or <code>dark</code> on <code>:root</code>. The switch at the top shows both. Surface, border, line and muted are mixed from background and text, so your own colors carry through.</p>
         <div class="demo-swatches">
-          <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
-          <div class="demo-swatch" style="--swatch: var(--color-secondary)"><code>--color-secondary</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-bg)"><code>--color-bg</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-text)"><code>--color-text</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-secondary)"><code>--color-secondary</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-surface)"><code>--color-surface</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-border)"><code>--color-border</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-line)"><code>--color-line</code></div>
+          <div class="demo-swatch" style="--swatch: var(--color-muted)"><code>--color-muted</code></div>
         </div>
       </section>
 
@@ -225,7 +229,7 @@
 
       <section id="button" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
-        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Buttons with <code>type="submit"</code> are filled, reset buttons use the secondary color. Set <code>--color-button</code> on a button to give it its own color. To make a link look like a button, add <code>.button</code>.</p>
+        <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Buttons with <code>type="submit"</code> are filled with the secondary color, reset buttons use the muted color. Set <code>--color-button</code> on a button to give it its own color. To make a link look like a button, add <code>.button</code>.</p>
         <div class="demo-example">
           <div class="demo-example-preview">
             <button>Button</button>

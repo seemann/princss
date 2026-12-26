@@ -11,7 +11,7 @@ button,
 [type='submit'],
 ::file-selector-button,
 .button {
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-button);
   border-radius: var(--radius-button);
   color: var(--color-button);
@@ -53,20 +53,27 @@ button,
   color: var(--color-on-button);
 }
 
-/* Submit is the main action of a form, so it is filled. A `button` without a
- * `type` submits too, but stays outlined: often it is only a forgotten type. */
+/* Submit is the main action of a form, so it is filled with the secondary
+ * color. A `button` without a `type` submits too, but stays outlined: often it
+ * is only a forgotten type. */
 [type='submit'] {
+  --color-button: var(--color-secondary);
+  --color-on-button: var(--color-on-secondary);
+
   background-color: var(--color-button);
   border-color: transparent;
   color: var(--color-on-button);
 }
 
 [type='submit']:is(:hover, :focus-visible):not(:active, :disabled) {
-  background-color: color-mix(in srgb, var(--color-button) 80%, var(--color-text));
+  background-color: light-dark(
+    color-mix(in oklab, var(--color-button) 65%, var(--color-text)),
+    color-mix(in oklab, var(--color-button) 72%, var(--color-primary))
+  );
 }
 
-/* Reset clears the form, so it stands apart in the secondary color. */
+/* Reset clears the form, so it steps back in the muted color. */
 [type='reset'] {
-  --color-button: var(--color-secondary);
-  --color-on-button: var(--color-on-secondary);
+  --color-button: var(--color-muted);
+  --color-on-button: var(--color-bg);
 }

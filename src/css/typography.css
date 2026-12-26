@@ -95,6 +95,7 @@ strong {
 }
 
 small {
+  color: var(--color-muted);
   font-size: 0.875em; /* 14px */
 }
 
