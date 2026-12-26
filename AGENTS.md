@@ -98,16 +98,17 @@ The rules in full:
 - Select: `appearance: base-select` with `::picker-icon` drawn by
   `clip-path`; without support (Firefox) the parent of the select draws the
   same arrow in `::after`. Never draw the arrow with a gradient or a
-  background image. The only one a select has is the soft gradient of the
-  buttons, in Firefox an inner shadow, because the open list takes over the
+  background image. The only one a select has is a soft gradient like
+  the buttons, in Firefox an inner shadow, because the open list takes over the
   background.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
   `:focus-visible`. The ring looks the same on all of them, see
   `src/css/focus.css`.
-- Buttons and fields must not look alike: buttons are tinted
-  (`--color-button-bg`) and raised, fields plain and pressed in. Dropdowns are
-  plain and raised.
+- All buttons are one family: text, border and tint come from
+  `--color-button`, submit is filled with it. Buttons and fields must not look
+  alike: buttons are tinted and raised, fields plain and pressed in. Dropdowns
+  are plain and raised.
 - Nested corners: inner radius = outer radius minus the distance between them.
   Buttons and fields are one line of text plus `--space` high.
 - `:hover` styles go inside `@media (hover: hover)`.

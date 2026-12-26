@@ -154,10 +154,11 @@ close to Safari, but not the same: a real iPhone still needs a check by hand.
 **Why:** An app needs a main button and a warning button. `.button-primary`
 and `.button-danger` would have been the start of a component library. HTML
 already tells submit and reset buttons apart, so submit is filled with the
-secondary color and reset uses the muted color. HTML has no type for "delete", so princss only
-offers `--color-button` and leaves the class and the color to the page.
+button color and reset uses the muted color. HTML has no type for "delete", so
+princss only offers `--color-button` and leaves the class and the color to the
+page.
 **Trade-off:** Submit buttons on existing pages look different after the
-update. A `button` without a `type` submits too, but stays outlined.
+update. A `button` without a `type` submits too, but is only tinted.
 
 ## Link, focus and button colors are defined on `:root`
 
@@ -183,8 +184,8 @@ background, text, primary and secondary are fixed values. Surface, border,
 line and muted are mixed from background and text, so a page with its own
 base colors looks right without changing more.
 **Trade-off:** `--color-button` no longer follows the primary color. Buttons
-are ink and the main action uses the secondary color, so the primary color
-stands out where it marks something. Only a hint of it tints the buttons.
+use the secondary color, so the primary color stands out where it marks
+something.
 
 ## Headings in a book face from the device
 
@@ -211,22 +212,30 @@ without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
 ## Controls lie on the paper, the page stays flat
 
 **Why:** What you can use should stand out a little from what you read.
-Buttons get a soft shadow, a hint of a gradient and a fine line inside, fields
-a shadow inwards. Everything else is flat paper. `--color-shadow:
+Buttons get light on the upper edge, a gradient, a soft shadow and a fine line
+inside, fields a shadow inwards. On dark paper a shadow is hardly visible, so
+there the light and the gradient do most of the work. Everything else is flat paper. `--color-shadow:
 transparent` takes shadows and gradients away.
 
 ## Buttons are tinted, fields are plain
 
 **Why:** Buttons and fields had the same ground, border, line and height. Next
 to each other, as in a search form, they were hard to tell apart. Now two
-things differ: buttons have a hint of the primary color and lie on the paper,
-fields are plain and pressed into it, without the fine line. Dropdowns are
-opened, not typed into, so they are plain like fields but lie on the paper.
-`--color-button-bg: var(--color-surface)` gives plain buttons.
-The tint alone was too weak to find a button, and a stronger one makes muted
-and red text unreadable. So the border has the full text color, and reset
-buttons get half the tint. Thin lines look weaker in the dark, so borders and
-surfaces differ more from the page there.
+things differ: buttons are tinted and lie on the paper, fields are plain and
+pressed into it, without the fine line. Dropdowns are opened, not typed into,
+so they are plain like fields but lie on the paper. Thin lines look weaker in
+the dark, so the borders and grounds of fields differ more from the page there.
+
+## All buttons are one family
+
+**Why:** Ink buttons with a tint of the primary color next to a brown submit
+button looked like parts of two designs. Now a button has one color in two
+strengths: submit is filled with it, on the others text, border and tint come
+from it. A button with its own `--color-button`, like a red one, gets a
+matching tint without more CSS. The lightness of the tint is fixed
+(`oklch(from …)`), because mixing the color into the surface looked gray.
+**Trade-off:** A very light or very dark `--color-button` can still be hard to
+read, the page has to check its own colors.
 
 ## Focus looks like a bookplate
 

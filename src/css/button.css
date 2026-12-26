@@ -2,12 +2,15 @@
  *
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
- * The colors come from `--color-button`, `--color-button-bg` and
- * `--color-on-button`.
  *
- * Buttons lie on the paper of the page: a soft shadow, a hint of a gradient
- * and a fine line inside. The line is an outline, because its corners follow
- * those of the button at any `--radius`.
+ * All buttons are one family: text, border and tint of a button come from
+ * `--color-button`, the main action is filled with it. On the filled ones the
+ * text is `--color-on-button`.
+ *
+ * Buttons lie on the paper of the page: light on the upper edge, a gradient,
+ * a soft shadow and a fine line inside. The line is an outline, because its
+ * corners follow those of the button at any `--radius`. The light has the
+ * alpha of `--color-shadow`, so `transparent` takes it away, too.
  */
 
 button,
@@ -16,19 +19,35 @@ button,
 [type='submit'],
 ::file-selector-button,
 .button {
-  background-color: var(--color-button-bg);
-  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
+  /* The lightness is fixed, so any color that is readable on the page gets a
+   * tint it is readable on. The shift in hue keeps brown from turning pink in
+   * light and olive in dark mode. */
+  background-color: light-dark(
+    oklch(from var(--color-button) 89% min(c * 0.55, 0.036) calc(h + 8)),
+    oklch(from var(--color-button) 41% min(c * 1.4, 0.06) calc(h - 8))
+  );
+  background-image: linear-gradient(
+    light-dark(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.55)), rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.2))) 2px,
+    light-dark(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.25)), rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.07))) 2px,
+    transparent 50%,
+    light-dark(color-mix(in srgb, var(--color-shadow) 5%, transparent), color-mix(in srgb, var(--color-shadow) 20%, transparent))
+  );
   background-origin: border-box;
-  border: 1px solid var(--color-button);
+  border: 1px solid light-dark(
+    color-mix(in oklab, var(--color-button) 80%, var(--color-surface)),
+    color-mix(in oklab, var(--color-button) 58%, var(--color-bg))
+  );
   border-radius: var(--radius-button);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-shadow) 25%, transparent),
+    0 3px 6px light-dark(transparent, color-mix(in srgb, var(--color-shadow) 45%, transparent));
   color: var(--color-button);
   cursor: pointer;
   display: inline-block;
   font-size: var(--font-size);
   font-weight: 600;
   line-height: var(--line-height);
-  outline: 1px solid color-mix(in srgb, currentcolor 16%, transparent);
+  outline: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
   outline-offset: -4px;
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: var(--space); /* 16px */
@@ -105,15 +124,12 @@ button,
   }
 }
 
-/* Submit is the main action of a form, so it is filled with the secondary
- * color. A `button` without a `type` submits too, but stays outlined: often it
- * is only a forgotten type. */
+/* Submit is the main action of a form, so it is filled. A `button`
+ * without a `type` submits too, but only gets the tint: often it is only a
+ * forgotten type. */
 [type='submit'] {
-  --color-button: var(--color-secondary);
-  --color-on-button: var(--color-on-secondary);
-
   background-color: var(--color-button);
-  background-image: linear-gradient(rgb(255 255 255 / 8%), transparent 60%);
+  background-image: linear-gradient(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.08)), transparent 60%);
   border-color: color-mix(in srgb, var(--color-button) 85%, #000);
   color: var(--color-on-button);
 }
@@ -127,11 +143,11 @@ button,
   }
 }
 
-/* Reset clears the form, so it steps back in the muted color. Half the tint
- * keeps that readable. */
+/* Reset clears the form, so it steps back in the muted color. A lighter
+ * tint keeps that readable. */
 [type='reset'] {
   --color-button: var(--color-muted);
   --color-on-button: var(--color-bg);
 
-  background-color: color-mix(in srgb, var(--color-button-bg), var(--color-surface));
+  background-color: color-mix(in oklab, var(--color-button) 9%, var(--color-surface));
 }

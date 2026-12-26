@@ -418,7 +418,7 @@ label:has(> :disabled) {
 
 :is([type='checkbox'], [type='radio']):checked {
   background-color: var(--color-primary);
-  background-image: linear-gradient(rgb(255 255 255 / 8%), transparent 60%);
+  background-image: linear-gradient(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.08)), transparent 60%);
   border-color: color-mix(in srgb, var(--color-primary) 85%, #000);
 }
 

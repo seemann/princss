@@ -84,9 +84,10 @@ demo page:
   Put buttons in a `menu` to get a toolbar.
 - [Button](https://princss.manuelseemann.de/#button): Buttons share one
   look, whether they are a `button`, an `input` or part of a file field.
-  Buttons with `type="submit"` are filled with the secondary color, reset
-  buttons use the muted color. Set `--color-button` on a button to give it its
-  own color. To make a link look like a button, add `.button`.
+  Text, border and tint come from `--color-button`, and buttons with
+  `type="submit"` are filled with it. Reset buttons use the muted color. Set
+  `--color-button` on a button to give it its own color. To make a link look
+  like a button, add `.button`.
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
@@ -115,10 +116,10 @@ property with `light-dark()`:
 
 | Property               | Light     | Dark      | Used for                                 |
 | ---------------------- | --------- | --------- | ---------------------------------------- |
-| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background, text on hovered buttons |
-| `--color-text`         | `#2D2423` | `#EFE1E0` | Text, buttons                            |
+| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background                          |
+| `--color-text`         | `#2D2423` | `#EFE1E0` | Text                                     |
 | `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, `mark`         |
-| `--color-secondary`    | `#693D2D` | `#EFE1E0` | Submit buttons                           |
+| `--color-secondary`    | `#7D3F2A` | `#EBCDBF` | Buttons                                  |
 | `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                |
 | `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color              |
 
@@ -128,9 +129,8 @@ The other colors follow from these. Override one only if you want it to differ:
 | ------------------- | --------------------------------------- | ---------------------------------------------- |
 | `--color-link`      | `--color-primary`                       | Links                                          |
 | `--color-focus`     | `--color-primary`                       | Keyboard focus ring                            |
-| `--color-button`    | `--color-text`                          | Text and border of buttons                     |
-| `--color-button-bg` | `--color-primary`, a hint on surface    | Ground of buttons                              |
-| `--color-on-button` | `--color-bg`                            | Text on hovered buttons                        |
+| `--color-button`    | `--color-secondary`                     | Text, border, tint and fill of buttons         |
+| `--color-on-button` | `--color-on-secondary`                  | Text on submit and hovered buttons             |
 | `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |
 | `--color-border`    | text and background                     | Borders of fields                              |
 | `--color-line`      | text and background                     | Lines of tables, `hr`, dialogs                 |
@@ -145,8 +145,8 @@ If only a part of the page gets its own base colors, set the colors that
 follow from them there too.
 
 princss has no warning color. To make a button stand out, for example to
-delete something, set `--color-button` in your own CSS. Hover, focus and the
-pressed state follow:
+delete something, set `--color-button` in your own CSS. The tint, hover, focus
+and the pressed state follow:
 
 ```css
 .delete {
@@ -154,8 +154,8 @@ pressed state follow:
 }
 ```
 
-Check that your color is readable on `--color-button-bg`. If the text of the
-hovered button isn't, set `--color-on-button` too.
+If the text of the hovered button isn't readable on your color, set
+`--color-on-button` too.
 
 To force one scheme for the whole page, set `color-scheme` on `:root`:
 

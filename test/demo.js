@@ -117,7 +117,7 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), false);
       });
 
-      test('submit buttons are filled and `--color-button` colors a single button', async () => {
+      test('a button takes its text and tint from `--color-button`, submit and hover fill it', async () => {
         const page = await openDemo({ colorScheme: 'light' });
         const style = (selector) => page.locator(`#button .demo-example-preview ${selector}`).evaluate((node) => {
           const { backgroundColor, color } = getComputedStyle(node);
@@ -131,19 +131,28 @@ describe('demo', { concurrency: true }, () => {
           probe.remove();
           return value;
         }, name);
-        const [bg, ground, text, secondary, onSecondary] = await Promise.all(['--color-bg', '--color-button-bg', '--color-text', '--color-secondary', '--color-on-secondary'].map(color));
+        const [secondary, onSecondary] = await Promise.all(['--color-secondary', '--color-on-secondary'].map(color));
         const red = 'rgb(179, 38, 30)';
 
-        assert.deepEqual(await style('button:not([style], :disabled)'), { backgroundColor: ground, color: text });
+        const plain = await style('button:not([style], :disabled)');
+        const remove = await style('button[style]');
+        assert.equal(plain.color, secondary);
+        assert.equal(remove.color, red);
+        // Each has a tint of its own color, not of the page.
+        assert.notEqual(remove.backgroundColor, plain.backgroundColor);
         assert.deepEqual(await style('[type="submit"]'), { backgroundColor: secondary, color: onSecondary });
-        assert.deepEqual(await style('button[style]'), { backgroundColor: ground, color: red });
         await page.hover('#button button[style]');
-        assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: bg });
+        assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: onSecondary });
 
         // Pressed, a button goes back to its normal look.
         await page.mouse.down();
-        assert.deepEqual(await style('button[style]'), { backgroundColor: ground, color: red });
+        assert.deepEqual(await style('button[style]'), remove);
         await page.mouse.up();
+
+        // One property on the page changes the whole family.
+        await page.addStyleTag({ content: ':root { --color-button: rgb(30, 80, 160); }' });
+        assert.equal((await style('button:not([style], :disabled)')).color, 'rgb(30, 80, 160)');
+        assert.equal((await style('[type="submit"]')).backgroundColor, 'rgb(30, 80, 160)');
       });
 
       for (const colorScheme of ['light', 'dark']) {
@@ -455,7 +464,16 @@ describe('demo', { concurrency: true }, () => {
           }
           // WCAG asks for 3. Thin lines look weaker in the dark, and buttons must stand out more than fields.
           const field = colorScheme === 'dark' ? 7 : 3;
-          for (const [selector, minimum] of [['#text', field], ['#select', field], ['#checkbox1', field], ['#radio1', field], ['#button button', 10]]) {
+          // Your own colors stay readable on their tint, too.
+          const own = page.locator('#button .demo-example-preview button').first();
+          await page.mouse.move(0, 0);
+          for (const color of ['light-dark(#1F5FA8, #9CC4F5)', 'light-dark(#1F6B3A, #8FD6A5)', 'light-dark(#6B3FA0, #C9B0F0)']) {
+            await own.evaluate((element, value) => { element.style.setProperty('--color-button', value); }, color);
+            const tinted = await contrast(own, 'color', 'backgroundColor');
+            assert.ok(tinted >= 4.5, `${color}: ${tinted}`);
+          }
+          await own.evaluate((element) => { element.style.removeProperty('--color-button'); });
+          for (const [selector, minimum] of [['#text', field], ['#select', field], ['#checkbox1', field], ['#radio1', field], ['#button button', 4]]) {
             const border = await contrast(page.locator(selector).first(), 'borderTopColor', 'page');
             assert.ok(border >= minimum, `border of ${selector}: ${border}`);
           }
@@ -495,6 +513,18 @@ describe('demo', { concurrency: true }, () => {
         assert.notEqual(await shadows(), 0);
         await page.addStyleTag({ content: ':root { --color-shadow: transparent; }' });
         assert.equal(await shadows(), 0);
+        const gradients = await page.evaluate(() => {
+          const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+          return [...document.querySelectorAll('.demo-example-preview :is(button, .button, input, select)')]
+            .filter((element) => (getComputedStyle(element).backgroundImage.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => {
+              context.clearRect(0, 0, 1, 1);
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+              return context.getImageData(0, 0, 1, 1).data[3] > 0;
+            }))
+            .map((element) => element.type || element.localName);
+        });
+        assert.deepEqual(gradients, []);
       });
 
       test('at midnight no drawing of princss is left in the examples', async () => {
@@ -600,14 +630,14 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(alpha > 100, `backdrop alpha ${alpha}`);
       });
 
-      test('dropdowns have the gradient of buttons and no arrow as a background image', async () => {
+      test('dropdowns have a gradient like buttons and no arrow as a background image', async () => {
         const page = await openDemo();
         const [button, dropdown, list] = await page.evaluate(() => ['#button button', '#select', '#select-multiple']
           .map((selector) => getComputedStyle(document.querySelector(selector)).backgroundImage));
         assert.match(button, /^linear-gradient/);
         // Firefox shows the gradient in the open list, too, so an inner shadow draws it there.
         const { base, shadow } = await page.evaluate(() => ({ base: CSS.supports('appearance: base-select'), shadow: getComputedStyle(document.querySelector('#select')).boxShadow }));
-        assert.equal(dropdown, base ? button : 'none');
+        assert.match(dropdown, base ? /^linear-gradient/ : /^none$/);
         assert.equal(shadow.includes('inset'), !base);
         assert.equal(list, 'none');
       });

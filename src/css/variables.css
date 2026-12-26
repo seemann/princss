@@ -10,12 +10,12 @@
 :root {
   color-scheme: light dark;
 
-  /* The four base colors: paper, ink, apple red and, for the main action,
-   * brown. Change these to change the whole look. */
+  /* The four base colors: paper, ink, apple red and, for buttons,
+   * chestnut brown. Change these to change the whole look. */
   --color-bg: light-dark(#FDF1F0, #1F1717);
   --color-text: light-dark(#2D2423, #EFE1E0);
   --color-primary: light-dark(#A3263A, #F08E94);
-  --color-secondary: light-dark(#693D2D, #EFE1E0);
+  --color-secondary: light-dark(#7D3F2A, #EBCDBF);
 
   --color-on-primary: light-dark(#FFFAF9, #1F1717);
   --color-on-secondary: light-dark(#FFFAF9, #1F1717);
@@ -24,8 +24,8 @@
    * with its own base colors has to set them again. */
   --color-link: var(--color-primary);
   --color-focus: var(--color-primary);
-  --color-button: var(--color-text);
-  --color-on-button: var(--color-bg);
+  --color-button: var(--color-secondary);
+  --color-on-button: var(--color-on-secondary);
 
   /* Mixed from paper and ink: the ground of fields and dialogs, the
    * border of fields, thin lines, and text that steps back. */
@@ -33,9 +33,6 @@
     color-mix(in oklab, #FFF 65%, var(--color-bg)),
     color-mix(in oklab, var(--color-text) 12%, var(--color-bg))
   );
-
-  /* Buttons have a hint of the primary color, so they don't look like fields. */
-  --color-button-bg: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface));
 
   /* Thin lines look weaker in the dark. */
   --color-border: light-dark(
