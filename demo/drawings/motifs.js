@@ -96,7 +96,6 @@ const icons={
  picture:P=>P.soft('M5 7h38v34H5z','gold').ink('M5 7h38v34H5z',20).ink('M11 13h26v22H11zM5 7l6 6M43 7l-6 6M5 41l6-6M43 41l-6-6',13).soft('M11 35l9-12 7 8 4-4 6 8z','green').ink('M11 34l9-11 7 8 4-4 6 7',15).ink(el2(30,18,2.4,2.4),12,{over:0}),
  tower:P=>P.soft('M14 21h20v22H14z','rose').soft('M8 21L24 3l16 18z','red').ink('M14 21v22h20V21',19).ink('M8 21Q20 14 24 3Q28 14 40 21z',21).ink('M20 43v-8q4-6 8 0v8M21 27h6M17 31h4M28 33h4',13).hatch('M25 7L38 20H26Z',{gap:36,ang:66,w:10,op:.7}),
  key:P=>P.soft(el2(15,15,11,11),'gold').ink(el2(15,15,11,11),20,{over:0}).ink(el2(15,15,4,4)+'M22 23L41 42M25 20L43 39M41 42l2-3M34 35l-4 4l3 3l4-4M29 29l-3 3',16),
- clock:P=>P.soft(el2(24,24,20,20),'gold',{op:.24}).ink(el2(24,24,20,20),42,{over:0}).ink('M24 25V11M24 25L15 17',56,{over:3,op:1}),
  // The clock in the header is larger, so its edges are clean: two circles off center make a line that gets
  // thicker and thinner. The hands are apart and point to twelve, CSS turns them.
  'clock-face':P=>{const ring=(x,y,R,r)=>P.i.push(`<path fill="currentcolor" fill-rule="evenodd" d="${el2(24,24,R,R)}${el2(24+x,24+y,r,r)}"/>`);let t='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r=i%3?13.4:11.6;t+=`M${f1(24+14*Math.sin(a))} ${f1(24-14*Math.cos(a))}L${f1(24+r*Math.sin(a))} ${f1(24-r*Math.cos(a))}`}

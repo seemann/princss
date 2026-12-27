@@ -551,7 +551,15 @@ describe('demo', { concurrency: true }, () => {
 
       test('at midnight no drawing of princss is left in the examples', async () => {
         const page = await openDemo();
+        // Both buttons have the same clock.
+        const hands = () => page.locator('.demo-midnight').evaluateAll((buttons) => buttons.map((button) => [...button.querySelectorAll('use')].map((use) => `${use.getAttribute('href')} ${getComputedStyle(use).rotate}`)));
+        const [header, book] = await hands();
+        assert.ok(header.some((hand) => hand.endsWith(' -30deg')), `five to twelve: ${header}`);
+        assert.deepEqual(book, header);
         await page.locator('.demo-header .demo-midnight').click();
+        const [headerAtMidnight, bookAtMidnight] = await hands();
+        assert.ok(!headerAtMidnight.some((hand) => /-\d/.test(hand.split(' ')[1])), `twelve: ${headerAtMidnight}`);
+        assert.deepEqual(bookAtMidnight, headerAtMidnight);
         const mark = await page.locator('#checkbox2').evaluate((box) => getComputedStyle(box, '::before').content);
         assert.match(mark, /^(none|normal)$/);
         // `all: revert` also drops attributes like `d` and `fill`.
@@ -590,7 +598,7 @@ describe('demo', { concurrency: true }, () => {
             assert.ok(theme[0] - button[2] <= 16, `button ${button}, theme switch ${theme}`);
           }
           // The pointer is still over the button.
-          assert.equal(await page.locator('.demo-clock-minute').evaluate((hand) => getComputedStyle(hand).rotate), '0deg');
+          assert.equal(await page.locator('.demo-header .demo-clock-minute').evaluate((hand) => getComputedStyle(hand).rotate), '0deg');
           // The clock hangs over the fold of the book.
           if (width >= 768) assert.ok(Math.abs((rest[1][0] + rest[1][2]) / 2 - await page.evaluate(() => document.documentElement.clientWidth / 2)) <= 1, `clock ${rest[1]}`);
         });

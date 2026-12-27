@@ -118,8 +118,10 @@ body {
   margin: 0;
 }
 
-/* The icon is higher than the trimmed text and must not stretch the button. */
+/* The icon is higher than the trimmed text and must not stretch the button.
+ * It keeps its color, so the hands stay visible when the button changes colors. */
 .demo-midnight .demo-icon {
+  color: var(--color-text);
   margin: -0.5em 0;
 }
 
@@ -234,7 +236,6 @@ body {
 
 .demo-header .demo-midnight .demo-icon {
   block-size: 2.75rem;
-  color: var(--color-text);
   inline-size: 2.75rem;
   margin: 0;
 }
