@@ -541,10 +541,6 @@ body {
   padding-block: calc(var(--space) / 2 - 1px);
 }
 
-.demo-actions .button {
-  --color-button: var(--color-secondary);
-}
-
 .demo-book-example {
   display: flex;
   flex-direction: column;
