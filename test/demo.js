@@ -125,7 +125,7 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), false);
       });
 
-      test('a button takes its text and tint from `--color-button`, submit and hover fill it', async (t) => {
+      test('a button takes its text and tint from `--color-button`, submit, hover and pressing fill it', async (t) => {
         const page = await openDemo(t, { colorScheme: 'light' });
         const style = (selector) => page.locator(`#button .demo-example-preview ${selector}`).evaluate((node) => {
           const { backgroundColor, color } = getComputedStyle(node);
@@ -152,10 +152,23 @@ describe('demo', { concurrency: true }, () => {
         await page.hover('#button button[style]');
         assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: onSecondary });
 
-        // Pressed, a button goes back to its normal look.
-        await page.mouse.down();
-        assert.deepEqual(await style('button[style]'), remove);
-        await page.mouse.up();
+        // Pressed, buttons keep the colors of hover and only sink in.
+        for (const selector of ['button[style]', 'button:not([style], :disabled)', '[type="submit"]', '[type="reset"]']) {
+          const button = page.locator(`#button .demo-example-preview ${selector}`).first();
+          const look = () => button.evaluate((node) => {
+            const { backgroundColor, borderColor, boxShadow, color } = getComputedStyle(node);
+            return { colors: [backgroundColor, borderColor, color], sunken: boxShadow.includes('inset') };
+          });
+          await button.hover();
+          const hovered = await look();
+          await page.mouse.down();
+          const pressed = await look();
+          // Released next to the button, so nothing is submitted.
+          await page.mouse.move(0, 0);
+          await page.mouse.up();
+          assert.deepEqual(pressed, { colors: hovered.colors, sunken: true }, selector);
+          assert.equal(hovered.sunken, false, selector);
+        }
 
         // One property on the page changes the whole family.
         await page.addStyleTag({ content: ':root { --color-button: rgb(30, 80, 160); }' });
@@ -472,6 +485,45 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(missing, []);
       });
 
+      for (const width of [375, 1200]) {
+        test(`a stroke of the pen shows the focus in the header, next to the clock and not on it, ${width}px wide`, async (t) => {
+          const page = await openDemo(t, { viewport: { width, height: 800 } });
+          const strokes = () => page.evaluate(() => {
+            const probe = document.body.appendChild(document.createElement('i'));
+            probe.style.color = 'var(--color-focus)';
+            const focus = getComputedStyle(probe).color;
+            probe.remove();
+            return [...document.querySelectorAll('.demo-header :is(a, button, input:checked)')].filter((element) => element.checkVisibility()).map((element) => {
+              element.focus({ focusVisible: true });
+              const drawn = [element, element.parentElement, ...element.querySelectorAll('span')].filter((node) => {
+                const { backgroundColor, content, display, maskImage, visibility } = getComputedStyle(node, '::after');
+                // On small screens the texts are only there for screen readers.
+                return getComputedStyle(node.parentElement).clipPath === 'none' && content !== 'none' && display !== 'none' && visibility === 'visible' && maskImage !== 'none' && backgroundColor === focus;
+              });
+              return [element.className || element.id, drawn.map((node) => node.className || node.textContent || node.title), parseFloat(getComputedStyle(drawn[0] ?? element, '::after').width)];
+            });
+          });
+          const names = (list) => list.map(([name, drawn]) => [name, drawn.length]);
+          const midnight = ['demo-midnight', width < 768 ? 1 : 2];
+          const expected = [['demo-logo', 1], midnight, ...(width < 768 ? [] : [['demo-header-link', 1]]), ['theme-auto', 1]];
+          const day = await strokes();
+          assert.deepEqual(names(day), expected);
+          // Longer than the 20px of the stroke that marks the choice.
+          assert.ok(day.every(([, , length]) => length >= 30), JSON.stringify(day));
+          await page.locator('.demo-header .demo-midnight').click();
+          assert.deepEqual(names(await strokes()), expected);
+
+          // It is drawn, unless the visitor wants less motion.
+          const animation = () => page.locator('.demo-logo').evaluate((logo) => {
+            logo.focus({ focusVisible: true });
+            return getComputedStyle(logo, '::after').animationName;
+          });
+          assert.equal(await animation(), 'none');
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+          assert.equal(await animation(), 'demo-stroke, demo-ink');
+        });
+      }
+
       test('focus alone does not fill a button', async (t) => {
         const page = await openDemo(t);
         const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
@@ -708,6 +760,35 @@ describe('demo', { concurrency: true }, () => {
           if (width >= 768) assert.ok(Math.abs((rest[1][0] + rest[1][2]) / 2 - await page.evaluate(() => document.documentElement.clientWidth / 2)) <= 1, `clock ${rest[1]}`);
         });
       }
+
+      test('the line in the header is one piece and not part of the midnight button', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1200, height: 800 } });
+        for (const state of ['day', 'midnight']) {
+          const { left, right, middle, hit } = await page.evaluate(() => {
+            const button = document.querySelector('.demo-header .demo-midnight');
+            const texts = [...button.querySelectorAll('.demo-midnight-text > *')].filter((text) => getComputedStyle(text).visibility === 'visible').map((text) => {
+              const range = document.createRange();
+              range.selectNodeContents(text);
+              return range.getBoundingClientRect();
+            });
+            const { top, bottom } = button.getBoundingClientRect();
+            const y = (top + bottom) / 2;
+            const hit = Array.from({ length: innerWidth }, (_, x) => x).filter((x) => button.contains(document.elementFromPoint(x, y)));
+            return { left: texts[0].left, right: texts[1].right, middle: y, hit: [hit[0], hit.at(-1)] };
+          });
+          // The texts can be clicked with a little room around them, the line can't.
+          assert.ok(left - hit[0] >= 4 && left - hit[0] <= 16, `${state}: button from ${hit[0]}, text from ${left}`);
+          assert.ok(hit[1] - right >= 4 && hit[1] - right <= 16, `${state}: button to ${hit[1]}, text to ${right}`);
+
+          // Columns of pixels through the line are all the same, right up to the texts.
+          const column = async (x) => (await page.screenshot({ clip: { x: Math.round(x), y: 0, width: 1, height: Math.round(middle * 2) } })).toString('base64');
+          const columns = await Promise.all([left - 150, left - 45, left - 20, right + 20, right + 45, right + 150].map(column));
+          assert.deepEqual(columns, columns.map(() => columns[0]), state);
+          assert.notEqual(columns[0], await column(left - 5), `${state}: no line`);
+          await page.locator('.demo-header .demo-midnight').click();
+          await page.mouse.move(600, 700);
+        }
+      });
 
       test('the page stays where it is when the controls in the header are used', async (t) => {
         const page = await openDemo(t);
