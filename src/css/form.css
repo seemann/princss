@@ -489,3 +489,8 @@ label:has(> :disabled) {
   box-shadow: none;
   opacity: 0.5;
 }
+
+:disabled::file-selector-button {
+  box-shadow: none;
+  cursor: inherit;
+}

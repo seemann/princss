@@ -386,10 +386,25 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     const page = await openPage(t);
     const raised = await page.evaluate(() => {
       const main = document.querySelector('main');
-      main.innerHTML = '<fieldset disabled><button>x</button><input type="submit"><input type="text"><input type="checkbox"><select><option>x</option></select><select multiple></select><textarea></textarea></fieldset>';
-      return [...main.querySelectorAll('fieldset > *')].map((element) => getComputedStyle(element)).filter(({ boxShadow, cursor }) => boxShadow !== 'none' || cursor !== 'not-allowed').length;
+      main.innerHTML = '<fieldset disabled><button>x</button><input type="submit"><input type="text"><input type="checkbox"><select><option>x</option></select><select multiple></select><textarea></textarea></fieldset><fieldset disabled><input type="file"></fieldset>';
+      const styles = [...main.querySelectorAll('fieldset > *')].map((element) => getComputedStyle(element));
+      return [...styles, getComputedStyle(main.querySelector('[type="file"]'), '::file-selector-button')].filter(({ boxShadow, cursor }) => boxShadow !== 'none' || cursor !== 'not-allowed').length;
     });
     assert.equal(raised, 0);
+  });
+
+  test('whatever has a ground of its own has its own text color, too', async (t) => {
+    const page = await openPage(t);
+    const wrong = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      // As on a dark area of a light page: the text around it has another color.
+      main.style.color = 'rgb(255, 0, 255)';
+      return [...main.querySelectorAll('details, dialog, input, pre, select, textarea, [popover]')].filter((element) => {
+        const { backgroundColor, color } = getComputedStyle(element);
+        return backgroundColor !== 'rgba(0, 0, 0, 0)' && color === 'rgb(255, 0, 255)';
+      }).map((element) => element.outerHTML.slice(0, 80));
+    });
+    assert.deepEqual(wrong, []);
   });
 
   test('elements inside of a text set both text and background color or neither', async (t) => {
