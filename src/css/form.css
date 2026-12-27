@@ -64,7 +64,7 @@ legend {
   font-family: var(--font-heading);
   font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* like h4 */
   font-weight: 600;
-  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 28px */
+  line-height: 1.15; /* like headings */
   margin-block-end: var(--space); /* 16px */
   padding: 0;
 }

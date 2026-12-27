@@ -4,9 +4,7 @@
  * Headlines
  *
  * More space above than below, so a heading belongs to the text it
- * introduces. No space above when it opens a container. The line height is
- * rounded up to a quarter of `--space`, so headings of every size sit on one
- * grid.
+ * introduces. No space above when it opens a container.
  */
 h1,
 h2,
@@ -16,7 +14,7 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 48px for h1 */
+  line-height: 1.15;
   margin-block: calc(var(--space) * 2) calc(var(--space) / 2); /* 32px 8px */
   text-wrap: balance;
 }
@@ -265,7 +263,7 @@ summary {
   display: block; /* without the triangle of the browser */
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 24px, like headings */
+  line-height: calc(var(--line-height) / 1.125); /* 24px, like the fields */
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: calc(var(--space) * 0.75) calc(var(--space) * 1.5 + 0.75em); /* 12px, 37.5px with the plus */
   position: relative;

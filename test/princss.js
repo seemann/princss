@@ -169,36 +169,31 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.deepEqual(after.filter((color, index) => color === before[index]), []);
   });
 
-  test('headings are on a grid of `--space` / 4, code does not stretch its line', async (t) => {
+  test('code, keys and small text do not stretch their line', async (t) => {
     const page = await openPage(t);
-    for (const space of ['1rem', '1.25rem']) {
-      await page.addStyleTag({ content: `:root { --space: ${space}; }` });
-      const off = await page.evaluate(() => {
-        const step = parseFloat(getComputedStyle(document.documentElement).fontSize) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')) / 4;
-        const headings = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6, legend)')]
-          .map((element) => [element.localName, parseFloat(getComputedStyle(element).lineHeight) / step])
-          .filter(([, lines]) => Math.abs(lines - Math.round(lines)) > 0.02);
-        const p = document.querySelector('main').appendChild(document.createElement('p'));
-        p.textContent = 'x';
-        const { height } = p.getBoundingClientRect();
-        p.innerHTML = 'x <code>x</code> <kbd>x</kbd> <small>x</small> <sup>x</sup>';
-        const mixed = p.getBoundingClientRect().height;
-        p.remove();
-        return Math.abs(mixed - height) > 0.5 ? [...headings, ['code line', mixed]] : headings;
+    const [plain, mixed] = await page.evaluate(() => {
+      const p = document.querySelector('main').appendChild(document.createElement('p'));
+      return ['x', 'x <code>x</code> <kbd>x</kbd> <small>x</small> <sup>x</sup>'].map((content) => {
+        p.innerHTML = content;
+        return p.getBoundingClientRect().height;
       });
-      assert.deepEqual(off, [], `--space: ${space}`);
-    }
+    });
+    assert.ok(Math.abs(mixed - plain) <= 0.5, `${plain}px, mixed ${mixed}px`);
   });
 
-  test('larger text inside of text gets larger lines', async (t) => {
+  test('line heights are factors: larger text inside gets larger lines, whatever `--space` is', async (t) => {
     const page = await openPage(t);
-    const ratios = await page.evaluate(() => {
-      const main = document.querySelector('main');
-      main.innerHTML = ['p', 'li', 'dt', 'dd', 'address', 'blockquote', 'figcaption'].map((name) => `<${name}><span style="font-size: 2.5rem">x</span></${name}>`).join('');
-      return [...main.querySelectorAll('span')].map((span) => [span.parentElement.localName, parseFloat(getComputedStyle(span).lineHeight) / parseFloat(getComputedStyle(span).fontSize)]);
-    });
-    assert.equal(ratios.length, 7);
-    assert.deepEqual(ratios.filter(([, ratio]) => Math.abs(ratio - 1.5) > 0.01), []);
+    const names = ['p', 'li', 'dt', 'dd', 'address', 'blockquote', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'legend', 'summary'];
+    for (const space of ['1rem', '0px']) {
+      await page.addStyleTag({ content: `:root { --space: ${space}; }` });
+      const tight = await page.evaluate((names) => {
+        const main = document.querySelector('main');
+        main.innerHTML = names.map((name) => `<${name}><span style="font-size: 5rem">x</span></${name}>`).join('');
+        return [...main.querySelectorAll('span')].map((span) => [span.parentElement.localName, parseFloat(getComputedStyle(span).lineHeight) / parseFloat(getComputedStyle(span).fontSize)])
+          .filter(([, factor]) => !(factor >= 1.14));
+      }, names);
+      assert.deepEqual(tight, [], `--space: ${space}`);
+    }
   });
 
   test('the last element in a fieldset or table cell adds no space of its own', async (t) => {
