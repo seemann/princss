@@ -50,7 +50,7 @@ table:not(:has([rowspan])) :is(th, td):last-child {
 
 /* Lines like in a printed book: strong ones around the header and above the
  * footer, thin ones between the rows. */
-thead th {
+thead :is(th, td) {
   border-block: 1px solid var(--color-text);
   vertical-align: bottom;
 }

@@ -648,6 +648,20 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.equal(columns[0], columns[1], 'cells below a rowspan stay in their column');
   });
 
+  test('the lines of a table header go through an empty corner cell', async (t) => {
+    const page = await openPage(t);
+    const [corner, title] = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      // An empty cell is no title for anything, so it is a `td`.
+      main.innerHTML = '<table><thead><tr><td></td><th scope="col">Monday</th></tr></thead><tbody><tr><th scope="row">Ball</th><td>20:00</td></tr></tbody></table>';
+      return [...main.querySelectorAll('thead tr > *')].map((cell) => {
+        const { borderBlockStart, borderBlockEnd, verticalAlign } = getComputedStyle(cell);
+        return [borderBlockStart, borderBlockEnd, verticalAlign].join(', ');
+      });
+    });
+    assert.equal(corner, title);
+  });
+
   test('only the strong line stands between the rows and the footer of a table', async (t) => {
     const page = await openPage(t);
     // Of two collapsed borders with the same width, the one of the upper cell wins.
