@@ -32,9 +32,21 @@ export function inEveryBrowser(suite, { load, examples }, tests) {
           const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
           t.after(() => page.close());
           // Pages left open fill the memory of CI until tests run into the timeout.
-          // Twice as many as tests, because some tests open a page per width.
-          assert.ok(browser.contexts().length <= 2 * concurrency, 'a test left its page open');
+          assert.ok(browser.contexts().length <= concurrency, 'a test left its page open');
           await load(page);
+          // A color as the pixel it paints, and its luminance as WCAG defines it.
+          await page.evaluate(() => {
+            window.rgba = (color) => {
+              const context = document.createElement('canvas').getContext('2d');
+              context.fillStyle = color;
+              context.fillRect(0, 0, 1, 1);
+              return [...context.getImageData(0, 0, 1, 1).data];
+            };
+            window.luminance = (color) => {
+              const [red, green, blue] = rgba(color).map((value) => value / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+              return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+            };
+          });
           // The checks skip hidden content, so open the details.
           await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
           return page;

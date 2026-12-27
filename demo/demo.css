@@ -128,13 +128,6 @@ body {
 
   block-size: 1.3em;
   inline-size: 1.3em;
-  margin-inline-end: 0.2em;
-  vertical-align: -0.3em;
-}
-
-.demo-logo .demo-icon,
-.demo-theme .demo-icon {
-  margin: 0;
 }
 
 /* The icon is higher than the trimmed text and must not stretch the button.
@@ -160,7 +153,6 @@ body {
 }
 
 .demo-theme label {
-  display: flex;
   padding: 0.375rem 0.5rem;
   position: relative;
 }
@@ -204,6 +196,13 @@ body {
   inset-inline: -0.125rem;
   mask: url("./stroke.svg") center / 100% 100% no-repeat;
   position: absolute;
+
+  /* The pen draws a hairline, then the ink runs into it. */
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      demo-stroke 0.22s cubic-bezier(0.5, 0, 0.3, 1) backwards,
+      demo-ink 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
 }
 
 .demo-header .demo-logo:focus-visible::after {
@@ -223,20 +222,8 @@ body {
   }
 }
 
-/* The pen draws a hairline, then the ink runs into it. */
-@media (prefers-reduced-motion: no-preference) {
-  .demo-header a:focus-visible::after,
-  .demo-header label:has(> :focus-visible)::after,
-  .demo-header .demo-midnight:focus-visible::after,
-  .demo-header .demo-midnight:focus-visible .demo-midnight-text > *::after {
-    animation:
-      demo-stroke 0.22s cubic-bezier(0.5, 0, 0.3, 1) backwards,
-      demo-ink 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-  }
-
-  .demo-header .demo-midnight:focus-visible .demo-midnight-text:last-child > *::after {
-    animation-delay: 0.16s;
-  }
+.demo-header .demo-midnight:focus-visible .demo-midnight-text:last-child > *::after {
+  animation-delay: 0.16s;
 }
 
 @keyframes demo-stroke {
@@ -264,13 +251,9 @@ body {
   grid-area: 1 / 1;
 }
 
-.demo-midnight-text > :last-child,
+:root:not(.demo-is-midnight) .demo-midnight-text > :last-child,
 .demo-is-midnight .demo-midnight-text > :first-child {
   visibility: hidden;
-}
-
-.demo-is-midnight .demo-midnight-text > :last-child {
-  visibility: visible;
 }
 
 /* In the header it is text with a clock in the middle: Strike | midnight. */
@@ -284,9 +267,6 @@ body {
   font-size: var(--font-size);
   font-style: italic;
   font-weight: 400;
-  gap: 0.625rem;
-  /* Both sides are as wide as the longer text, so the clock is in the middle. */
-  grid-template-columns: 1fr auto 1fr;
   min-block-size: 0;
   padding: 0;
   white-space: nowrap;
@@ -301,10 +281,18 @@ body {
 @media (width >= 48rem) {
   .demo-header .demo-midnight {
     gap: 0;
+    /* Both sides are as wide as the longer text, so the clock is in the middle. */
+    grid-template-columns: 1fr auto 1fr;
     pointer-events: none;
   }
 
+  .demo-header .demo-midnight::after {
+    display: none;
+  }
+
   .demo-header .demo-midnight .demo-icon {
+    block-size: 2.75rem;
+    inline-size: 2.75rem;
     pointer-events: auto;
   }
 
@@ -337,8 +325,6 @@ body {
 }
 
 .demo-header .demo-midnight .demo-icon {
-  block-size: 2.75rem;
-  inline-size: 2.75rem;
   margin: 0;
 }
 
@@ -350,12 +336,6 @@ body {
 
 .demo-clock-hour { rotate: -2.5deg; }
 .demo-clock-minute { rotate: -30deg; }
-
-@media (width >= 48rem) {
-  .demo-header .demo-midnight::after {
-    display: none;
-  }
-}
 
 @media (hover: hover) {
   .demo-header .demo-midnight:hover {
@@ -392,7 +372,6 @@ body {
 
   display: grid;
   isolation: isolate;
-  margin-block: 0;
   padding: 0.625rem 0.625rem 1.25rem;
 
   &::before,
@@ -434,25 +413,24 @@ body {
 
 /* One below the other, the fold lies across. */
 .demo-book-title {
-  grid-area: 1 / 1;
-  border-block-end-color: var(--fold-edge);
-  padding-block-end: 3rem;
-}
-
-.demo-book-example {
-  grid-area: 2 / 1;
-  border-block-start-color: var(--fold-edge);
-  padding-block-start: 3rem;
-}
-
-.demo-book-title {
+  align-content: center;
   background-image: linear-gradient(to top, var(--fold), color-mix(in srgb, var(--fold) 30%, transparent) 1rem, transparent 3.5rem);
+  border-block-end-color: var(--fold-edge);
   border-radius: var(--radius) var(--radius) 0.75rem 0.75rem / var(--radius) var(--radius) 30% 30%;
+  grid-area: 1 / 1;
+  padding-block-end: 3rem;
+  text-align: center;
 }
 
 .demo-book-example {
   background-image: linear-gradient(to bottom, var(--fold), color-mix(in srgb, var(--fold) 25%, transparent) 1rem, transparent 3.5rem);
+  border-block-start-color: var(--fold-edge);
   border-radius: 0.75rem 0.75rem var(--radius) var(--radius) / 30% 30% var(--radius) var(--radius);
+  display: flex;
+  flex-direction: column;
+  grid-area: 2 / 1;
+  justify-content: space-between;
+  padding-block-start: 3rem;
 }
 
 @media (width >= 48rem) {
@@ -468,14 +446,7 @@ body {
     &::after {
       background-image: linear-gradient(to right, rgb(0 0 0 / 24%), transparent 3rem);
       border-radius: 40% var(--cover-radius) var(--cover-radius) 40% / var(--cover-bend) var(--cover-radius) var(--cover-radius) var(--cover-bend);
-    }
-
-    &::after,
-    .demo-book-example {
       grid-area: 1 / 2;
-    }
-
-    &::after {
       margin: -0.625rem -0.625rem -1.25rem 0;
     }
   }
@@ -496,12 +467,8 @@ body {
     border-inline-start-color: var(--fold-edge);
     background-image: linear-gradient(to right, var(--fold), color-mix(in srgb, var(--fold) 25%, transparent) 1rem, transparent 5rem);
     border-radius: 45% var(--radius) var(--radius) 45% / var(--bend) var(--radius) var(--radius) var(--bend);
+    grid-area: 1 / 2;
   }
-}
-
-.demo-book-title {
-  align-content: center;
-  text-align: center;
 }
 
 .demo-book-title img {
@@ -539,12 +506,6 @@ body {
 .demo-actions pre {
   font-size: clamp(0.8125rem, 3.4vw, var(--font-size-interface));
   padding-block: calc(var(--space) / 2 - 1px);
-}
-
-.demo-book-example {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .demo-book-note {
@@ -647,10 +608,6 @@ main {
   margin: 0 auto;
 }
 
-.demo-section > .demo-swatches {
-  margin-block-start: 3rem;
-}
-
 #start > :not(h2, h2 + p) {
   margin-inline: auto;
   max-inline-size: calc(var(--font-size) * 30); /* --measure */
@@ -739,9 +696,9 @@ main {
 
 /* Color swatches */
 .demo-swatches {
-  display: grid;
-  gap: var(--space);
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  --grid-min: 9rem;
+
+  margin-block-start: 3rem;
 }
 
 .demo-swatch {
@@ -760,7 +717,6 @@ main {
 
 .demo-swatch code {
   background-color: transparent;
-  border: 0;
   display: block;
   font-size: 0.8125rem;
   padding: 0.5rem 0.625rem;
@@ -797,14 +753,8 @@ main {
 
   .demo-header .demo-midnight {
     font-size: 1rem;
-    grid-template-columns: auto;
     padding: 0.375rem 0.5rem;
     position: relative;
-  }
-
-  .demo-header .demo-midnight .demo-icon {
-    block-size: 1.3em;
-    inline-size: 1.3em;
   }
 
   .demo-header .demo-midnight-text {

@@ -28,7 +28,7 @@
     <header class="demo-header">
       <div class="layout">
         <div class="demo-header-side">
-          <a class="demo-logo" href="#top"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> <span>princss</span></a>
+          <a class="demo-logo" href="#top"><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> princss</a>
         </div>
         <button class="demo-midnight" type="button">
           <span class="demo-midnight-text"><span>Strike</span> <span>Back to</span></span>
@@ -92,16 +92,16 @@
     <div class="layout">
       <nav class="demo-nav" aria-label="Contents">
         <ol>
-          <li><a href="#start"><span>Getting started</span></a></li>
-          <li><a href="#colors"><span>Colors</span></a></li>
-          <li><a href="#typography"><span>Typography</span></a></li>
-          <li><a href="#button"><span>Button</span></a></li>
-          <li><a href="#dialog"><span>Dialog</span></a></li>
-          <li><a href="#form"><span>Form</span></a></li>
-          <li><a href="#table"><span>Table</span></a></li>
-          <li><a href="#media"><span>Media</span></a></li>
-          <li><a href="#layout"><span>Layout</span></a></li>
-          <li><a href="#utilities"><span>Utilities</span></a></li>
+          <li><a href="#start">Getting started</a></li>
+          <li><a href="#colors">Colors</a></li>
+          <li><a href="#typography">Typography</a></li>
+          <li><a href="#button">Button</a></li>
+          <li><a href="#dialog">Dialog</a></li>
+          <li><a href="#form">Form</a></li>
+          <li><a href="#table">Table</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#layout">Layout</a></li>
+          <li><a href="#utilities">Utilities</a></li>
         </ol>
       </nav>
 
@@ -147,7 +147,7 @@
       <section id="colors" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#apple"/></svg> Colors</h2>
         <p>Light and dark mode follow the system setting. To force one, set <code>color-scheme: light</code> or <code>dark</code> on <code>:root</code>. The switch at the top shows both. Surface, border, line and muted are mixed from background and text, so your own colors carry through.</p>
-        <div class="demo-swatches">
+        <div class="demo-swatches grid">
           <div class="demo-swatch" style="--swatch: var(--color-bg)"><code>--color-bg</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-text)"><code>--color-text</code></div>
           <div class="demo-swatch" style="--swatch: var(--color-primary)"><code>--color-primary</code></div>
@@ -626,14 +626,14 @@
           <h3>Images, video and more</h3>
           <div class="demo-example-preview">
             <figure>
-              <img src="./cinderella.webp" alt="A glass slipper in front of a clock at five to midnight" width="1600" height="900">
+              <img src="./cinderella.webp" alt="A glass slipper in front of a clock at five to midnight" width="1600" height="900" loading="lazy">
               <figcaption>Left behind on the stairs at midnight.</figcaption>
             </figure>
             <div class="grid">
               <figure>
                 <picture>
                   <source srcset="./castle-night.webp" media="(width &lt; 48rem)" width="1600" height="900">
-                  <img src="./castle-day.webp" alt="A castle with three towers" width="1600" height="900">
+                  <img src="./castle-day.webp" alt="A castle with three towers" width="1600" height="900" loading="lazy">
                 </picture>
                 <figcaption><code>picture</code>: night falls on small screens.</figcaption>
               </figure>
@@ -675,27 +675,27 @@
           <div class="demo-example-preview">
             <div class="grid">
               <figure>
-                <img src="./cinderella.webp" alt="A glass slipper in front of a clock" width="1600" height="900">
+                <img src="./cinderella.webp" alt="A glass slipper in front of a clock" width="1600" height="900" loading="lazy">
                 <figcaption><strong>Cinderella</strong><br>Left the ball early. Left a shoe, too.</figcaption>
               </figure>
               <figure>
-                <img src="./snow-white.webp" alt="An apple with one bite" width="1600" height="900">
+                <img src="./snow-white.webp" alt="An apple with one bite" width="1600" height="900" loading="lazy">
                 <figcaption><strong>Snow White</strong><br>One bite. One star.</figcaption>
               </figure>
               <figure>
-                <img src="./rapunzel.webp" alt="A tower with a long braid hanging from its window" width="1600" height="900">
+                <img src="./rapunzel.webp" alt="A tower with a long braid hanging from its window" width="1600" height="900" loading="lazy">
                 <figcaption><strong>Rapunzel</strong><br>No door, no stairs, great hair.</figcaption>
               </figure>
               <figure>
-                <img src="./frog.webp" alt="A frog with a crown next to a golden ball" width="1600" height="900">
+                <img src="./frog.webp" alt="A frog with a crown next to a golden ball" width="1600" height="900" loading="lazy">
                 <figcaption><strong>The Frog King</strong><br>Would like a word about that promise.</figcaption>
               </figure>
               <figure>
-                <img src="./mirror.webp" alt="A smiling mirror with a crown" width="1600" height="900">
+                <img src="./mirror.webp" alt="A smiling mirror with a crown" width="1600" height="900" loading="lazy">
                 <figcaption><strong>The magic mirror</strong><br>Honest to a fault.</figcaption>
               </figure>
               <figure>
-                <img src="./gingerbread.webp" alt="A small house of gingerbread and icing" width="1600" height="900">
+                <img src="./gingerbread.webp" alt="A small house of gingerbread and icing" width="1600" height="900" loading="lazy">
                 <figcaption><strong>Hansel and Gretel</strong><br>Nibble, nibble, gnaw.</figcaption>
               </figure>
             </div>

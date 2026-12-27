@@ -131,19 +131,13 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
         const main = document.querySelector('main');
         main.innerHTML = `<button>x</button><input type="button" value="x"><input type="reset"><a class="button" href="#">x</a>
           <input><input type="search"><input type="date"><textarea></textarea><select multiple></select><select><option>x</option></select>`;
-        const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-        const rgb = (color) => {
-          context.fillStyle = color;
-          context.fillRect(0, 0, 1, 1);
-          return [...context.getImageData(0, 0, 1, 1).data];
-        };
-        const surface = rgb(getComputedStyle(main.querySelector('textarea')).backgroundColor);
+        const surface = rgba(getComputedStyle(main.querySelector('textarea')).backgroundColor);
         return [...main.children].map((element) => {
           const { backgroundColor, boxShadow, outlineStyle } = getComputedStyle(element);
           return {
             name: element.type || element.localName,
             // Black and white differ by 765.
-            tint: rgb(backgroundColor).reduce((sum, value, index) => sum + Math.abs(value - surface[index]), 0),
+            tint: rgba(backgroundColor).reduce((sum, value, index) => sum + Math.abs(value - surface[index]), 0),
             pressed: /^[^,]*(\([^)]*\))?[^,]*inset$/.test(boxShadow),
             line: outlineStyle === 'solid',
           };
@@ -477,21 +471,18 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
   });
 
   test('the focus ring is visible on light and dark grounds without a setting (3:1)', async (t) => {
+    const page = await openPage(t);
     for (const colorScheme of ['light', 'dark']) {
-      const page = await openPage(t, { colorScheme });
+      await page.emulateMedia({ colorScheme });
       const ratios = await page.evaluate(() => {
-        const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
         const probe = document.body.appendChild(document.createElement('i'));
-        const luminance = (color) => {
+        const resolve = (color) => {
           probe.style.color = color;
-          context.fillStyle = getComputedStyle(probe).color;
-          context.fillRect(0, 0, 1, 1);
-          const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
-          return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+          return getComputedStyle(probe).color;
         };
-        const ring = luminance('var(--color-focus)');
+        const ring = luminance(resolve('var(--color-focus)'));
         return ['var(--color-bg)', 'var(--color-surface)', '#fff', '#222', '#000'].map((ground) => {
-          const other = luminance(ground);
+          const other = luminance(resolve(ground));
           return [ground, (Math.max(ring, other) + 0.05) / (Math.min(ring, other) + 0.05)];
         });
       });
@@ -554,13 +545,6 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
       const page = await openPage(t, { colorScheme });
       // axe doesn't hover and skips text on gradients, so compare the colors here.
       const contrast = (locator, first, second) => locator.evaluate((element, properties) => {
-        const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-        const luminance = (color) => {
-          context.fillStyle = color;
-          context.fillRect(0, 0, 1, 1);
-          const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => value / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
         const [a, b] = properties.map((property) => luminance(getComputedStyle(property === 'page' ? document.body : element)[property === 'page' ? 'backgroundColor' : property])).sort((x, y) => y - x);
         return (a + 0.05) / (b + 0.05);
       }, [first, second]);
@@ -601,11 +585,7 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
       const submit = page.locator('#button [type="submit"]');
       const read = (locator) => locator.evaluate((element) => {
         const { backgroundColor, backgroundImage } = getComputedStyle(element);
-        const context = document.createElement('canvas').getContext('2d');
-        context.fillStyle = backgroundColor;
-        context.fillRect(0, 0, 1, 1);
-        const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((value) => (value / 255) ** 2.2);
-        return { backgroundImage, luminance: 0.2126 * r + 0.7152 * g + 0.0722 * b };
+        return { backgroundImage, luminance: luminance(backgroundColor) };
       });
       const rest = await read(submit);
       assert.equal(rest.backgroundImage, (await read(page.locator('#button button').first())).backgroundImage);
@@ -636,26 +616,13 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
   test('`--color-shadow: transparent` makes everything flat', async (t) => {
     const page = await openPage(t);
     const shadows = () => page.evaluate(() => [...document.querySelectorAll('main :is(button, input, select, textarea)')]
-      .filter((element) => (getComputedStyle(element).boxShadow.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => {
-        const context = document.createElement('canvas').getContext('2d');
-        context.fillStyle = color;
-        context.fillRect(0, 0, 1, 1);
-        return context.getImageData(0, 0, 1, 1).data[3] > 0;
-      })).length);
+      .filter((element) => (getComputedStyle(element).boxShadow.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => rgba(color)[3] > 0)).length);
     assert.notEqual(await shadows(), 0);
     await page.addStyleTag({ content: ':root { --color-shadow: transparent; }' });
     assert.equal(await shadows(), 0);
-    const gradients = await page.evaluate(() => {
-      const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-      return [...document.querySelectorAll('main :is(button, .button, input, select)')]
-        .filter((element) => (getComputedStyle(element).backgroundImage.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => {
-          context.clearRect(0, 0, 1, 1);
-          context.fillStyle = color;
-          context.fillRect(0, 0, 1, 1);
-          return context.getImageData(0, 0, 1, 1).data[3] > 0;
-        }))
-        .map((element) => element.type || element.localName);
-    });
+    const gradients = await page.evaluate(() => [...document.querySelectorAll('main :is(button, .button, input, select)')]
+      .filter((element) => (getComputedStyle(element).backgroundImage.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => rgba(color)[3] > 0))
+      .map((element) => element.type || element.localName));
     assert.deepEqual(gradients, []);
   });
 
@@ -775,12 +742,7 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     const page = await openPage(t);
     await page.addStyleTag({ content: ':root { --radius: 11px; --color-shadow: transparent; }' });
     await page.click('[commandfor="dialog"]');
-    const [radius, alpha] = await page.locator('#dialog').evaluate((dialog) => {
-      const context = document.createElement('canvas').getContext('2d');
-      context.fillStyle = getComputedStyle(dialog, '::backdrop').backgroundColor;
-      context.fillRect(0, 0, 1, 1);
-      return [getComputedStyle(dialog).borderTopLeftRadius, context.getImageData(0, 0, 1, 1).data[3]];
-    });
+    const [radius, alpha] = await page.locator('#dialog').evaluate((dialog) => [getComputedStyle(dialog).borderTopLeftRadius, rgba(getComputedStyle(dialog, '::backdrop').backgroundColor)[3]]);
     assert.equal(radius, '11px');
     assert.ok(alpha > 100, `backdrop alpha ${alpha}`);
   });

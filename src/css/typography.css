@@ -57,13 +57,10 @@ h6 {
   font-size: var(--font-size); /* 18px */
 }
 
-/* Paragraph */
-p {
-  margin-block: 0 var(--space); /* 16px */
-}
-
+/* Paragraph and address */
+p,
 address {
-  margin-block-end: var(--space); /* 16px */
+  margin-block: 0 var(--space); /* 16px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */

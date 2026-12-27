@@ -354,6 +354,10 @@ textarea {
         pointer-events: none;
         position: absolute;
         position-anchor: --princss-select;
+
+        @media (forced-colors: active) {
+          background-color: canvastext;
+        }
       }
 
       &:has(> select:disabled)::after {
@@ -364,12 +368,6 @@ textarea {
         anchor-name: --princss-select;
         appearance: none;
         padding-inline-end: calc(var(--space) * 1.5 + 0.75em); /* 36px */
-      }
-    }
-
-    @media (forced-colors: active) {
-      :has(> select:not([multiple], [size]:not([size='1']))):not(:has(> select ~ select))::after {
-        background-color: canvastext;
       }
     }
   }
