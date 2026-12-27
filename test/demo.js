@@ -17,21 +17,23 @@ const browsers = {
   WebKit: () => webkit.launch(),
 };
 
+// Pages per browser. More at once make Firefox so slow that tests run into the
+// timeout.
+const concurrency = 8;
+
 describe('demo', { concurrency: true }, () => {
   for (const [name, launch] of Object.entries(browsers)) {
-    // More pages at once make Firefox so slow that tests run into the timeout.
-    describe(name, { concurrency: 8 }, () => {
+    describe(name, { concurrency }, () => {
       let browser;
       before(async () => { browser = await launch(); });
-      after(async () => {
-        const open = browser?.contexts().length;
-        await browser?.close();
-        assert.equal(open, 0, 'pages left open slow the other tests down');
-      });
+      after(() => browser?.close());
 
       const openDemo = async (t, options) => {
         const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
         t.after(() => page.close());
+        // Pages left open fill the memory of CI until tests run into the timeout.
+        // Twice as many as tests, because some tests open a page per width.
+        assert.ok(browser.contexts().length <= 2 * concurrency, 'a test left its page open');
         await page.goto(server.resolvedUrls.local[0]);
         // The checks skip hidden content, so open the details.
         await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
