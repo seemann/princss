@@ -261,9 +261,9 @@ such as Segoe UI on Windows. `b` and `strong` stay bold.
 ## Headings are not bold
 
 **Why:** In a printed book size and space set a heading apart, not weight. So
-h1 to h6 have the weight of the text (400), and a bold word in a heading stands
-out. Small titles that have no size of their own (`summary`, `caption`, `dt`,
-`th`, `label`) and `legend` stay at 600.
+h1 to h6 and `legend` have the weight of the text (400), and a bold word in
+them stands out. Small titles that have no size of their own (`summary`,
+`caption`, `dt`, `th`, `label`) stay at 600.
 **Trade-off:** h6 is as large as text, so only the space around it shows that it
 is a heading.
 
