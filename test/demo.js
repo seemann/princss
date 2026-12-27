@@ -17,16 +17,23 @@ const browsers = {
   WebKit: () => webkit.launch(),
 };
 
+// Pages per browser. More at once make Firefox so slow that tests run into the
+// timeout.
+const concurrency = 8;
+
 describe('demo', { concurrency: true }, () => {
   for (const [name, launch] of Object.entries(browsers)) {
-    // More pages at once make Firefox so slow that tests run into the timeout.
-    describe(name, { concurrency: 8 }, () => {
+    describe(name, { concurrency }, () => {
       let browser;
       before(async () => { browser = await launch(); });
       after(() => browser?.close());
 
-      const openDemo = async (options) => {
+      const openDemo = async (t, options) => {
         const page = await browser.newPage({ reducedMotion: 'reduce', ...options });
+        t.after(() => page.close());
+        // Pages left open fill the memory of CI until tests run into the timeout.
+        // Twice as many as tests, because some tests open a page per width.
+        assert.ok(browser.contexts().length <= 2 * concurrency, 'a test left its page open');
         await page.goto(server.resolvedUrls.local[0]);
         // The checks skip hidden content, so open the details.
         await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
@@ -34,8 +41,8 @@ describe('demo', { concurrency: true }, () => {
       };
 
       for (const colorScheme of ['light', 'dark']) {
-        test(`axe finds nothing in ${colorScheme} mode`, async () => {
-          const page = await openDemo({ colorScheme });
+        test(`axe finds nothing in ${colorScheme} mode`, async (t) => {
+          const page = await openDemo(t, { colorScheme });
           await page.evaluate(axeSource);
 
           const check = async () => {
@@ -50,13 +57,13 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
-      test('the page fits a 375px wide screen', async () => {
-        const page = await openDemo({ viewport: { width: 375, height: 800 } });
+      test('the page fits a 375px wide screen', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 375, height: 800 } });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
       });
 
-      test('`hidden` hides every element, `until-found` is left to the browser', async () => {
-        const page = await openDemo();
+      test('`hidden` hides every element, `until-found` is left to the browser', async (t) => {
+        const page = await openDemo(t);
         const wrong = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview *')].flatMap((element) => {
           const display = () => getComputedStyle(element).display;
           if (display() === 'none') return [];
@@ -75,8 +82,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(wrong, []);
       });
 
-      test('popovers and dialogs with a `display` of their own stay hidden until opened', async () => {
-        const page = await openDemo();
+      test('popovers and dialogs with a `display` of their own stay hidden until opened', async (t) => {
+        const page = await openDemo(t);
         const displays = await page.evaluate(() => {
           document.body.insertAdjacentHTML('beforeend', '<menu popover></menu><dialog class="grid"></dialog>');
           const [menu, dialog] = [document.querySelector('menu[popover]'), document.querySelector('dialog.grid')];
@@ -90,8 +97,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(displays, { closed: ['none', 'none'], open: ['flex', 'grid'] });
       });
 
-      test('images keep their aspect ratio, also with only a `height`', async () => {
-        const page = await openDemo({ viewport: { width: 375, height: 800 } });
+      test('images keep their aspect ratio, also with only a `height`', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 375, height: 800 } });
         const sizes = await page.evaluate(async () => {
           const src = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'/>";
           document.body.insertAdjacentHTML('beforeend', `<div id="images" style="inline-size: 300px"><img src="${src}" height="40"><img src="${src}" width="600" height="300"></div>`);
@@ -102,8 +109,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(sizes, [[80, 40], [300, 150]]);
       });
 
-      test('a click shows the focus ring on fields, but not on buttons', async () => {
-        const page = await openDemo();
+      test('a click shows the focus ring on fields, but not on buttons', async (t) => {
+        const page = await openDemo(t);
         const outline = async (selector) => {
           const element = page.locator(`.demo-example-preview ${selector}`).first();
           await element.click();
@@ -118,8 +125,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), false);
       });
 
-      test('a button takes its text and tint from `--color-button`, submit and hover fill it', async () => {
-        const page = await openDemo({ colorScheme: 'light' });
+      test('a button takes its text and tint from `--color-button`, submit and hover fill it', async (t) => {
+        const page = await openDemo(t, { colorScheme: 'light' });
         const style = (selector) => page.locator(`#button .demo-example-preview ${selector}`).evaluate((node) => {
           const { backgroundColor, color } = getComputedStyle(node);
           return { backgroundColor, color };
@@ -157,8 +164,8 @@ describe('demo', { concurrency: true }, () => {
       });
 
       for (const colorScheme of ['light', 'dark']) {
-        test(`buttons are tinted and raised, fields are plain and pressed in, in ${colorScheme} mode`, async () => {
-          const page = await openDemo({ colorScheme });
+        test(`buttons are tinted and raised, fields are plain and pressed in, in ${colorScheme} mode`, async (t) => {
+          const page = await openDemo(t, { colorScheme });
           const looks = await page.evaluate(() => {
             const preview = document.querySelector('.demo-example-preview');
             preview.innerHTML = `<button>x</button><input type="button" value="x"><input type="reset"><a class="button" href="#">x</a>
@@ -189,8 +196,8 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
-      test('mixed colors follow the base colors of the page', async () => {
-        const page = await openDemo({ colorScheme: 'light' });
+      test('mixed colors follow the base colors of the page', async (t) => {
+        const page = await openDemo(t, { colorScheme: 'light' });
         const styles = () => page.evaluate(() => {
           const style = (selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`));
           return [style('[type="text"]').backgroundColor, style('[type="text"]').borderTopColor, style('td').borderBottomColor, style('figcaption').color, style('[type="submit"]').backgroundColor, style('button:not([style], :disabled)').backgroundColor];
@@ -201,13 +208,13 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(after.filter((color, index) => color === before[index]), []);
       });
 
-      test('headings and code keep the text on a grid of `--space` / 4', async () => {
-        const page = await openDemo();
+      test('headings and code keep the text on a grid of `--space` / 4', async (t) => {
+        const page = await openDemo(t);
         for (const space of ['1rem', '1.25rem']) {
           await page.addStyleTag({ content: `:root { --space: ${space}; }` });
           const off = await page.evaluate(() => {
             const step = parseFloat(getComputedStyle(document.documentElement).fontSize) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')) / 4;
-            const headings = [...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)')]
+            const headings = [...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, p, li, dt, dd, figcaption, address, blockquote)')]
               .map((element) => [element.localName, parseFloat(getComputedStyle(element).lineHeight) / step])
               .filter(([, lines]) => Math.abs(lines - Math.round(lines)) > 0.02);
             const p = document.querySelector('.demo-example-preview').appendChild(document.createElement('p'));
@@ -222,8 +229,8 @@ describe('demo', { concurrency: true }, () => {
         }
       });
 
-      test('the last element in a fieldset or table cell adds no space of its own', async () => {
-        const page = await openDemo();
+      test('the last element in a fieldset or table cell adds no space of its own', async (t) => {
+        const page = await openDemo(t);
         const rest = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<fieldset><p>x</p></fieldset><table><tr><td><p>x</p></td></tr></table>';
@@ -232,8 +239,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(rest, ['0px', '0px']);
       });
 
-      test('a button in a table cell has the same space above and below', async () => {
-        const page = await openDemo();
+      test('a button in a table cell has the same space above and below', async (t) => {
+        const page = await openDemo(t);
         const off = await page.evaluate(() => {
           const button = document.querySelector('.demo-example-preview td > button');
           const [inner, outer] = [button, button.parentElement].map((element) => element.getBoundingClientRect());
@@ -242,15 +249,15 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(off <= 1, `${off}px off center`);
       });
 
-      test('text uses two weights, normal and 600', async () => {
-        const page = await openDemo();
+      test('text uses two weights, normal and 600', async (t) => {
+        const page = await openDemo(t);
         const weights = await page.evaluate(() => [...new Set([...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, p, legend, label, caption, th, td, dt, summary, button, input, select)')]
           .map((element) => getComputedStyle(element).fontWeight))].sort());
         assert.deepEqual(weights, ['400', '600']);
       });
 
-      test('buttons in a `menu` are as far apart as `--space` / 2', async () => {
-        const page = await openDemo();
+      test('buttons in a `menu` are as far apart as `--space` / 2', async (t) => {
+        const page = await openDemo(t);
         const gap = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<menu><li><button>A</button></li><li><button>B</button></li></menu>';
@@ -260,8 +267,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(gap, 8);
       });
 
-      test('`--space` on a part of the page changes all spacing there', async () => {
-        const page = await openDemo();
+      test('`--space` on a part of the page changes all spacing there', async (t) => {
+        const page = await openDemo(t);
         const same = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<h2>x</h2><p>x</p><label>x</label><button>x</button><input><ul><li>x</li></ul><table><tr><td>x</td><td>x</td></tr></table><hr><p>x</p>';
@@ -275,18 +282,103 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(same, []);
       });
 
-      test('headings and quotes use `--font-heading`, everything else `--font-body`', async () => {
-        const page = await openDemo();
+      test('headings and quotes use `--font-heading`, text `--font-body`, controls and tables `--font-interface`', async (t) => {
+        const page = await openDemo(t);
         const fonts = await page.evaluate(() => {
-          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont';
+          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont; --font-interface: InterfaceFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
-          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'), read('.demo-example-preview :is(p:not(blockquote *), label, button, input, td, th, dt)')];
+          return [
+            read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary, caption)'),
+            read('.demo-example-preview :is(p:not(blockquote *), li, dt, dd, address, figcaption)'),
+            read('.demo-example-preview :is(label, button, .button, input, select, textarea, progress, meter, td, th)'),
+          ];
         });
-        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
+        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont'], ['InterfaceFont']]);
       });
 
-      test('the keyboard shows the same focus ring on everything', async () => {
-        const page = await openDemo();
+      test('the title of a table is as big as text', async (t) => {
+        const page = await openDemo(t);
+        const [caption, text] = await page.evaluate(() => ['caption', 'p']
+          .map((selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`)).fontSize));
+        assert.equal(caption, text);
+      });
+
+      test('headings follow `--font-body` until they get a font of their own', async (t) => {
+        const page = await openDemo(t);
+        await page.addStyleTag({ content: ':root { --font-body: BodyFont; }' });
+        assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.demo-example-preview h2')).fontFamily), 'BodyFont');
+      });
+
+      test('`--font-serif` is the font of text and headings, `--font-sans` the one of controls and tables', async (t) => {
+        const page = await openDemo(t);
+        await page.addStyleTag({ content: ':root { --font-serif: SerifFont; --font-sans: SansFont; }' });
+        const fonts = await page.evaluate(() => ['p', 'h2', 'button', 'label', 'td']
+          .map((selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`)).fontFamily));
+        assert.deepEqual(fonts, ['SerifFont', 'SerifFont', 'SansFont', 'SansFont', 'SansFont']);
+      });
+
+      test('text is larger than controls, no heading is smaller than text', async (t) => {
+        const page = await openDemo(t);
+        const [text, control, ...headings] = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<p>x</p><button>x</button><h6>x</h6><h5>x</h5><h4>x</h4><h3>x</h3><h2>x</h2><h1>x</h1>';
+          return [...preview.children].map((element) => parseFloat(getComputedStyle(element).fontSize));
+        });
+        assert.deepEqual([text, control], [18, 16]);
+        assert.ok(headings.every((size, index) => size >= (headings[index - 1] ?? text)), headings.join(' '));
+      });
+
+      test('a line of text has 45 to 80 characters, with a serif and a sans', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1280, height: 900 } });
+        const lengths = await page.evaluate(() => {
+          const main = document.querySelector('main');
+          return ['var(--font-body)', 'system-ui, sans-serif'].map((font) => {
+            const p = main.appendChild(document.createElement('p'));
+            p.style.fontFamily = font;
+            p.textContent = 'The king requests the pleasure of your company at the royal ball. '.repeat(20);
+            const { height } = p.getBoundingClientRect();
+            const length = p.textContent.length / Math.round(height / parseFloat(getComputedStyle(p).lineHeight));
+            p.remove();
+            return length;
+          });
+        });
+        assert.ok(lengths.every((length) => length >= 45 && length <= 80), lengths.join(' '));
+      });
+
+      test('chapters have a light title in the middle and text that starts at the edge, in lines of at most 80 characters', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1280, height: 900 } });
+        const { titles, texts } = await page.evaluate(() => {
+          const longest = (element) => {
+            const range = document.createRange();
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const lines = [];
+            let middle = -Infinity;
+            while (walker.nextNode()) {
+              for (let index = 0; index < walker.currentNode.length; index++) {
+                range.setStart(walker.currentNode, index);
+                range.setEnd(walker.currentNode, index + 1);
+                const box = range.getClientRects()[0];
+                if (!box) continue;
+                // Code sits a little higher or lower than the text of its line.
+                if (Math.abs((box.top + box.bottom) / 2 - middle) > 10) lines.push(0);
+                middle = (box.top + box.bottom) / 2;
+                lines[lines.length - 1]++;
+              }
+            }
+            return Math.max(...lines);
+          };
+          return {
+            titles: [...document.querySelectorAll('.demo-section > h2')].map((title) => getComputedStyle(title)).map(({ fontWeight, textAlign }) => `${fontWeight} ${textAlign}`),
+            texts: [...document.querySelectorAll('.demo-section > p, .demo-section > details > p')].map((text) => ({ start: text.textContent.slice(0, 30), align: getComputedStyle(text).textAlign, longest: longest(text) })),
+          };
+        });
+        assert.deepEqual([...new Set(titles)], ['400 center']);
+        assert.ok(texts.length > 10);
+        assert.deepEqual(texts.filter(({ align, longest }) => align !== 'start' || longest > 80), []);
+      });
+
+      test('the keyboard shows the same focus ring on everything', async (t) => {
+        const page = await openDemo(t);
         const rings = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = `<a href="#">x</a> <button>x</button> <a class="button" href="#">x</a><input type="submit"><input type="text"><input type="range"><input type="file"><input type="color">
@@ -303,15 +395,16 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(rings.filter(([, ring]) => ring !== expected), []);
       });
 
-      test('the text of buttons is centered on its capital letters in any font', async () => {
-        const page = await openDemo();
+      test('the text of buttons is centered on its capital letters in any font', async (t) => {
+        const page = await openDemo(t);
         const offsets = await page.evaluate(async () => {
           // A font that sits low in its line, with the measures of Segoe UI on Windows.
           const face = new FontFace('Low', ['Liberation Sans', 'DejaVu Sans', 'Inter', 'Arial'].map((name) => `local('${name}')`).join(), { ascentOverride: '108%', descentOverride: '25%' });
           document.fonts.add(await face.load());
           const preview = document.querySelector('.demo-example-preview');
-          preview.style.setProperty('--font-body', 'Low');
+          preview.style.setProperty('--font-interface', 'Low');
           preview.style.fontFamily = 'Low';
+          preview.style.fontSize = 'var(--font-size-interface)';
           preview.innerHTML = '<button>H<i></i></button><a class="button" href="#">H<i></i></a><i id="cap" style="block-size: 1cap"></i>';
           preview.querySelectorAll('i').forEach((strut) => { strut.style.display = 'inline-block'; });
           const cap = preview.querySelector('#cap').getBoundingClientRect().height;
@@ -326,8 +419,8 @@ describe('demo', { concurrency: true }, () => {
         }
       });
 
-      test('every dropdown has the chevron of princss, not the one of the browser', async () => {
-        const page = await openDemo();
+      test('every dropdown has the chevron of princss, not the one of the browser', async (t) => {
+        const page = await openDemo(t);
         const arrows = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<p><label>x</label><select><option>x</option></select></p><label>x <select><option>x</option></select></label><p id="hidden"><select style="display: none"><option>x</option></select></p>';
@@ -342,8 +435,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(arrows, base ? ['icon', 'icon', 'icon'] : ['none none absolute true', 'none none absolute true', 'none none absolute false']);
       });
 
-      test('the chevron of a dropdown is inside of it, also from right to left', async () => {
-        const page = await openDemo();
+      test('the chevron of a dropdown is inside of it, also from right to left', async (t) => {
+        const page = await openDemo(t);
         const sides = await page.evaluate(() => {
           if (CSS.supports('appearance: base-select')) return [];
           const preview = document.querySelector('.demo-example-preview');
@@ -356,8 +449,8 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(sides.every((side) => side === 13), sides.join(' '));
       });
 
-      test('disabled controls lie flat', async () => {
-        const page = await openDemo();
+      test('disabled controls lie flat', async (t) => {
+        const page = await openDemo(t);
         const raised = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<fieldset disabled><button>x</button><input type="submit"><input type="text"><input type="checkbox"><select><option>x</option></select><select multiple></select><textarea></textarea></fieldset>';
@@ -366,8 +459,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(raised, 0);
       });
 
-      test('everything on the demo page itself shows its focus, too', async () => {
-        const page = await openDemo();
+      test('everything on the demo page itself shows its focus, too', async (t) => {
+        const page = await openDemo(t);
         const missing = await page.evaluate(() => [...document.querySelectorAll('body :is(a, button, summary, pre[tabindex])')]
           .filter((element) => element.checkVisibility() && !element.closest('.demo-example-preview'))
           .filter((element) => {
@@ -379,8 +472,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(missing, []);
       });
 
-      test('focus alone does not fill a button', async () => {
-        const page = await openDemo();
+      test('focus alone does not fill a button', async (t) => {
+        const page = await openDemo(t);
         const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
           const { backgroundColor } = getComputedStyle(button);
           button.focus({ focusVisible: true });
@@ -389,8 +482,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(after, before);
       });
 
-      test('buttons, fields and selects have the same height', async () => {
-        const page = await openDemo();
+      test('buttons, fields and selects have the same height', async (t) => {
+        const page = await openDemo(t);
         for (const space of ['1rem', '0.625rem']) {
           await page.addStyleTag({ content: `:root { --space: ${space}; }` });
           const { heights, expected } = await page.evaluate(() => {
@@ -407,16 +500,16 @@ describe('demo', { concurrency: true }, () => {
         }
       });
 
-      test('fields fill the available width', async () => {
-        const page = await openDemo();
+      test('fields fill the available width', async (t) => {
+        const page = await openDemo(t);
         const narrow = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview p > :is(input, select, textarea)')]
           .filter((element) => !['file', 'color'].includes(element.type) && Math.abs(element.getBoundingClientRect().width - element.parentElement.getBoundingClientRect().width) > 0.5)
           .map((element) => element.id));
         assert.deepEqual(narrow, []);
       });
 
-      test('`--radius: 0` makes every corner of buttons and fields square', async () => {
-        const page = await openDemo();
+      test('`--radius: 0` makes every corner of buttons and fields square', async (t) => {
+        const page = await openDemo(t);
         await page.addStyleTag({ content: ':root { --radius: 0px; }' });
         const round = await page.evaluate(() => [...document.querySelectorAll('.demo-example-preview :is(button, .button, input, select, textarea)')]
           .filter((element) => !['radio', 'range', 'file'].includes(element.type) && parseFloat(getComputedStyle(element).borderTopLeftRadius))
@@ -424,8 +517,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(round, []);
       });
 
-      test('a checked box stays where the empty one was', async () => {
-        const page = await openDemo();
+      test('a checked box stays where the empty one was', async (t) => {
+        const page = await openDemo(t);
         const tops = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           // The first and last row differ in their borders, so compare the two in between.
@@ -440,8 +533,8 @@ describe('demo', { concurrency: true }, () => {
       });
 
       for (const colorScheme of ['light', 'dark']) {
-        test(`buttons and fields keep their contrast in every state in ${colorScheme} mode`, async () => {
-          const page = await openDemo({ colorScheme });
+        test(`buttons and fields keep their contrast in every state in ${colorScheme} mode`, async (t) => {
+          const page = await openDemo(t, { colorScheme });
           // axe doesn't hover and skips text on gradients, so compare the colors here.
           const contrast = (locator, first, second) => locator.evaluate((element, properties) => {
             const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
@@ -486,8 +579,8 @@ describe('demo', { concurrency: true }, () => {
       }
 
       for (const colorScheme of ['light', 'dark']) {
-        test(`submit is as raised as other buttons and clearly changes on hover in ${colorScheme} mode`, async () => {
-          const page = await openDemo({ colorScheme });
+        test(`submit is as raised as other buttons and clearly changes on hover in ${colorScheme} mode`, async (t) => {
+          const page = await openDemo(t, { colorScheme });
           const submit = page.locator('#button .demo-example-preview [type="submit"]');
           const read = (locator) => locator.evaluate((element) => {
             const { backgroundColor, backgroundImage } = getComputedStyle(element);
@@ -506,8 +599,8 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
-      test('hover styles only apply where the pointer can hover', async () => {
-        const page = await openDemo();
+      test('hover styles only apply where the pointer can hover', async (t) => {
+        const page = await openDemo(t);
         const rules = await page.evaluate(() => {
           const found = [];
           const collect = (list, media) => {
@@ -523,8 +616,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(rules, []);
       });
 
-      test('`--color-shadow: transparent` makes everything flat', async () => {
-        const page = await openDemo();
+      test('`--color-shadow: transparent` makes everything flat', async (t) => {
+        const page = await openDemo(t);
         const shadows = () => page.evaluate(() => [...document.querySelectorAll('.demo-example-preview :is(button, input, select, textarea)')]
           .filter((element) => (getComputedStyle(element).boxShadow.match(/(rgba?|color|oklab)\([^)]*\)/g) ?? []).some((color) => {
             const context = document.createElement('canvas').getContext('2d');
@@ -549,8 +642,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(gradients, []);
       });
 
-      test('the midnight clocks look the same by day and by night, also under the pointer', async () => {
-        const page = await openDemo();
+      test('the midnight clocks look the same by day and by night, also under the pointer', async (t) => {
+        const page = await openDemo(t);
         const colors = () => page.locator('.demo-midnight .demo-icon').evaluateAll((clocks) => clocks.map((clock) => [getComputedStyle(clock).color, getComputedStyle(clock).getPropertyValue('--icon-paper')].join()));
         await page.emulateMedia({ colorScheme: 'light' });
         const byDay = await colors();
@@ -561,8 +654,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(await colors(), byDay);
       });
 
-      test('at midnight no drawing of princss is left in the examples', async () => {
-        const page = await openDemo();
+      test('at midnight no drawing of princss is left in the examples', async (t) => {
+        const page = await openDemo(t);
         // Both buttons have the same clock.
         const hands = () => page.locator('.demo-midnight').evaluateAll((buttons) => buttons.map((button) => [...button.querySelectorAll('use')].map((use) => `${use.getAttribute('href')} ${getComputedStyle(use).rotate}`)));
         const [header, book] = await hands();
@@ -586,8 +679,8 @@ describe('demo', { concurrency: true }, () => {
       });
 
       for (const width of [320, 375, 768, 1200]) {
-        test(`nothing in the header moves at midnight or overlaps, ${width}px wide`, async () => {
-          const page = await openDemo({ viewport: { width, height: 800 } });
+        test(`nothing in the header moves at midnight or overlaps, ${width}px wide`, async (t) => {
+          const page = await openDemo(t, { viewport: { width, height: 800 } });
           const boxes = () => page.evaluate(() => [...document.querySelectorAll('.demo-logo, .demo-header .demo-midnight, .demo-header .demo-midnight > *, .demo-header-link, .demo-theme')]
             .map((element) => element.getBoundingClientRect())
             .filter(({ width }) => width > 0)
@@ -616,8 +709,8 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
-      test('the page stays where it is when the controls in the header are used', async () => {
-        const page = await openDemo();
+      test('the page stays where it is when the controls in the header are used', async (t) => {
+        const page = await openDemo(t);
         const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
         await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }));
         for (const scheme of ['Dark', 'Light', 'Auto']) {
@@ -631,8 +724,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await scrollY(), 3000, 'tab');
       });
 
-      test('the text of a table starts and ends at the edge of the page text', async () => {
-        const page = await openDemo();
+      test('the text of a table starts and ends at the edge of the page text', async (t) => {
+        const page = await openDemo(t);
         const { edges, columns } = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<table><tr><td><i>x</i></td><td><i>x</i></td><td class="text-end"><i>x</i></td></tr></table><table><tr><td rowspan="2">x</td><td><i>x</i></td></tr><tr><td><i>x</i></td></tr></table>';
@@ -646,8 +739,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(columns[0], columns[1], 'cells below a rowspan stay in their column');
       });
 
-      test('only the strong line stands between the rows and the footer of a table', async () => {
-        const page = await openDemo();
+      test('only the strong line stands between the rows and the footer of a table', async (t) => {
+        const page = await openDemo(t);
         // Of two collapsed borders with the same width, the one of the upper cell wins.
         const [above, below] = await page.evaluate(() => {
           const table = document.querySelector('.demo-example-preview table:has(tfoot)');
@@ -656,8 +749,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual([above, below], ['none', 'solid']);
       });
 
-      test('quotes are set in the book face, their source lines up with them', async () => {
-        const page = await openDemo();
+      test('quotes are set in the book face, their source lines up with them', async (t) => {
+        const page = await openDemo(t);
         const [faces, lines, starts, gap] = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<h2>x</h2><figure><blockquote><p><i>x</i></p></blockquote><figcaption><i>x</i></figcaption></figure><p>x</p>';
@@ -676,8 +769,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(Math.round(gap), 8);
       });
 
-      test('code and marked text have the color of the text, red is for links', async () => {
-        const page = await openDemo();
+      test('code and marked text have the color of the text, red is for links', async (t) => {
+        const page = await openDemo(t);
         const colors = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<p>x <code>x</code> <kbd>x</kbd> <mark>x</mark></p><pre>x</pre>';
@@ -686,8 +779,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(colors.length, 1, colors.join(' '));
       });
 
-      test('details below each other are one sheet, closed as high as a field', async () => {
-        const page = await openDemo();
+      test('details below each other are one sheet, closed as high as a field', async (t) => {
+        const page = await openDemo(t);
         const { heights, radii, overlaps, starts } = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = `<input type="text">${'<details><summary>x</summary>Text without an element</details>'.repeat(3)}<hr><details open><summary><i>x</i> <b>x</b></summary><i>x</i></details>`;
@@ -706,8 +799,8 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(Math.abs(starts[0] - starts[1]) <= 1, starts.join(' '));
       });
 
-      test('details do not look like a dropdown: a flat sheet with a plus or a minus', async () => {
-        const page = await openDemo();
+      test('details do not look like a dropdown: a flat sheet with a plus or a minus', async (t) => {
+        const page = await openDemo(t);
         const { closed, open, shadow, outline, borders } = await page.evaluate(() => {
           const preview = document.querySelector('.demo-example-preview');
           preview.innerHTML = '<details><summary>x</summary>x</details><p><select><option>x</option></select></p><details open><summary>x</summary>x</details>';
@@ -731,8 +824,8 @@ describe('demo', { concurrency: true }, () => {
         assert.notEqual(borders[0], borders[1]);
       });
 
-      test('dialogs follow `--radius`, their backdrop does not need shadows', async () => {
-        const page = await openDemo();
+      test('dialogs follow `--radius`, their backdrop does not need shadows', async (t) => {
+        const page = await openDemo(t);
         await page.addStyleTag({ content: ':root { --radius: 11px; --color-shadow: transparent; }' });
         await page.click('[commandfor="invitation"]');
         const [radius, alpha] = await page.locator('#invitation').evaluate((dialog) => {
@@ -745,8 +838,8 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(alpha > 100, `backdrop alpha ${alpha}`);
       });
 
-      test('dropdowns have a gradient like buttons and no arrow as a background image', async () => {
-        const page = await openDemo();
+      test('dropdowns have a gradient like buttons and no arrow as a background image', async (t) => {
+        const page = await openDemo(t);
         const [button, dropdown, list] = await page.evaluate(() => ['#button button', '#select', '#select-multiple']
           .map((selector) => getComputedStyle(document.querySelector(selector)).backgroundImage));
         assert.match(button, /^linear-gradient/);
@@ -757,8 +850,8 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(list, 'none');
       });
 
-      test('the code of an example stands next to it, centered and never higher than 18rem', async () => {
-        const page = await openDemo({ viewport: { width: 1280, height: 900 } });
+      test('the code of an example stands next to it, centered and never higher than 18rem', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1280, height: 900 } });
         const examples = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].map((example) => {
           const code = example.querySelector('.demo-example-code');
           const [first, last, box] = [example.firstElementChild, example.querySelector('.demo-example-preview'), code].map((element) => element.getBoundingClientRect());
@@ -780,8 +873,55 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(below, 'on a narrow screen the code follows below');
       });
 
-      test('every picture and icon of the demo exists, the contents list every chapter', async () => {
-        const page = await openDemo();
+      test('every example has a title that does not look like the example itself', async (t) => {
+        const page = await openDemo(t);
+        const wrong = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].flatMap((example) => {
+          const title = example.querySelector(':scope > h3');
+          if (!title) return [`${example.closest('section').id} has no title`];
+          const { fontStyle, fontWeight } = getComputedStyle(title);
+          return fontStyle === 'italic' && fontWeight === '400' ? [] : [title.textContent];
+        }));
+        assert.deepEqual(wrong, []);
+      });
+
+      // axe doesn't check this.
+      test('radios that belong together are in a group with a name', async (t) => {
+        const page = await openDemo(t);
+        const nameless = await page.evaluate(() => [...document.querySelectorAll('[type="radio"]')]
+          .filter((radio) => !radio.closest('fieldset')?.querySelector(':scope > legend')?.textContent.trim()).map((radio) => radio.id));
+        assert.deepEqual(nameless, []);
+      });
+
+      test('the demo around the examples uses at most eight font sizes', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1280, height: 900 } });
+        const sizes = await page.evaluate(() => [...new Set([...document.querySelectorAll('body *:not(.demo-example-preview *, .visually-hidden)')]
+          .filter((element) => element.checkVisibility() && [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+          .map((element) => Math.round(parseFloat(getComputedStyle(element).fontSize) * 10) / 10))].sort((a, b) => a - b));
+        assert.ok(sizes.length <= 8, sizes.join(' '));
+      });
+
+      test('chapters are at least twice as far apart as examples', async (t) => {
+        for (const width of [375, 768, 1280]) {
+          const page = await openDemo(t, { viewport: { width, height: 800 } });
+          const [chapter, example] = await page.evaluate(() => [
+            parseFloat(getComputedStyle(document.querySelector('.demo-section')).paddingBlockStart),
+            parseFloat(getComputedStyle(document.querySelector('.demo-example')).marginBlockStart),
+          ]);
+          assert.ok(chapter >= example * 2, `${width}px wide: ${chapter} and ${example}`);
+        }
+      });
+
+      test('names in the text of the demo are never broken, like `--color-button`', async (t) => {
+        for (const width of [375, 1280]) {
+          const page = await openDemo(t, { viewport: { width, height: 800 } });
+          const broken = await page.evaluate(() => [...document.querySelectorAll('.demo-section > p code, .demo-section > details > p code')]
+            .filter((code) => code.getClientRects().length > 1).map((code) => code.textContent));
+          assert.deepEqual(broken, [], `${width}px wide`);
+        }
+      });
+
+      test('every picture and icon of the demo exists, the contents list every chapter', async (t) => {
+        const page = await openDemo(t);
         const { broken, chapters, contents } = await page.evaluate(async () => {
           const icons = new DOMParser().parseFromString(await (await fetch('./icons.svg')).text(), 'image/svg+xml');
           const images = [...document.images];
@@ -800,8 +940,8 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(contents, chapters);
       });
 
-      test('the examples show every element, class and input type princss styles', async () => {
-        const page = await openDemo();
+      test('the examples show every element, class and input type princss styles', async (t) => {
+        const page = await openDemo(t);
         const missing = await page.evaluate(() => {
           const selectors = [];
           const collect = (rules) => {

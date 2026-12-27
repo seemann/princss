@@ -2,14 +2,20 @@
 
 table {
   border-collapse: collapse;
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
 
   /* All digits get the same width, so numbers line up below each other. */
   font-variant-numeric: tabular-nums;
   inline-size: 100%;
+  line-height: var(--line-height);
   margin-block-end: var(--space); /* 16px */
 }
 
+/* The title of the table, so it looks like one. */
 caption {
+  font-family: var(--font-heading);
+  font-size: var(--font-size); /* 18px */
   font-weight: 600;
   padding-block-end: calc(var(--space) / 2); /* 8px */
   text-align: start;
