@@ -1,4 +1,4 @@
-const INK='#33272A',C={red:'#B02A3F',rose:'#DDA29B',brown:'#7A4632',gold:'#DDA440',paper:'#FBEFEB',blush:'#EFCBC4',green:'#7E9A7C',sky:'#A9BFC8',plum:'#4B2D36',grey:'#9C8A88',tan:'#C08A5C'};
+const INK='#33272A',C={red:'#B02A3F',rose:'#DDA29B',brown:'#7A4632',gold:'#DDA440',paper:'#FBEFEB',blush:'#EFCBC4',green:'#7E9A7C',sky:'#A9BFC8',plum:'#4B2D36',tan:'#C08A5C'};
 let seed=1;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const noise=()=>{const v=Array.from({length:64},()=>R()*2-1);return x=>{const i=Math.floor(x),f=x-i,s=f*f*(3-2*f);return v[i&63]*(1-s)+v[(i+1)&63]*s}};
 const NS='http://www.w3.org/2000/svg',el=d=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);document.getElementById('s').append(e);return e};
