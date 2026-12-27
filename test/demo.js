@@ -583,12 +583,33 @@ describe('demo', { concurrency: true }, () => {
           assert.ok(before.every(([, y, , bottom]) => y >= 0 && bottom <= header), `sticks out: ${before.join(' | ')}`);
           const icons = await page.locator('.demo-theme .demo-icon').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().width));
           assert.ok(icons.every((size) => size > 20), `icons squeezed to ${icons}`);
+          // On small screens the clock is one of the icons next to the theme switch.
+          if (width < 768) {
+            const clock = await page.locator('.demo-header .demo-midnight .demo-icon').evaluate((element) => element.getBoundingClientRect().width);
+            assert.ok(Math.abs(clock - icons[0]) <= 1, `clock ${clock}, icons ${icons}`);
+            assert.ok(theme[0] - button[2] <= 16, `button ${button}, theme switch ${theme}`);
+          }
           // The pointer is still over the button.
           assert.equal(await page.locator('.demo-clock-minute').evaluate((hand) => getComputedStyle(hand).rotate), '0deg');
           // The clock hangs over the fold of the book.
           if (width >= 768) assert.ok(Math.abs((rest[1][0] + rest[1][2]) / 2 - await page.evaluate(() => document.documentElement.clientWidth / 2)) <= 1, `clock ${rest[1]}`);
         });
       }
+
+      test('the page stays where it is when the controls in the header are used', async () => {
+        const page = await openDemo();
+        const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
+        await page.evaluate(() => scrollTo({ top: 3000, behavior: 'instant' }));
+        for (const scheme of ['Dark', 'Light', 'Auto']) {
+          await page.locator(`.demo-theme label[title="${scheme}"]`).click();
+          assert.equal(await scrollY(), 3000, scheme);
+        }
+        // With the keyboard, too.
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await scrollY(), 3000, 'arrow key');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await scrollY(), 3000, 'tab');
+      });
 
       test('the text of a table starts and ends at the edge of the page text', async () => {
         const page = await openDemo();
