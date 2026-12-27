@@ -251,7 +251,7 @@ npm install
 | Build the demo into `site/`        | `npm run build`     |
 | Build `dist/princss(.min).css`     | `npm run build:css` |
 | Lint the CSS                       | `npm run lint`      |
-| Test the demo and the package files | `npm test`         |
+| Run all tests                      | `npm test`          |
 
 Tooling:
 
@@ -260,12 +260,13 @@ Tooling:
   without rewriting the CSS for older browsers.
 - [Stylelint](https://stylelint.io/) with `stylelint-config-standard` and
   alphabetical property order.
-- [Playwright](https://playwright.dev/) opens the built demo in Chrome,
-  Firefox and WebKit, the engine of Safari. There,
+- [Playwright](https://playwright.dev/) opens a plain page with princss and the
+  built demo in Chrome, Firefox and WebKit, the engine of Safari. There,
   [axe](https://github.com/dequelabs/axe-core) checks the accessibility in
   light and dark mode, and more tests check the layout and the behavior.
 
-`npm test` needs both builds and an installed Chrome. Install the other two
+`npm test` needs both builds and an installed Chrome. `npm run test:princss`
+and `npm run test:demo` run one half, with only its build. Install the other two
 browsers once, and again after an update of Playwright:
 
 ```shell

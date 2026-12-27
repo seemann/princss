@@ -50,12 +50,24 @@ The "Strike midnight" buttons show the examples without princss: the script
 toggles a class, and `demo/demo.css` puts `all: revert` on everything inside
 `.demo-example-preview`. The rest of the page keeps its look.
 
+## Tests
+
+| File              | Checks                                                              |
+| ----------------- | ------------------------------------------------------------------- |
+| `test/princss.js` | `dist/princss.min.css` on `test/elements.html`, without other styles |
+| `test/package.js` | the files in `dist/` as text                                        |
+| `test/demo.js`    | the built demo in `site/`                                           |
+
+`test/browsers.js` starts Chrome, Firefox and WebKit for `princss.js` and
+`demo.js` and holds the checks both pages share: axe, 375px and a complete set
+of elements. The files run one after the other (`--test-concurrency=1`),
+because six browsers at once need too much memory.
+
 ## CI and release
 
 - `.github/workflows/ci.yml`: on every pull request: `npm ci`, lint,
-  `build:css`, `build` and `npm test` (`test/demo.js` opens the built
-  demo in Chrome, Firefox and WebKit, `test/package.js` reads the files in
-  `dist/`). Its job `build` is the required status check for `master`.
+  `build:css`, `build` and `npm test`, see "Tests"
+  above. Its job `build` is the required status check for `master`.
 - `.github/workflows/deploy.yml`: on every push to `master`: builds `site/`
   and deploys it to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, checks that

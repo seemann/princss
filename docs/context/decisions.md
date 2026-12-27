@@ -135,9 +135,8 @@ that draws them is in the repository.
 ## axe checks the demo in CI
 
 **Why:** The contrast rule (4.5:1) had no automatic check, so a changed color
-could break it unnoticed. The demo shows every element, so checking it
-covers the package. It started in Chrome only and now runs in three browsers,
-see "Fixed rules for tests" below.
+could break it unnoticed. The demo shows every element. axe started in
+Chrome only and now runs in three browsers, see "Fixed rules for tests" below.
 **Trade-off:** axe doesn't see everything: hover and focus colors still need a
 look by hand.
 
@@ -168,6 +167,16 @@ Safari, so the tests run in all three. They use `node --test`, which needs no
 dependency.
 **Trade-off:** CI downloads Firefox and WebKit on every run. WebKit on Linux is
 close to Safari, but not the same: a real iPhone still needs a check by hand.
+
+## princss and the demo are tested apart
+
+**Why:** All tests used to open the demo. They checked princss mixed with
+`demo.css`, not the file that goes to npm, and a new example in the demo could
+break a test of princss. Now princss is tested on a plain page of its own. The
+tests that only fixed the taste of the demo (how many font sizes, how far apart
+chapters are, light or italic titles) are gone: they only failed when the taste changed.
+**Trade-off:** A new element goes into two pages, the demo and
+`test/elements.html`. A test tells when one is missing.
 
 ## Button variants without classes
 

@@ -41,7 +41,9 @@
     "preview": "vite preview",
     "lint": "stylelint \"src/**/*.css\"",
     "lint:fix": "stylelint \"src/**/*.css\" --fix",
-    "test": "node --test",
+    "test": "node --test --test-concurrency=1 test/princss.js test/package.js test/demo.js",
+    "test:princss": "node --test --test-concurrency=1 test/princss.js test/package.js",
+    "test:demo": "node --test test/demo.js",
     "prepack": "npm run build:css"
   },
   "devDependencies": {
