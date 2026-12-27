@@ -43,18 +43,20 @@ Never remove:
 Plain CSS in `src/`, Vite for the demo and the bundle, Stylelint. Node.js
 version: see `.nvmrc`. Install with `npm ci`.
 
-| Task                                       | Command             |
-| ------------------------------------------ | ------------------- |
-| Demo with reload                           | `npm start`         |
-| Lint the CSS                               | `npm run lint`      |
-| Fix lint errors that can be fixed          | `npm run lint:fix`  |
-| Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
-| Build the demo into `site/`                | `npm run build`     |
-| Serve the built demo                       | `npm run preview`   |
-| Test the built demo and the package files  | `npm test`          |
+| Task                                    | Command                |
+| --------------------------------------- | ---------------------- |
+| Demo with reload                        | `npm start`            |
+| Lint the CSS                            | `npm run lint`         |
+| Fix lint errors that can be fixed       | `npm run lint:fix`     |
+| Build `dist/princss.css` and `.min.css` | `npm run build:css`    |
+| Build the demo into `site/`             | `npm run build`        |
+| Serve the built demo                    | `npm run preview`      |
+| Run all tests                           | `npm test`             |
+| Test princss and the package files      | `npm run test:princss` |
+| Test the built demo                     | `npm run test:demo`    |
 
-`npm test` needs a fresh `npm run build` and `npm run build:css`, an installed
-Chrome, and Firefox and WebKit from
+`test:princss` needs a fresh `npm run build:css`, `test:demo` a fresh
+`npm run build`. Both need an installed Chrome, and Firefox and WebKit from
 `npx playwright-core install firefox webkit`. CI (`.github/workflows/ci.yml`)
 runs on every pull request: lint, `build:css`, `build` and the tests.
 
@@ -65,9 +67,14 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 - Every fixed bug gets a test that fails without the fix.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
-- Every element, class and input type princss styles is in an example of the
-  demo, because the tests check the demo.
-- `test/demo.js` runs in Chrome, Firefox and WebKit.
+- What princss does is tested in `test/princss.js`, with `dist/princss.min.css`
+  on the plain page `test/elements.html`. What only the demo page does is
+  tested in `test/demo.js`. A test of princss never depends on the demo.
+- Every element, class and input type princss styles is in
+  `test/elements.html` and in an example of the demo. Both files run in
+  Chrome, Firefox and WebKit.
+- Tests check behavior and rules, not taste that only the demo has, like how
+  many font sizes it uses.
 - When something can't be tested automatically, like a real iPhone, the pull
   request says what to check by hand.
 - Only the maintainer decides about exceptions: skipping a test or not
@@ -145,7 +152,7 @@ The rules in full:
 2. Show the element in its section of `index.html`, inside a
    `.demo-example-preview`. Its code block is filled from that HTML by the
    script in `index.html`, so don't write the code twice. Demo-only styles
-   go in `demo/demo.css`, never in `src/`.
+   go in `demo/demo.css`, never in `src/`. Add it to `test/elements.html`, too.
 3. Update the matching item under "Elements" in `README.md`; it uses the same
    sentences as the demo section intro.
 4. Look at it in light and dark mode, on a narrow screen (375px) and in
