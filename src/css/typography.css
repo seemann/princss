@@ -122,6 +122,11 @@ small {
   line-height: 1; /* keeps the height of the line around it */
 }
 
+/* The muted color is too weak on a filled button. */
+:is(button, .button) small {
+  color: inherit;
+}
+
 /* Like a highlighter on paper: the text keeps its color. */
 mark {
   background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));

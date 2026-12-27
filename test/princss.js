@@ -390,6 +390,16 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.equal(raised, 0);
   });
 
+  test('`small` in a button has the color of the button', async (t) => {
+    const page = await openPage(t);
+    const wrong = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      main.innerHTML = '<button>x <small>x</small></button><button type="submit">x <small>x</small></button><button type="reset">x <small>x</small></button><a class="button" href="#">x <small>x</small></a>';
+      return [...main.querySelectorAll('small')].filter((small) => getComputedStyle(small).color !== getComputedStyle(small.parentElement).color).map((small) => small.parentElement.outerHTML);
+    });
+    assert.deepEqual(wrong, []);
+  });
+
   test('focus alone does not fill a button', async (t) => {
     const page = await openPage(t);
     const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
