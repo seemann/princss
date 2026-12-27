@@ -117,6 +117,9 @@ before that: emojis, which look different on every system). Quotes come from the
 public domain (Grimm, Andersen, Perrault), so names from films stay out. Only
 the frame of the page follows the drawings; the examples show princss unchanged,
 so the demo promises nothing the package doesn't have.
+The header is the running head of the book: one line, with a clock above the
+fold that turns princss off. As a princss button it looked out of place, and a
+ribbon, a bell and a watch hanging into the book looked stuck on.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
 watercolor filters are slow and look different in every browser. The script that
 draws them is in the repository.

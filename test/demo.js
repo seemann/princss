@@ -556,13 +556,39 @@ describe('demo', { concurrency: true }, () => {
         assert.match(mark, /^(none|normal)$/);
         // `all: revert` also drops attributes like `d` and `fill`.
         assert.ok(await page.locator('.demo-example-preview svg path').first().evaluate((path) => path.getBoundingClientRect().width > 0), 'drawings of the examples themselves stay');
-        assert.deepEqual(await page.locator('.demo-midnight span').allTextContents(), ['Back to the ball', 'Back to the ball']);
+        assert.deepEqual(await page.getByRole('button', { name: 'Back to the ball' }).count(), 2);
+        assert.deepEqual(await page.getByRole('button', { name: 'Strike midnight' }).count(), 0);
         const [closed, summary] = await page.locator('.demo-example-preview details').first().evaluate((details) => {
           details.open = false;
           return [details, details.firstElementChild].map((element) => element.getBoundingClientRect().height);
         });
         assert.equal(closed, summary);
       });
+
+      for (const width of [320, 375, 768, 1200]) {
+        test(`nothing in the header moves at midnight or overlaps, ${width}px wide`, async () => {
+          const page = await openDemo({ viewport: { width, height: 800 } });
+          const boxes = () => page.evaluate(() => [...document.querySelectorAll('.demo-logo, .demo-header .demo-midnight, .demo-header .demo-midnight > *, .demo-header-link, .demo-theme')]
+            .map((element) => element.getBoundingClientRect())
+            .filter(({ width }) => width > 0)
+            .map(({ x, y, right, bottom }) => [x, y, right, bottom].map(Math.round)));
+          const before = await boxes();
+          await page.locator('.demo-header .demo-midnight').click();
+          assert.deepEqual(await boxes(), before);
+
+          const [logo, button, ...rest] = before;
+          const theme = rest.at(-1);
+          assert.ok(logo[2] <= button[0] && button[2] <= theme[0] && theme[2] <= width, `logo ${logo}, button ${button}, theme switch ${theme}`);
+          const header = await page.locator('.demo-header').evaluate((element) => element.offsetHeight);
+          assert.ok(before.every(([, y, , bottom]) => y >= 0 && bottom <= header), `sticks out: ${before.join(' | ')}`);
+          const icons = await page.locator('.demo-theme .demo-icon').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().width));
+          assert.ok(icons.every((size) => size > 20), `icons squeezed to ${icons}`);
+          // The pointer is still over the button.
+          assert.equal(await page.locator('.demo-clock-minute').evaluate((hand) => getComputedStyle(hand).rotate), '0deg');
+          // The clock hangs over the fold of the book.
+          if (width >= 768) assert.ok(Math.abs((rest[1][0] + rest[1][2]) / 2 - await page.evaluate(() => document.documentElement.clientWidth / 2)) <= 1, `clock ${rest[1]}`);
+        });
+      }
 
       test('the text of a table starts and ends at the edge of the page text', async () => {
         const page = await openDemo();

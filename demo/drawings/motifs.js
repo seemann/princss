@@ -33,6 +33,7 @@ class Pic{
 // Watercolor: the noise frays the edges, more pigment collects there, and the paper shows through in clouds.
 const water=(id,f,sc,seed)=>`<filter id="${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="5" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="9" result="b"/><feComposite in="d" in2="b" operator="arithmetic" k2="1.25" k3="-.5" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 -.45" result="g"/><feComposite in="e" in2="g" operator="in" result="h"/><feComposite in="e" in2="h" operator="arithmetic" k2=".5" k3=".62"/><feComposite in2="d" operator="in"/></filter>`;
 const filters=`<defs>${water('w','.011',34,4)}${water('q','.007',90,2)}<filter id="p" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".007" numOctaves="5" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+const pen=(d,w)=>`<path fill="none" stroke="currentcolor" stroke-linecap="round" stroke-width="${w}" d="${d}"/>`;
 const el2=(x,y,a,b)=>`M${x-a} ${y}a${a} ${b} 0 1 0 ${2*a} 0a${a} ${b} 0 1 0 ${-2*a} 0Z`;
 const svg=(vb,w,h,title,pic,blob,paper=C.paper,tint=C.blush)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}"><!-- ${title}. Drawn by a script, see docs/context/architecture.md. -->${filters}<g filter="url(#p)"><path fill="${paper}" d="${blob}"/></g><g filter="url(#q)"><path fill="${tint}" opacity=".75" d="${blob}"/></g><g filter="url(#w)">${pic.w.join('')}</g>${pic.i.join('')}</svg>`;
 const pine=(P,x,y,h,col=C.green)=>{const w=h*.42;P.wash(`M${x} ${y-h}L${x+w/2} ${y}H${x-w/2}Z`,col,{op:.8});let d=`M${x} ${y-h-4}V${y+8}`;for(let i=1;i<7;i++){const t=i/7,q=w/2*t*(1+.2*(R()-.5));d+=`M${x-q} ${y-h+h*t+6}Q${x-q/3} ${y-h+h*t-4} ${x} ${y-h+h*t-12}Q${x+q/3} ${y-h+h*t-4} ${x+q} ${y-h+h*t+6}`}P.ink(d,3,{over:0,wob:1.5})};
@@ -96,6 +97,12 @@ const icons={
  tower:P=>P.soft('M14 21h20v22H14z','rose').soft('M8 21L24 3l16 18z','red').ink('M14 21v22h20V21',19).ink('M8 21Q20 14 24 3Q28 14 40 21z',21).ink('M20 43v-8q4-6 8 0v8M21 27h6M17 31h4M28 33h4',13).hatch('M25 7L38 20H26Z',{gap:36,ang:66,w:10,op:.7}),
  key:P=>P.soft(el2(15,15,11,11),'gold').ink(el2(15,15,11,11),20,{over:0}).ink(el2(15,15,4,4)+'M22 23L41 42M25 20L43 39M41 42l2-3M34 35l-4 4l3 3l4-4M29 29l-3 3',16),
  clock:P=>P.soft(el2(24,24,20,20),'gold',{op:.24}).ink(el2(24,24,20,20),42,{over:0}).ink('M24 25V11M24 25L15 17',56,{over:3,op:1}),
+ // The clock in the header is larger, so its edges are clean: two circles off center make a line that gets
+ // thicker and thinner. The hands are apart and point to twelve, CSS turns them.
+ 'clock-face':P=>{const ring=(x,y,R,r)=>P.i.push(`<path fill="currentcolor" fill-rule="evenodd" d="${el2(24,24,R,R)}${el2(24+x,24+y,r,r)}"/>`);let t='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r=i%3?13.4:11.6;t+=`M${f1(24+14*Math.sin(a))} ${f1(24-14*Math.cos(a))}L${f1(24+r*Math.sin(a))} ${f1(24-r*Math.cos(a))}`}
+  P.w.push(`<path fill="var(--icon-gold)" d="${el2(24,24,21,21)}"/><path fill="var(--icon-paper)" d="${el2(24,24,16.5,16.5)}"/>`);ring(-.25,-.2,21.4,20);ring(.15,.15,17,16.2);P.i.push(pen(t,1.2))},
+ 'clock-hour':P=>P.i.push(pen('M24 26V16.5',2.3)),
+ 'clock-minute':P=>P.i.push(pen('M24 27V11.5',1.4)+`<path fill="currentcolor" d="${el2(24,24,1.8,1.8)}"/>`),
  auto:P=>P.ink(el2(24,24,17,17),36,{over:0}).i.push(`<path fill="currentcolor" d="${poly(pts('M24 7a17 17 0 0 1 0 34z',2))}"/>`)&&P,
  sun:P=>P.soft(el2(24,24,10,10),'gold',{op:.5}).ink(el2(24,24,9.500,9.5),34,{over:0}).ink('M24 4v6M24 38v6M4 24h6M38 24h6M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5',40,{over:10}),
  moon:P=>P.soft('M31 6a19 19 0 1 0 12 25A16 16 0 0 1 31 6z','rose',{op:.5}).ink('M31 6a19 19 0 1 0 12 25A16 16 0 0 1 31 6z',34,{over:4})
