@@ -399,7 +399,8 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
       const main = document.querySelector('main');
       // As on a dark area of a light page: the text around it has another color.
       main.style.color = 'rgb(255, 0, 255)';
-      return [...main.querySelectorAll('details, dialog, input, pre, select, textarea, [popover]')].filter((element) => {
+      // Checkboxes and radios have no text, so Firefox leaves them the color around them.
+      return [...main.querySelectorAll('details, dialog, input:not([type="checkbox"], [type="radio"]), pre, select, textarea, [popover]')].filter((element) => {
         const { backgroundColor, color } = getComputedStyle(element);
         return backgroundColor !== 'rgba(0, 0, 0, 0)' && color === 'rgb(255, 0, 255)';
       }).map((element) => element.outerHTML.slice(0, 80));
