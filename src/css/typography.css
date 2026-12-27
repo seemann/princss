@@ -15,7 +15,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 400; /* size and space already set them apart */
   line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 48px for h1 */
   margin-block: calc(var(--space) * 2) calc(var(--space) / 2); /* 32px 8px */
   text-wrap: balance;
@@ -123,7 +123,7 @@ blockquote > :last-child {
 
 /* Inline */
 
-/* Browsers use `bolder`, which turns bold text in a heading into black (900). */
+/* Browsers use `bolder`, which turns bold text in a label into black (900). */
 b,
 strong {
   font-weight: bold;
