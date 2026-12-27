@@ -119,8 +119,11 @@ body {
 }
 
 /* The icon is higher than the trimmed text and must not stretch the button.
- * It keeps its color, so the hands stay visible when the button changes colors. */
+ * It keeps its color, so the hands stay visible when the button changes colors.
+ * At night the face is dark, too: brown looked muddy. */
 .demo-midnight .demo-icon {
+  --icon-paper: light-dark(#F1DAD4, var(--color-bg));
+
   color: var(--color-text);
   margin: -0.5em 0;
 }
