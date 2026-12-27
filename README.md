@@ -183,7 +183,7 @@ inherits the text color of the page:
 | `--font-serif`          | book serifs       | Text and headings                       |
 | `--font-sans`           | `system-ui`       | Controls and tables                     |
 | `--font-body`           | `--font-serif`    | Text                                    |
-| `--font-heading`        | `--font-body`     | Headings, `legend` and quotes           |
+| `--font-heading`        | `--font-body`     | Headings, `legend`, `caption`, quotes   |
 | `--font-interface`      | `--font-sans`     | Buttons, fields, labels and tables      |
 | `--font-mono`           | monospace fonts   | `code`, `kbd`, `pre`, `samp`            |
 | `--font-size`           | `1.125rem`        | Text, headings scale with it            |

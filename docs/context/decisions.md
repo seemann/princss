@@ -211,7 +211,8 @@ is set in a book face from the device, without loading a font. The list names
 faces of the same kind on macOS, iOS, Windows, Linux and Android, so pages
 look related, not identical. What you use (buttons, fields, labels) and tables
 stay in the system font: it is easier to read when small and looks at home on
-every device. Book faces look smaller, so text is 18px and controls are 16px.
+every device. The `caption` of a table is its title, so it is set like one.
+Book faces look smaller, so text is 18px and controls are 16px.
 The ratios between headings became a bit smaller in return, so headings kept
 about their size. As with the colors, `--font-serif` and `--font-sans` name
 the fonts, `--font-body`, `--font-heading` and `--font-interface` say where

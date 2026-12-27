@@ -281,12 +281,19 @@ describe('demo', { concurrency: true }, () => {
           document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont; --font-interface: InterfaceFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
           return [
-            read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'),
+            read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary, caption)'),
             read('.demo-example-preview :is(p:not(blockquote *), li, dt, dd, address, figcaption)'),
-            read('.demo-example-preview :is(label, button, .button, input, select, textarea, progress, meter, caption, td, th)'),
+            read('.demo-example-preview :is(label, button, .button, input, select, textarea, progress, meter, td, th)'),
           ];
         });
         assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont'], ['InterfaceFont']]);
+      });
+
+      test('the title of a table is as big as text', async () => {
+        const page = await openDemo();
+        const [caption, text] = await page.evaluate(() => ['caption', 'p']
+          .map((selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`)).fontSize));
+        assert.equal(caption, text);
       });
 
       test('headings follow `--font-body` until they get a font of their own', async () => {

@@ -12,7 +12,10 @@ table {
   margin-block-end: var(--space); /* 16px */
 }
 
+/* The title of the table, so it looks like one. */
 caption {
+  font-family: var(--font-heading);
+  font-size: var(--font-size); /* 18px */
   font-weight: 600;
   padding-block-end: calc(var(--space) / 2); /* 8px */
   text-align: start;
