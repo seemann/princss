@@ -722,6 +722,35 @@ describe('demo', { concurrency: true }, () => {
         });
       }
 
+      test('the line in the header is one piece and not part of the midnight button', async (t) => {
+        const page = await openDemo(t, { viewport: { width: 1200, height: 800 } });
+        for (const state of ['day', 'midnight']) {
+          const { left, right, middle, hit } = await page.evaluate(() => {
+            const button = document.querySelector('.demo-header .demo-midnight');
+            const texts = [...button.querySelectorAll('.demo-midnight-text > *')].filter((text) => getComputedStyle(text).visibility === 'visible').map((text) => {
+              const range = document.createRange();
+              range.selectNodeContents(text);
+              return range.getBoundingClientRect();
+            });
+            const { top, bottom } = button.getBoundingClientRect();
+            const y = (top + bottom) / 2;
+            const hit = Array.from({ length: innerWidth }, (_, x) => x).filter((x) => button.contains(document.elementFromPoint(x, y)));
+            return { left: texts[0].left, right: texts[1].right, middle: y, hit: [hit[0], hit.at(-1)] };
+          });
+          // The texts can be clicked with a little room around them, the line can't.
+          assert.ok(left - hit[0] >= 4 && left - hit[0] <= 16, `${state}: button from ${hit[0]}, text from ${left}`);
+          assert.ok(hit[1] - right >= 4 && hit[1] - right <= 16, `${state}: button to ${hit[1]}, text to ${right}`);
+
+          // Columns of pixels through the line are all the same, right up to the texts.
+          const column = async (x) => (await page.screenshot({ clip: { x: Math.round(x), y: 0, width: 1, height: Math.round(middle * 2) } })).toString('base64');
+          const columns = await Promise.all([left - 150, left - 45, left - 20, right + 20, right + 45, right + 150].map(column));
+          assert.deepEqual(columns, columns.map(() => columns[0]), state);
+          assert.notEqual(columns[0], await column(left - 5), `${state}: no line`);
+          await page.locator('.demo-header .demo-midnight').click();
+          await page.mouse.move(600, 700);
+        }
+      });
+
       test('the page stays where it is when the controls in the header are used', async (t) => {
         const page = await openDemo(t);
         const scrollY = () => page.evaluate(() => Math.round(window.scrollY));

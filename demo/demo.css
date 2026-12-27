@@ -60,6 +60,7 @@ body {
   gap: 0.875rem;
   grid-template-columns: 1fr auto 1fr;
   min-block-size: var(--demo-header-height);
+  position: relative;
 }
 
 .demo-header-side {
@@ -68,13 +69,31 @@ body {
   gap: 0.875rem;
 }
 
-.demo-header-side:first-child::after,
-.demo-header-side:last-child::before,
-.demo-header .demo-midnight-text:first-child::before {
-  background-color: color-mix(in srgb, var(--color-text) 32%, transparent);
-  block-size: 1px;
-  content: '';
-  flex: 1;
+/* The line lies behind the whole row, and what stands on it covers it. */
+@media (width >= 48rem) {
+  .demo-header .layout::before {
+    background-color: color-mix(in srgb, var(--color-text) 32%, transparent);
+    block-size: 1px;
+    content: '';
+    inset-block-start: calc(var(--demo-header-height) / 2);
+    inset-inline: 3rem; /* starts behind the logo */
+    position: absolute;
+    z-index: -1;
+  }
+
+  .demo-header-side {
+    background-color: var(--demo-desk);
+  }
+
+  .demo-header-side:first-child {
+    justify-self: start;
+    padding-inline-end: 0.875rem;
+  }
+
+  .demo-header-side:last-child {
+    justify-self: end;
+    padding-inline-start: 0.875rem;
+  }
 }
 
 .demo-logo {
@@ -212,27 +231,38 @@ body {
   outline: 0;
 }
 
-.demo-header .demo-midnight-text:first-child {
-  align-items: center;
-  grid-template-columns: 1fr auto;
-  text-align: end;
-
-  > * {
-    grid-column: 2;
+/* Only the texts and the clock react to the pointer. The button is wider: its
+ * sides are equal, and the line goes on up to the shorter text. */
+@media (width >= 48rem) {
+  .demo-header .demo-midnight {
+    gap: 0;
+    pointer-events: none;
   }
 
-  /* The left text is shorter, so the line goes on up to it. */
-  &::before {
-    margin-inline: -0.875rem 0.875rem;
+  .demo-header .demo-midnight:focus-visible {
+    background-color: var(--demo-desk);
   }
-}
 
-.demo-header .demo-midnight:focus-visible .demo-midnight-text::before {
-  visibility: hidden;
-}
+  .demo-header .demo-midnight .demo-icon {
+    pointer-events: auto;
+  }
 
-.demo-header .demo-midnight-text:last-child {
-  text-align: start;
+  /* They reach a little below the clock, because its drawing doesn't fill
+   * its box. */
+  .demo-header .demo-midnight-text > * {
+    background-color: var(--demo-desk);
+    justify-self: end;
+    margin-inline-end: -0.125rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.875rem 0.75rem;
+    pointer-events: auto;
+  }
+
+  .demo-header .demo-midnight-text:last-child > * {
+    justify-self: start;
+    margin-inline: -0.125rem 0;
+    padding-inline: 0.75rem 0.875rem;
+  }
 }
 
 .demo-header .demo-midnight .demo-icon {
@@ -696,9 +726,7 @@ main {
     grid-template-columns: 1fr auto auto;
   }
 
-  .demo-header-link,
-  .demo-header-side:first-child::after,
-  .demo-header-side:last-child::before {
+  .demo-header-link {
     display: none;
   }
 
