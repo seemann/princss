@@ -244,8 +244,9 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
   });
 
   test('names in the text of the demo are never broken, like `--color-button`', async (t) => {
+    const page = await openPage(t);
     for (const width of [375, 1280]) {
-      const page = await openPage(t, { viewport: { width, height: 800 } });
+      await page.setViewportSize({ width, height: 800 });
       const broken = await page.evaluate(() => [...document.querySelectorAll('.demo-section > p code, .demo-section > details > p code')]
         .filter((code) => code.getClientRects().length > 1).map((code) => code.textContent));
       assert.deepEqual(broken, [], `${width}px wide`);
