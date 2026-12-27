@@ -21,9 +21,10 @@ button,
 .button {
   align-content: center;
 
-  /* The lightness is fixed, so any color that is readable on the page gets a
-   * tint it is readable on. The shift in hue keeps brown from turning pink in
-   * light and olive in dark mode. */
+  /* The lightness is fixed, so the text is readable on the tint if its color
+   * has a contrast to the page of about 6:1 in light and 9.5:1 in dark mode.
+   * The shift in hue keeps brown from turning pink in light and olive in dark
+   * mode. */
   background-color: light-dark(
     oklch(from var(--color-button) 89% min(c * 0.55, 0.036) calc(h + 8)),
     oklch(from var(--color-button) 41% min(c * 1.4, 0.06) calc(h - 8))

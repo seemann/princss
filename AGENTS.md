@@ -174,8 +174,11 @@ The rules in full:
 ### Prepare a release
 
 1. Bump `version` in `package.json` and `package-lock.json` in a pull
-   request (semver: new elements or properties are minor, fixes are patch).
-2. After the merge, ask the maintainer to run `npm publish` and push the tag
+   request (semver: changes that existing pages have to adapt to are major,
+   new elements or properties are minor, fixes are patch).
+2. For a new major version, also change it in the CDN links in `README.md` and
+   `index.html` and rewrite "Upgrade from" in `README.md`.
+3. After the merge, ask the maintainer to run `npm publish` and push the tag
    `v<version>`. The tag triggers `.github/workflows/release.yml`.
 
 ## Done means

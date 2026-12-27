@@ -176,8 +176,8 @@ body {
 
 /* Focus in the header: a longer stroke of the same pen instead of the ring of
  * princss. The outline is only transparent, because high contrast mode shows
- * it. The midnight button has a stroke below
- * each text, so the clock keeps its room. */
+ * it. The midnight button has a stroke below each text, so the clock keeps its
+ * room. */
 .demo-header :is(a, button):focus-visible,
 .demo-header label:has(> :focus-visible) {
   outline-color: transparent;
@@ -771,6 +771,8 @@ main {
   z-index: 20;
 }
 
+/* Midnight has struck: the examples lose princss and show the styles of the
+ * browser. */
 .demo-is-midnight .demo-example-preview {
   accent-color: auto;
   color: canvastext;

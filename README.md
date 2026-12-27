@@ -17,12 +17,12 @@ need no class.
 Link the file in the `head` of your page, no install needed:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css">
 ```
 
-`@1` gets the latest 1.x version. For the readable, commented file, use
+`@2` gets the latest 2.x version. For the readable, commented file, use
 `princss.css` instead. Both files are also on
-[unpkg](https://unpkg.com/@seemann/princss@1/dist/princss.min.css).
+[unpkg](https://unpkg.com/@seemann/princss@2/dist/princss.min.css).
 
 ### With npm
 
@@ -72,6 +72,56 @@ yourself, set the order before any stylesheet loads, with princss first:
 
 The one exception is the `hidden` attribute: it always hides an element, even
 if your own styles set `display`. To show the element, remove the attribute.
+
+### Upgrade from 1.x
+
+Version 2 has a new look, and pages made with 1.x look different with it. A CDN
+link with `@1` stays on 1.x until you change it to `@2`. No class or custom
+property was removed, but some work differently:
+
+- Buttons take their color from `--color-secondary`, no longer from
+  `--color-primary`. If you set only the primary color, set the secondary color
+  or `--color-button`, too. The text of buttons needs a
+  [stronger color](#colors) than links.
+- `--font-body` sets the font of text and headings only. Buttons, fields, labels
+  and tables use `--font-interface`.
+- Text is 18px instead of 16px, in a book face instead of the system font.
+  Controls and tables stay at 16px and follow `--font-size`.
+- Buttons have the small corners of fields instead of round ends, and headings
+  are no longer bold.
+- princss draws checkboxes, radios, ranges and progress bars itself, in
+  `--color-primary`. Your own `accent-color` no longer changes them.
+- In Firefox, princss draws the arrow of a select with the `::after` of its
+  parent element. Don't use that `::after` for something else.
+
+To keep the colors, fonts and sizes of 1.x, add these values to your own CSS.
+Only the pink of buttons is stronger, so it is readable on their tint:
+
+```css
+:root {
+  --color-primary: light-dark(#BF406A, #ED82A6);
+  --color-secondary: light-dark(#7A43B1, #AF86EA);
+  --color-bg: light-dark(#FFF2F6, #221D21);
+  --color-text: light-dark(#303841, #E6E8EB);
+  --color-on-primary: light-dark(#FFF, #221D21);
+  --color-on-secondary: light-dark(#FFF, #221D21);
+  --color-button: light-dark(#A5305A, #F5AAC3);
+  --color-on-button: var(--color-on-primary);
+  --font-body: var(--font-sans);
+  --font-size: 1rem;
+  --font-size-interface: 1rem;
+  --measure: 65ch;
+  --radius: 0.25rem;
+  --radius-button: 100vmax;
+  --scale: 1.2;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --scale: 1.25;
+  }
+}
+```
 
 ## Elements
 
@@ -160,6 +210,10 @@ the pressed state follow:
   --color-button: light-dark(#B3261E, #FFA08C);
 }
 ```
+
+The text sits on a tint of its own color, so that color needs more contrast
+than other text: about 6:1 to the page background in light mode and 9.5:1 in
+dark mode.
 
 If the text of the hovered button isn't readable on your color, set
 `--color-on-button` too.

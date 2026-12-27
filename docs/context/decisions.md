@@ -292,8 +292,9 @@ strengths: submit is filled with it, on the others text, border and tint come
 from it. A button with its own `--color-button`, like a red one, gets a
 matching tint without more CSS. The lightness of the tint is fixed
 (`oklch(from …)`), because mixing the color into the surface looked gray.
-**Trade-off:** A very light or very dark `--color-button` can still be hard to
-read, the page has to check its own colors.
+**Trade-off:** The text needs about 6:1 to the page in light and 9.5:1 in dark
+mode to reach 4.5:1 on the tint. The pink of 1.x doesn't, so the page has to
+check its own `--color-button`.
 
 ## Focus is one line, the same everywhere
 
