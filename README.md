@@ -178,22 +178,24 @@ inherits the text color of the page:
 
 ## Other custom properties
 
-| Property          | Default           | Used for                                |
-| ----------------- | ----------------- | --------------------------------------- |
-| `--font-body`     | book serifs       | Text                                    |
-| `--font-heading`  | `--font-body`     | Headings, `legend` and quotes           |
-| `--font-ui`       | `system-ui`       | Buttons, fields, labels and tables      |
-| `--font-mono`     | monospace fonts   | `code`, `kbd`, `pre`, `samp`            |
-| `--font-size`     | `1.125rem`        | Text, headings scale with it            |
-| `--font-size-ui`  | `1rem`            | Controls and tables, from `--font-size` |
-| `--line-height`   | `1.5`             | Line height of text and controls        |
-| `--scale`         | `1.125` / `1.175` | Ratio between heading levels            |
-| `--space`         | `1rem`            | Margins, paddings and gaps              |
-| `--measure`       | `30em`            | Maximum line length of text             |
-| `--layout-max`    | `70rem`           | Maximum width of `.layout`              |
-| `--radius`        | `0.375rem`        | Corners, half of it on small things     |
-| `--radius-button` | `--radius`        | Corners of buttons                      |
-| `--grid-min`      | `15rem`           | Minimum column width of `.grid`         |
+| Property                | Default           | Used for                                |
+| ----------------------- | ----------------- | --------------------------------------- |
+| `--font-serif`          | book serifs       | Text and headings                       |
+| `--font-sans`           | `system-ui`       | Controls and tables                     |
+| `--font-body`           | `--font-serif`    | Text                                    |
+| `--font-heading`        | `--font-body`     | Headings, `legend` and quotes           |
+| `--font-interface`      | `--font-sans`     | Buttons, fields, labels and tables      |
+| `--font-mono`           | monospace fonts   | `code`, `kbd`, `pre`, `samp`            |
+| `--font-size`           | `1.125rem`        | Text, headings scale with it            |
+| `--font-size-interface` | `1rem`            | Controls and tables, from `--font-size` |
+| `--line-height`         | `1.5`             | Line height of text and controls        |
+| `--scale`               | `1.125` / `1.175` | Ratio between heading levels            |
+| `--space`               | `1rem`            | Margins, paddings and gaps              |
+| `--measure`             | `30em`            | Maximum line length of text             |
+| `--layout-max`          | `70rem`           | Maximum width of `.layout`              |
+| `--radius`              | `0.375rem`        | Corners, half of it on small things     |
+| `--radius-button`       | `--radius`        | Corners of buttons                      |
+| `--grid-min`            | `15rem`           | Minimum column width of `.grid`         |
 
 All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
 page to make only that part tighter or looser:

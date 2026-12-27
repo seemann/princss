@@ -2,8 +2,8 @@
 
 table {
   border-collapse: collapse;
-  font-family: var(--font-ui);
-  font-size: var(--font-size-ui);
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
 
   /* All digits get the same width, so numbers line up below each other. */
   font-variant-numeric: tabular-nums;

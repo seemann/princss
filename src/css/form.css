@@ -24,8 +24,8 @@ meter,
 progress,
 select,
 textarea {
-  font-family: var(--font-ui);
-  font-size: var(--font-size-ui);
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
   line-height: var(--line-height);
 }
 
@@ -347,7 +347,7 @@ textarea {
         block-size: min(0.55em, anchor-size(block, 0px)); /* nothing without a visible select */
         clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
         content: '';
-        font-size: var(--font-size-ui);
+        font-size: var(--font-size-interface);
         inline-size: 0.75em;
         inset-block: anchor(start, 0) anchor(end, 0);
         inset-inline-end: calc(anchor(self-end, 0px) + var(--space) * 0.75 + 1px); /* 13px */

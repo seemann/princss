@@ -92,7 +92,9 @@ The rules in full:
   `src/css/variables.css` (`--space`, `--radius`, `--font-size`, …). Spacing
   is a multiple of `--space`; spacing that belongs to text uses `em`.
 - What you read is set in `--font-body`, headings in `--font-heading`, what you
-  use (buttons, fields, labels) and tables in `--font-ui` at `--font-size-ui`.
+  use (buttons, fields, labels) and tables in `--font-interface` at
+  `--font-size-interface`. Rules use these, never `--font-serif` or
+  `--font-sans`, which only name the two fonts.
 - Use logical properties (`margin-block`, `padding-inline`, `inset-inline`)
   so right-to-left works.
 - Colors use `light-dark()`. Text colors must reach WCAG AA (4.5:1) in light

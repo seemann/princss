@@ -46,20 +46,23 @@
    * whole page flat. */
   --color-shadow: light-dark(var(--color-text), #000);
 
-  /* What you read is set in a book face that is already on the device: macOS
-   * and iOS, Windows, Linux, Android. */
-  --font-body: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, 'Noto Serif', serif;
-  --font-heading: var(--font-body);
+  /* The two fonts, both already on the device: a book face (macOS and iOS,
+   * Windows, Linux, Android) and the system font. */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, 'Noto Serif', serif;
+  --font-sans: system-ui, sans-serif;
 
-  /* What you use: buttons, fields, labels and tables. */
-  --font-ui: system-ui, sans-serif;
+  /* Where they are used: text, headings, and what you use or look up:
+   * buttons, fields, labels and tables. */
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-body);
+  --font-interface: var(--font-sans);
 
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Text size. Headings are multiples of it. Book faces look smaller than
    * the system font, so controls and tables are set a bit smaller. */
   --font-size: 1.125rem; /* 18px */
-  --font-size-ui: calc(var(--font-size) / 1.125); /* 16px */
+  --font-size-interface: calc(var(--font-size) / 1.125); /* 16px */
   --line-height: 1.5;
 
   /* Ratio between heading levels, a bit larger from the medium breakpoint

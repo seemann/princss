@@ -275,10 +275,10 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(same, []);
       });
 
-      test('headings and quotes use `--font-heading`, text `--font-body`, controls and tables `--font-ui`', async () => {
+      test('headings and quotes use `--font-heading`, text `--font-body`, controls and tables `--font-interface`', async () => {
         const page = await openDemo();
         const fonts = await page.evaluate(() => {
-          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont; --font-ui: UiFont';
+          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont; --font-interface: InterfaceFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
           return [
             read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'),
@@ -286,13 +286,21 @@ describe('demo', { concurrency: true }, () => {
             read('.demo-example-preview :is(label, button, .button, input, select, textarea, progress, meter, caption, td, th)'),
           ];
         });
-        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont'], ['UiFont']]);
+        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont'], ['InterfaceFont']]);
       });
 
       test('headings follow `--font-body` until they get a font of their own', async () => {
         const page = await openDemo();
         await page.addStyleTag({ content: ':root { --font-body: BodyFont; }' });
         assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.demo-example-preview h2')).fontFamily), 'BodyFont');
+      });
+
+      test('`--font-serif` is the font of text and headings, `--font-sans` the one of controls and tables', async () => {
+        const page = await openDemo();
+        await page.addStyleTag({ content: ':root { --font-serif: SerifFont; --font-sans: SansFont; }' });
+        const fonts = await page.evaluate(() => ['p', 'h2', 'button', 'label', 'td']
+          .map((selector) => getComputedStyle(document.querySelector(`.demo-example-preview ${selector}`)).fontFamily));
+        assert.deepEqual(fonts, ['SerifFont', 'SerifFont', 'SansFont', 'SansFont', 'SansFont']);
       });
 
       test('text is larger than controls, no heading is smaller than text', async () => {
@@ -380,9 +388,9 @@ describe('demo', { concurrency: true }, () => {
           const face = new FontFace('Low', ['Liberation Sans', 'DejaVu Sans', 'Inter', 'Arial'].map((name) => `local('${name}')`).join(), { ascentOverride: '108%', descentOverride: '25%' });
           document.fonts.add(await face.load());
           const preview = document.querySelector('.demo-example-preview');
-          preview.style.setProperty('--font-ui', 'Low');
+          preview.style.setProperty('--font-interface', 'Low');
           preview.style.fontFamily = 'Low';
-          preview.style.fontSize = 'var(--font-size-ui)';
+          preview.style.fontSize = 'var(--font-size-interface)';
           preview.innerHTML = '<button>H<i></i></button><a class="button" href="#">H<i></i></a><i id="cap" style="block-size: 1cap"></i>';
           preview.querySelectorAll('i').forEach((strut) => { strut.style.display = 'inline-block'; });
           const cap = preview.querySelector('#cap').getBoundingClientRect().height;

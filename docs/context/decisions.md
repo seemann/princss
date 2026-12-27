@@ -204,13 +204,16 @@ something.
 
 **Why:** A book is recognized by its text, so with a serif only in the
 headings (before) the page still looked like an app. Now everything you read
-is set in `--font-body`, a book face from the device, without loading a font.
-The list names faces of the same kind on macOS, iOS, Windows, Linux and
-Android, so pages look related, not identical. What you use (buttons, fields,
-labels) and tables stay in the system font, `--font-ui`: it is easier to read
-when small and looks at home on every device. Book faces look smaller, so text
-is 18px and controls are 16px. The ratios between headings became a bit
-smaller in return, so headings kept about their size.
+is set in a book face from the device, without loading a font. The list names
+faces of the same kind on macOS, iOS, Windows, Linux and Android, so pages
+look related, not identical. What you use (buttons, fields, labels) and tables
+stay in the system font: it is easier to read when small and looks at home on
+every device. Book faces look smaller, so text is 18px and controls are 16px.
+The ratios between headings became a bit smaller in return, so headings kept
+about their size. As with the colors, `--font-serif` and `--font-sans` name
+the fonts, `--font-body`, `--font-heading` and `--font-interface` say where
+they are used. The last one is not called `controls`, because it covers
+tables, too.
 **Trade-off:** Setting only `--font-body` no longer changes buttons and
 fields. Small apps with little text get the book face, too, until they set it.
 
