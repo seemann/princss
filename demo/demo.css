@@ -60,6 +60,7 @@ body {
   gap: 0.875rem;
   grid-template-columns: 1fr auto 1fr;
   min-block-size: var(--demo-header-height);
+  position: relative;
 }
 
 .demo-header-side {
@@ -68,13 +69,31 @@ body {
   gap: 0.875rem;
 }
 
-.demo-header-side:first-child::after,
-.demo-header-side:last-child::before,
-.demo-header .demo-midnight-text:first-child::before {
-  background-color: color-mix(in srgb, var(--color-text) 32%, transparent);
-  block-size: 1px;
-  content: '';
-  flex: 1;
+/* The line lies behind the whole row, and what stands on it covers it. */
+@media (width >= 48rem) {
+  .demo-header .layout::before {
+    background-color: color-mix(in srgb, var(--color-text) 32%, transparent);
+    block-size: 1px;
+    content: '';
+    inset-block-start: calc(var(--demo-header-height) / 2);
+    inset-inline: 3rem; /* starts behind the logo */
+    position: absolute;
+    z-index: -1;
+  }
+
+  .demo-header-side {
+    background-color: var(--demo-desk);
+  }
+
+  .demo-header-side:first-child {
+    justify-self: start;
+    padding-inline-end: 0.875rem;
+  }
+
+  .demo-header-side:last-child {
+    justify-self: end;
+    padding-inline-start: 0.875rem;
+  }
 }
 
 .demo-logo {
@@ -133,7 +152,7 @@ body {
   text-underline-offset: 0.25em;
 }
 
-/* Theme switch: a stroke of the pen under the choice. */
+/* Theme switch: a small stroke of the pen under the choice. */
 .demo-theme {
   display: flex;
   margin: 0;
@@ -155,13 +174,80 @@ body {
 .demo-theme label:has(:checked)::after,
 .demo-is-midnight .demo-header .demo-midnight::after {
   background-color: var(--color-primary);
-  block-size: 2px;
-  border-radius: 50% 40% 60% 30%;
+  block-size: 0.5rem;
   content: '';
-  inset-block-end: 0;
+  inset-block-end: -0.1875rem;
   inset-inline: 0.5rem;
+  mask: url("./stroke.svg") center / 100% 100% no-repeat;
   position: absolute;
-  rotate: -2deg;
+}
+
+/* Focus in the header: a longer stroke of the same pen. The plate of princss
+ * would lie on the line. Its outline is only transparent, because high contrast
+ * mode shows it. The midnight button has a stroke below
+ * each text, so the clock keeps its room. */
+.demo-header :is(a, button):focus-visible,
+.demo-header label:has(> :focus-visible) {
+  background-color: transparent;
+  box-shadow: none;
+  outline-color: transparent;
+  position: relative;
+  text-decoration: none;
+}
+
+.demo-header a:focus-visible::after,
+.demo-header label:has(> :focus-visible)::after,
+.demo-header .demo-midnight:focus-visible::after,
+.demo-header .demo-midnight:focus-visible .demo-midnight-text > *::after {
+  background-color: var(--color-focus);
+  block-size: 0.75rem;
+  content: '';
+  inset-block-end: -0.5rem;
+  inset-inline: -0.125rem;
+  mask: url("./stroke.svg") center / 100% 100% no-repeat;
+  position: absolute;
+}
+
+.demo-header .demo-logo:focus-visible::after {
+  mask-image: url("./stroke-long.svg");
+}
+
+.demo-header label:has(> :focus-visible)::after,
+.demo-header .demo-midnight:focus-visible::after {
+  inset-block-end: -0.3125rem;
+  inset-inline: 0;
+}
+
+/* High contrast mode replaces the colors of backgrounds, except its own. */
+@media (forced-colors: active) {
+  .demo-header ::after {
+    background-color: CanvasText !important;
+  }
+}
+
+/* The pen draws a hairline, then the ink runs into it. */
+@media (prefers-reduced-motion: no-preference) {
+  .demo-header a:focus-visible::after,
+  .demo-header label:has(> :focus-visible)::after,
+  .demo-header .demo-midnight:focus-visible::after,
+  .demo-header .demo-midnight:focus-visible .demo-midnight-text > *::after {
+    animation:
+      demo-stroke 0.22s cubic-bezier(0.5, 0, 0.3, 1) backwards,
+      demo-ink 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  .demo-header .demo-midnight:focus-visible .demo-midnight-text:last-child > *::after {
+    animation-delay: 0.16s;
+  }
+}
+
+@keyframes demo-stroke {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes demo-ink {
+  0%, 30% { scale: 1 0.22; }
 }
 
 .demo-midnight {
@@ -212,27 +298,44 @@ body {
   outline: 0;
 }
 
-.demo-header .demo-midnight-text:first-child {
-  align-items: center;
-  grid-template-columns: 1fr auto;
-  text-align: end;
-
-  > * {
-    grid-column: 2;
+/* Only the texts and the clock react to the pointer. The button is wider: its
+ * sides are equal, and the line goes on up to the shorter text. */
+@media (width >= 48rem) {
+  .demo-header .demo-midnight {
+    gap: 0;
+    pointer-events: none;
   }
 
-  /* The left text is shorter, so the line goes on up to it. */
-  &::before {
-    margin-inline: -0.875rem 0.875rem;
+  .demo-header .demo-midnight .demo-icon {
+    pointer-events: auto;
   }
-}
 
-.demo-header .demo-midnight:focus-visible .demo-midnight-text::before {
-  visibility: hidden;
-}
+  /* They reach a little below the clock, because its drawing doesn't fill
+   * its box. */
+  .demo-header .demo-midnight-text > * {
+    background-color: var(--demo-desk);
+    justify-self: end;
+    margin-inline-end: -0.125rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.875rem 0.75rem;
+    pointer-events: auto;
+    position: relative;
+  }
 
-.demo-header .demo-midnight-text:last-child {
-  text-align: start;
+  .demo-header .demo-midnight:focus-visible .demo-midnight-text > *::after {
+    inset-block-end: 0;
+    inset-inline: 0.75rem 0.625rem;
+  }
+
+  .demo-header .demo-midnight-text:last-child > * {
+    justify-self: start;
+    margin-inline: -0.125rem 0;
+    padding-inline: 0.75rem 0.875rem;
+  }
+
+  .demo-header .demo-midnight:focus-visible .demo-midnight-text:last-child > *::after {
+    inset-inline: 0.625rem 0.75rem;
+  }
 }
 
 .demo-header .demo-midnight .demo-icon {
@@ -696,9 +799,7 @@ main {
     grid-template-columns: 1fr auto auto;
   }
 
-  .demo-header-link,
-  .demo-header-side:first-child::after,
-  .demo-header-side:last-child::before {
+  .demo-header-link {
     display: none;
   }
 

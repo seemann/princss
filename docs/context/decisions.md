@@ -124,6 +124,10 @@ unchanged, so the demo promises nothing the package doesn't have.
 The header is the running head of the book: one line, with a clock above the
 fold that turns princss off. As a princss button it looked out of place, and a
 ribbon, a bell and a watch hanging into the book looked stuck on.
+Focus in the header is a stroke of the pen, a longer one than the stroke below
+the chosen color scheme. The white plate of princss didn't fit the line; a
+plain ring, corners, a double stroke and a circle were tried and dropped. It
+starts as a hairline the ink runs into; only uncovering it looked dull.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
 watercolor filters are slow and look different in every browser. The script
 that draws them is in the repository.
@@ -293,7 +297,10 @@ color has enough contrast for AA.
 
 **Why:** Filling the button with its text color works with any `--color-button`
 and keeps its contrast. On a touch screen a button would stay swapped after a
-tap, so hover styles only apply where the pointer can hover.
+tap, so hover styles only apply where the pointer can hover. Pressed, a button
+keeps the colors of hover and only sinks in. It used to go back to its normal
+colors, from the time before the shadow, when that was the only sign of being
+pressed; with the shadow the colors jumped too much.
 **Exception:** Submit is already filled, so it turns to ink, in the dark to
 white. Swapped, it would look like the normal button next to it; a slightly
 darker brown was hardly visible.
