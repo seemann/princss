@@ -169,13 +169,13 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.deepEqual(after.filter((color, index) => color === before[index]), []);
   });
 
-  test('headings and code keep the text on a grid of `--space` / 4', async (t) => {
+  test('headings are on a grid of `--space` / 4, code does not stretch its line', async (t) => {
     const page = await openPage(t);
     for (const space of ['1rem', '1.25rem']) {
       await page.addStyleTag({ content: `:root { --space: ${space}; }` });
       const off = await page.evaluate(() => {
         const step = parseFloat(getComputedStyle(document.documentElement).fontSize) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')) / 4;
-        const headings = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6, legend, p, li, dt, dd, figcaption, address, blockquote)')]
+        const headings = [...document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6, legend)')]
           .map((element) => [element.localName, parseFloat(getComputedStyle(element).lineHeight) / step])
           .filter(([, lines]) => Math.abs(lines - Math.round(lines)) > 0.02);
         const p = document.querySelector('main').appendChild(document.createElement('p'));
@@ -188,6 +188,17 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
       });
       assert.deepEqual(off, [], `--space: ${space}`);
     }
+  });
+
+  test('larger text inside of text gets larger lines', async (t) => {
+    const page = await openPage(t);
+    const ratios = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      main.innerHTML = ['p', 'li', 'dt', 'dd', 'address', 'blockquote', 'figcaption'].map((name) => `<${name}><span style="font-size: 2.5rem">x</span></${name}>`).join('');
+      return [...main.querySelectorAll('span')].map((span) => [span.parentElement.localName, parseFloat(getComputedStyle(span).lineHeight) / parseFloat(getComputedStyle(span).fontSize)]);
+    });
+    assert.equal(ratios.length, 7);
+    assert.deepEqual(ratios.filter(([, ratio]) => Math.abs(ratio - 1.5) > 0.01), []);
   });
 
   test('the last element in a fieldset or table cell adds no space of its own', async (t) => {
@@ -568,20 +579,18 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
 
   test('quotes are set in the book face, their source lines up with them', async (t) => {
     const page = await openPage(t);
-    const [faces, lines, starts, gap] = await page.evaluate(() => {
+    const [faces, starts, gap] = await page.evaluate(() => {
       const main = document.querySelector('main');
       main.innerHTML = '<h2>x</h2><figure><blockquote><p><i>x</i></p></blockquote><figcaption><i>x</i></figcaption></figure><p>x</p>';
       const [quote, source] = main.querySelectorAll('i');
       const box = (selector) => main.querySelector(selector).getBoundingClientRect();
       return [
         ['h2', 'blockquote p'].map((selector) => getComputedStyle(main.querySelector(selector)).fontFamily),
-        parseFloat(getComputedStyle(quote).lineHeight) / 4,
         [quote, source].map((element) => element.getBoundingClientRect().left),
         box('figcaption').top - box('blockquote').bottom,
       ];
     });
     assert.equal(faces[1], faces[0]);
-    assert.equal(lines, Math.round(lines), `line height of ${lines * 4}px`);
     assert.ok(Math.abs(starts[0] - starts[1]) <= 1, starts.join(' '));
     assert.equal(Math.round(gap), 8);
   });

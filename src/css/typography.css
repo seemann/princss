@@ -5,8 +5,8 @@
  *
  * More space above than below, so a heading belongs to the text it
  * introduces. No space above when it opens a container. The line height is
- * rounded up to a quarter of `--space`, so headings of every size keep the
- * text below on the same grid.
+ * rounded up to a quarter of `--space`, so headings of every size sit on one
+ * grid.
  */
 h1,
 h2,
@@ -66,17 +66,6 @@ p {
 
 address {
   margin-block-end: var(--space); /* 16px */
-}
-
-/* Rounded up like the headings, so lines of text stay on the same grid. */
-p,
-li,
-dt,
-dd,
-address,
-blockquote,
-figcaption {
-  line-height: round(up, 1em * var(--line-height), calc(var(--space) / 4)); /* 28px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */

@@ -248,11 +248,13 @@ longer change its spacing. `calc(var(--space) / 2)` in the rules does.
 **Trade-off:** The multiples are written out in every rule: a quarter, a
 half, one or two times `--space`.
 
-## Line heights on a grid, two font weights
+## Line heights of headings on a grid, two font weights
 
-**Why:** Line heights of headings and text are rounded up to a quarter of
-`--space` and inline code no longer stretches its line, so text keeps an even
-rhythm. Emphasis uses the weight 600 everywhere; 500 looks like normal text in
+**Why:** Line heights of headings are rounded up to a quarter of `--space` and
+inline code no longer stretches its line, so text keeps an even rhythm. Text
+itself uses the plain factor `--line-height`: rounded (before), it became a fixed
+length, and larger text inside of a paragraph or list inherited it and
+overlapped. Emphasis uses the weight 600 everywhere; 500 looks like normal text in
 fonts without that weight, such as Segoe UI on Windows. `b` and `strong` stay
 bold.
 
