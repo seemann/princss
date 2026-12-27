@@ -125,7 +125,7 @@ describe('demo', { concurrency: true }, () => {
         assert.equal(await outline('button[type="button"]'), false);
       });
 
-      test('a button takes its text and tint from `--color-button`, submit and hover fill it', async (t) => {
+      test('a button takes its text and tint from `--color-button`, submit, hover and pressing fill it', async (t) => {
         const page = await openDemo(t, { colorScheme: 'light' });
         const style = (selector) => page.locator(`#button .demo-example-preview ${selector}`).evaluate((node) => {
           const { backgroundColor, color } = getComputedStyle(node);
@@ -152,10 +152,23 @@ describe('demo', { concurrency: true }, () => {
         await page.hover('#button button[style]');
         assert.deepEqual(await style('button[style]'), { backgroundColor: red, color: onSecondary });
 
-        // Pressed, a button goes back to its normal look.
-        await page.mouse.down();
-        assert.deepEqual(await style('button[style]'), remove);
-        await page.mouse.up();
+        // Pressed, buttons keep the colors of hover and only sink in.
+        for (const selector of ['button[style]', 'button:not([style], :disabled)', '[type="submit"]', '[type="reset"]']) {
+          const button = page.locator(`#button .demo-example-preview ${selector}`).first();
+          const look = () => button.evaluate((node) => {
+            const { backgroundColor, borderColor, boxShadow, color } = getComputedStyle(node);
+            return { colors: [backgroundColor, borderColor, color], sunken: boxShadow.includes('inset') };
+          });
+          await button.hover();
+          const hovered = await look();
+          await page.mouse.down();
+          const pressed = await look();
+          // Released next to the button, so nothing is submitted.
+          await page.mouse.move(0, 0);
+          await page.mouse.up();
+          assert.deepEqual(pressed, { colors: hovered.colors, sunken: true }, selector);
+          assert.equal(hovered.sunken, false, selector);
+        }
 
         // One property on the page changes the whole family.
         await page.addStyleTag({ content: ':root { --color-button: rgb(30, 80, 160); }' });
