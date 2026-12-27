@@ -367,6 +367,19 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.ok(sides.every((side) => side === 13), sides.join(' '));
   });
 
+  test('high contrast mode shows the value of a progress bar and the mark of the browser', async (t) => {
+    const page = await openPage(t, { forcedColors: 'active' });
+    const box = await page.evaluate(() => {
+      document.querySelector('main').innerHTML = '<progress value="0.5"></progress><input type="radio" checked><input type="checkbox" checked>';
+      const { x, y, width, height } = document.querySelector('progress').getBoundingClientRect();
+      return { x, y: y + height / 2, width };
+    });
+    const pixel = async (part) => (await page.screenshot({ clip: { x: Math.round(box.x + box.width * part), y: Math.floor(box.y), width: 1, height: 1 } })).toString('base64');
+    assert.notEqual(await pixel(0.25), await pixel(0.75), 'the bar looks empty');
+    const marks = await page.evaluate(() => (matchMedia('(forced-colors: active)').matches ? [...document.querySelectorAll('main input')].map((input) => getComputedStyle(input, '::before').content) : []));
+    assert.ok(marks.every((content) => /^(none|normal)$/.test(content)), marks.join());
+  });
+
   test('disabled controls lie flat', async (t) => {
     const page = await openPage(t);
     const raised = await page.evaluate(() => {

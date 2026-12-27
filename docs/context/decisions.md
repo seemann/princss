@@ -315,7 +315,8 @@ colors carry meaning.
 **Trade-off:** More CSS, and two copies of the rules for ranges, because
 browsers drop selectors they don't know. A range doesn't fill the side it has
 passed: Chrome and Safari offer no element for it. In high contrast mode the
-browser's own controls come back.
+browser's own controls come back, only progress bars stay drawn, in a system
+color.
 
 ## Red is for links and states, code is ink
 

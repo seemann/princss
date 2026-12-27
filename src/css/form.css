@@ -454,13 +454,25 @@ label:has(> :disabled) {
 }
 
 /* High contrast mode replaces background colors, which draw the marks and
- * bars here. The browser's own controls stay readable. */
+ * bars here. So checkboxes, radios and ranges are the browser's own again. */
 @media (forced-colors: active) {
   [type='checkbox'],
   [type='radio'],
-  [type='range'],
-  progress[value] {
+  [type='range'] {
     appearance: auto;
+  }
+
+  :is([type='checkbox'], [type='radio']):checked::before {
+    content: none;
+  }
+
+  /* Bars stay drawn here, in a system color, which is not replaced. */
+  ::-webkit-progress-value {
+    background-color: highlight;
+  }
+
+  ::-moz-progress-bar {
+    background-color: highlight;
   }
 }
 
