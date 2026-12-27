@@ -124,6 +124,9 @@ unchanged, so the demo promises nothing the package doesn't have.
 The header is the running head of the book: one line, with a clock above the
 fold that turns princss off. As a princss button it looked out of place, and a
 ribbon, a bell and a watch hanging into the book looked stuck on.
+Focus in the header is a stroke of the pen, a longer one than the stroke below
+the chosen color scheme. The white plate of princss didn't fit the line; a
+plain ring, corners, a double stroke and a circle were tried and dropped.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
 watercolor filters are slow and look different in every browser. The script
 that draws them is in the repository.

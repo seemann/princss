@@ -485,6 +485,45 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(missing, []);
       });
 
+      for (const width of [375, 1200]) {
+        test(`a stroke of the pen shows the focus in the header, next to the clock and not on it, ${width}px wide`, async (t) => {
+          const page = await openDemo(t, { viewport: { width, height: 800 } });
+          const strokes = () => page.evaluate(() => {
+            const probe = document.body.appendChild(document.createElement('i'));
+            probe.style.color = 'var(--color-focus)';
+            const focus = getComputedStyle(probe).color;
+            probe.remove();
+            return [...document.querySelectorAll('.demo-header :is(a, button, input:checked)')].filter((element) => element.checkVisibility()).map((element) => {
+              element.focus({ focusVisible: true });
+              const drawn = [element, element.parentElement, ...element.querySelectorAll('span')].filter((node) => {
+                const { backgroundColor, content, display, maskImage, visibility } = getComputedStyle(node, '::after');
+                // On small screens the texts are only there for screen readers.
+                return getComputedStyle(node.parentElement).clipPath === 'none' && content !== 'none' && display !== 'none' && visibility === 'visible' && maskImage !== 'none' && backgroundColor === focus;
+              });
+              return [element.className || element.id, drawn.map((node) => node.className || node.textContent || node.title), parseFloat(getComputedStyle(drawn[0] ?? element, '::after').width)];
+            });
+          });
+          const names = (list) => list.map(([name, drawn]) => [name, drawn.length]);
+          const midnight = ['demo-midnight', width < 768 ? 1 : 2];
+          const expected = [['demo-logo', 1], midnight, ...(width < 768 ? [] : [['demo-header-link', 1]]), ['theme-auto', 1]];
+          const day = await strokes();
+          assert.deepEqual(names(day), expected);
+          // Longer than the 20px of the stroke that marks the choice.
+          assert.ok(day.every(([, , length]) => length >= 30), JSON.stringify(day));
+          await page.locator('.demo-header .demo-midnight').click();
+          assert.deepEqual(names(await strokes()), expected);
+
+          // It is drawn, unless the visitor wants less motion.
+          const animation = () => page.locator('.demo-logo').evaluate((logo) => {
+            logo.focus({ focusVisible: true });
+            return getComputedStyle(logo, '::after').animationName;
+          });
+          assert.equal(await animation(), 'none');
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+          assert.equal(await animation(), 'demo-stroke');
+        });
+      }
+
       test('focus alone does not fill a button', async (t) => {
         const page = await openDemo(t);
         const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
