@@ -520,7 +520,7 @@ describe('demo', { concurrency: true }, () => {
           });
           assert.equal(await animation(), 'none');
           await page.emulateMedia({ reducedMotion: 'no-preference' });
-          assert.equal(await animation(), 'demo-stroke');
+          assert.equal(await animation(), 'demo-stroke, demo-ink');
         });
       }
 

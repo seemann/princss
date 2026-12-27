@@ -225,22 +225,29 @@ body {
   }
 }
 
-/* The pen draws it. */
+/* The pen draws a hairline, then the ink runs into it. */
 @media (prefers-reduced-motion: no-preference) {
   .demo-header a:focus-visible::after,
   .demo-header label:has(> :focus-visible)::after,
   .demo-header .demo-midnight:focus-visible::after,
   .demo-header .demo-midnight:focus-visible .demo-midnight-text > *::after {
-    animation: demo-stroke 0.25s ease-out backwards;
+    animation:
+      demo-stroke 0.22s cubic-bezier(0.5, 0, 0.3, 1) backwards,
+      demo-ink 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
   }
 
   .demo-header .demo-midnight:focus-visible .demo-midnight-text:last-child > *::after {
-    animation-delay: 0.15s;
+    animation-delay: 0.16s;
   }
 }
 
 @keyframes demo-stroke {
   from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes demo-ink {
+  0%, 30% { scale: 1 0.22; }
 }
 
 .demo-midnight {
