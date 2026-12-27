@@ -286,14 +286,20 @@ matching tint without more CSS. The lightness of the tint is fixed
 **Trade-off:** A very light or very dark `--color-button` can still be hard to
 read, the page has to check its own colors.
 
-## Focus looks like a bookplate
+## Focus is one line, the same everywhere
 
-**Why:** The ring used to differ from element to element and filled buttons,
-which looked like hover. Now it is one shape everywhere, with paper between
-the element and the line, and changes nothing inside. A 2px line with a strong
-shadow was too loud, because fields show it on every click.
-**Trade-off:** The strictest level of WCAG (AAA) asks for a line of 2px. The
-color has enough contrast for AA.
+**Why:** It used to look like a bookplate, with a plate of paper behind the
+element. On a dark area of a light page the plate made the light text
+unreadable, because CSS can't ask for the color of the ground. A line of 2px
+with a gap of 2px changes nothing inside of the element, so it works on every
+ground. `--color-focus` is as bright as a middle gray, which is at least 3:1 on
+light and on dark grounds, and also in the wrong color scheme.
+**Rejected:** Paper in the color of the text or half transparent, brackets,
+corners, a ribbon, a double line, a glow, embossing, sealing wax and an element
+that grows as under a magnifier. Growing alone isn't visible enough, and wide
+fields grow out of the page.
+**Trade-off:** On grounds of a middle brightness the page has to set its own
+`--color-focus`.
 
 ## Hovered buttons swap their colors, but not on touch screens
 

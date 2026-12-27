@@ -128,7 +128,7 @@ The other colors follow from these. Override one only if you want it to differ:
 | Property            | Made from                               | Used for                                       |
 | ------------------- | --------------------------------------- | ---------------------------------------------- |
 | `--color-link`      | `--color-primary`                       | Links                                          |
-| `--color-focus`     | `--color-primary`                       | Keyboard focus ring                            |
+| `--color-focus`     | `--color-primary`, as bright as gray    | Keyboard focus ring                            |
 | `--color-button`    | `--color-secondary`                     | Text, border, tint and fill of buttons         |
 | `--color-on-button` | `--color-on-secondary`                  | Text on submit and hovered buttons             |
 | `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |

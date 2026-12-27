@@ -303,13 +303,15 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
         if (document.activeElement !== element) return [];
         const box = element.matches('label > *') ? element.parentElement : element;
         const { borderTopLeftRadius, outlineColor, outlineOffset, outlineStyle, outlineWidth } = getComputedStyle(box);
+        // The border of `details` lies between a summary and its ring.
+        const border = element.matches('summary') ? parseFloat(getComputedStyle(element.parentElement).borderTopWidth) : 0;
         // A table that scrolls and a video have square corners, so their ring has them, too.
-        const radius = element.matches('.table-scroll, video') && borderTopLeftRadius === '0px' ? '6px' : borderTopLeftRadius;
-        return [[element.type || element.localName, [outlineWidth, outlineStyle, outlineColor, outlineOffset, radius].join(' ')]];
+        const radius = element.matches('.table-scroll, video') && borderTopLeftRadius === '0px' ? 6 : parseFloat(borderTopLeftRadius) + border;
+        return [[element.type || element.localName, [outlineWidth, outlineStyle, outlineColor, `${parseFloat(outlineOffset) - border}px`, `${radius}px`].join(' ')]];
       });
     });
     const expected = rings[0][1];
-    assert.match(expected, /^1px solid .* 3px 6px$/);
+    assert.match(expected, /^2px solid .* 2px 6px$/);
     assert.deepEqual(rings.filter(([, ring]) => ring !== expected), []);
   });
 
@@ -406,14 +408,69 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.deepEqual(wrong, []);
   });
 
-  test('focus alone does not fill a button', async (t) => {
+  test('the focus ring is all that changes: ground, text and shadow stay', async (t) => {
     const page = await openPage(t);
-    const [before, after] = await page.locator('#button button:not([style])').first().evaluate((button) => {
-      const { backgroundColor } = getComputedStyle(button);
-      button.focus({ focusVisible: true });
-      return [backgroundColor, getComputedStyle(button).backgroundColor];
-    });
-    assert.equal(after, before);
+    await page.addStyleTag({ content: '* { transition: none !important; }' });
+    const changed = await page.evaluate(() => [...document.querySelectorAll('main *:not(iframe)')].flatMap((element) => {
+      const box = element.matches('label > *') ? element.parentElement : element;
+      const look = () => [box, element].map((node) => {
+        const { backgroundColor, boxShadow, color } = getComputedStyle(node);
+        return [backgroundColor, boxShadow, color].join(' ');
+      }).join();
+      const before = look();
+      element.focus({ focusVisible: true });
+      if (document.activeElement !== element) return [];
+      const after = look();
+      element.blur();
+      return after === before ? [] : [`${element.outerHTML.slice(0, 80)}: ${before} -> ${after}`];
+    }));
+    assert.deepEqual(changed, []);
+  });
+
+  test('the calendar button in a date field has the ring of princss, not the one of the browser', async (t) => {
+    const page = await openPage(t);
+    const field = page.locator('#date');
+    await field.evaluate((input) => { input.style.cssText = '--color-focus: #0F0; background: #00F'; });
+    await field.focus();
+    // Only Chrome lets the keyboard go to the button; there, not the field but something in it has the focus.
+    const inside = () => field.evaluate((input) => input.matches(':focus-within:not(:focus)'));
+    for (let i = 0; i < 4 && !await inside(); i++) await page.keyboard.press('Tab');
+    if (!await inside()) return;
+
+    const { x, y, width, height } = await field.boundingBox();
+    const image = (await page.screenshot({ clip: { x: x + width - 40, y: y + 2, width: 38, height: height - 4 } })).toString('base64');
+    const green = await page.evaluate(async (data) => {
+      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+      context.drawImage(bitmap, 0, 0);
+      const { data: pixels } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+      return pixels.filter((value, i) => i % 4 === 1 && value > 250 && pixels[i - 1] < 5 && pixels[i + 1] < 5).length;
+    }, image);
+    // A ring of 2px around a button of about 20px.
+    assert.ok(green > 100, `${green} pixels`);
+  });
+
+  test('the focus ring is visible on light and dark grounds without a setting (3:1)', async (t) => {
+    for (const colorScheme of ['light', 'dark']) {
+      const page = await openPage(t, { colorScheme });
+      const ratios = await page.evaluate(() => {
+        const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+        const probe = document.body.appendChild(document.createElement('i'));
+        const luminance = (color) => {
+          probe.style.color = color;
+          context.fillStyle = getComputedStyle(probe).color;
+          context.fillRect(0, 0, 1, 1);
+          const [red, green, blue] = [...context.getImageData(0, 0, 1, 1).data].map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        };
+        const ring = luminance('var(--color-focus)');
+        return ['var(--color-bg)', 'var(--color-surface)', '#fff', '#222', '#000'].map((ground) => {
+          const other = luminance(ground);
+          return [ground, (Math.max(ring, other) + 0.05) / (Math.min(ring, other) + 0.05)];
+        });
+      });
+      assert.deepEqual(ratios.filter(([, ratio]) => ratio < 3), [], colorScheme);
+    }
   });
 
   test('buttons, fields and selects have the same height', async (t) => {

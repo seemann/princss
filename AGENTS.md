@@ -118,8 +118,9 @@ The rules in full:
   background.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
-  `:focus-visible`. The ring looks the same on all of them, see
-  `src/css/focus.css`.
+  `:focus-visible`. The ring is one line in `--color-focus` with the same
+  width, gap and corners on all of them, see `src/css/focus.css`. It changes
+  nothing else: no ground, text color or shadow.
 - All buttons are one family: text, border and tint come from
   `--color-button`, submit is filled with it. Buttons and fields must not look
   alike: buttons are tinted and raised, fields plain and pressed in. Dropdowns
