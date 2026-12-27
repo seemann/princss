@@ -859,6 +859,45 @@ describe('demo', { concurrency: true }, () => {
         assert.ok(below, 'on a narrow screen the code follows below');
       });
 
+      test('every example has a title that does not look like the example itself', async () => {
+        const page = await openDemo();
+        const wrong = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].flatMap((example) => {
+          const title = example.querySelector(':scope > h3');
+          if (!title) return example.querySelector('legend') ? [] : [`${example.closest('section').id} has no title`];
+          const { fontStyle, fontWeight } = getComputedStyle(title);
+          return fontStyle === 'italic' && fontWeight === '400' ? [] : [title.textContent];
+        }));
+        assert.deepEqual(wrong, []);
+      });
+
+      test('the demo around the examples uses at most eight font sizes', async () => {
+        const page = await openDemo({ viewport: { width: 1280, height: 900 } });
+        const sizes = await page.evaluate(() => [...new Set([...document.querySelectorAll('body *:not(.demo-example-preview *, .visually-hidden)')]
+          .filter((element) => element.checkVisibility() && [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim()))
+          .map((element) => Math.round(parseFloat(getComputedStyle(element).fontSize) * 10) / 10))].sort((a, b) => a - b));
+        assert.ok(sizes.length <= 8, sizes.join(' '));
+      });
+
+      test('chapters are at least twice as far apart as examples', async () => {
+        for (const width of [375, 768, 1280]) {
+          const page = await openDemo({ viewport: { width, height: 800 } });
+          const [chapter, example] = await page.evaluate(() => [
+            parseFloat(getComputedStyle(document.querySelector('.demo-section')).paddingBlockStart),
+            parseFloat(getComputedStyle(document.querySelector('.demo-example')).marginBlockStart),
+          ]);
+          assert.ok(chapter >= example * 2, `${width}px wide: ${chapter} and ${example}`);
+        }
+      });
+
+      test('names in the text of the demo are never broken, like `--color-button`', async () => {
+        for (const width of [375, 1280]) {
+          const page = await openDemo({ viewport: { width, height: 800 } });
+          const broken = await page.evaluate(() => [...document.querySelectorAll('.demo-section > p code, .demo-section > details > p code')]
+            .filter((code) => code.getClientRects().length > 1).map((code) => code.textContent));
+          assert.deepEqual(broken, [], `${width}px wide`);
+        }
+      });
+
       test('every picture and icon of the demo exists, the contents list every chapter', async () => {
         const page = await openDemo();
         const { broken, chapters, contents } = await page.evaluate(async () => {

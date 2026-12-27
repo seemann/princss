@@ -110,9 +110,12 @@ of paper and ink. The page opens with a book: the title on the left, a real
 form on the right. Below it everything lies open on one page, without boxes
 around the chapters and examples, because frames in frames looked restless.
 Chapters open with a light title in the middle; the text below starts at the
-edge, because centered lines are hard to follow. The code always stands on the
-right, muted, no higher than 18rem and fading out, so the examples come first.
-Swapping the sides from example to example was tried and dropped.
+edge, because centered lines are hard to follow. Titles of examples are light
+and italic, so nobody takes them for a part of the example. Chapters are twice
+as far apart as examples, and the page around the examples gets by with eight
+font sizes. The code always stands on the right, muted, no higher than 18rem
+and fading out, so the examples come first. Swapping the sides from example to
+example was tried and dropped.
 The pictures are ink drawings with watercolor (before: flat vector drawings,
 before that: emojis, which look different on every system). Quotes come from
 the public domain (Grimm, Andersen, Perrault), so names from films stay out.

@@ -279,6 +279,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
         <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Text, border and tint come from <code>--color-button</code>, and buttons with <code>type="submit"</code> are filled with it. Reset buttons use the muted color. Set <code>--color-button</code> on a button to give it its own color. To make a link look like a button, add <code>.button</code>.</p>
         <div class="demo-example">
+          <h3>Kinds of buttons</h3>
           <div class="demo-example-preview">
             <button>Button</button>
             <a class="button" href="#">Link</a>
@@ -296,6 +297,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#mirror"/></svg> Dialog</h2>
         <p>Dialogs and popovers need no class and use the page colors. The buttons below open them without JavaScript.</p>
         <div class="demo-example">
+          <h3>Dialog and popover</h3>
           <div class="demo-example-preview">
             <button command="show-modal" commandfor="invitation">Open the invitation</button>
             <button popovertarget="wish">Make a wish</button>
@@ -540,6 +542,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</h2>
         <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens. Add <code>.text-end</code> to the cells of a column with numbers, so the digits line up.</p>
         <div class="demo-example">
+          <h3>Text and numbers</h3>
           <div class="demo-example-preview">
             <div class="table-scroll" tabindex="0" role="region" aria-labelledby="places-caption">
               <table>
@@ -630,6 +633,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</h2>
         <p>Images, videos, canvas, SVG and iframes never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
         <div class="demo-example">
+          <h3>Images, video and more</h3>
           <div class="demo-example-preview">
             <figure>
               <img src="./cinderella.webp" alt="A glass slipper in front of a clock at five to midnight" width="1600" height="900">
@@ -677,6 +681,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#tower"/></svg> Layout</h2>
         <p><code>.layout</code> centers the page and limits its width. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide, without a media query. For your own media queries, use the same breakpoints as princss: <code>(width &gt;= 48rem)</code> and <code>(width &gt;= 64rem)</code>.</p>
         <div class="demo-example">
+          <h3>Grid</h3>
           <div class="demo-example-preview">
             <div class="grid">
               <figure>
@@ -715,19 +720,26 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#key"/></svg> Utilities</h2>
         <p>A few helper classes for alignment, overflow and accessibility.</p>
         <div class="demo-example">
+          <h3>Text alignment</h3>
           <div class="demo-example-preview">
-            <h3>Text alignment</h3>
-
             <p class="text-start"><code>.text-start</code></p>
             <p class="text-center"><code>.text-center</code></p>
             <p class="text-end"><code>.text-end</code></p>
+          </div>
+          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+        </div>
 
-            <h3>Truncate</h3>
-
+        <div class="demo-example">
+          <h3>Truncate</h3>
+          <div class="demo-example-preview">
             <p class="truncate"><code>.truncate</code> The prince searched every house in the kingdom for the girl whose foot fit the glass slipper, and he did not rest until he had found her.</p>
+          </div>
+          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+        </div>
 
-            <h3>Visually hidden</h3>
-
+        <div class="demo-example">
+          <h3>Visually hidden</h3>
+          <div class="demo-example-preview">
             <p>
               <button>
                 <span aria-hidden="true">×</span><span class="visually-hidden">Close the book</span>
@@ -759,7 +771,7 @@
         const indent = Math.min(...lines.filter((line) => line.trim().startsWith('<')).map((line) => line.search(/\S/)));
         code.firstElementChild.textContent = lines.map((line) => (line.search(/\S/) >= indent ? line.slice(indent) : line)).join('\n');
 
-        const heading = example.querySelector(':scope > h3, legend') ?? example.closest('section').querySelector('h2');
+        const heading = example.querySelector(':scope > h3, legend');
         code.ariaLabel = `HTML for ${heading.textContent.trim()}`;
         // Longer code fades out at the bottom.
         code.classList.toggle('demo-example-code-long', code.scrollHeight > code.clientHeight + 1);
