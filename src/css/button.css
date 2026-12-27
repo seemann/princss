@@ -19,6 +19,8 @@ button,
 [type='submit'],
 ::file-selector-button,
 .button {
+  align-content: center;
+
   /* The lightness is fixed, so any color that is readable on the page gets a
    * tint it is readable on. The shift in hue keeps brown from turning pink in
    * light and olive in dark mode. */
@@ -48,35 +50,25 @@ button,
   font-size: var(--font-size-interface);
   font-weight: 600;
   line-height: var(--line-height);
+
+  /* Makes up for the room `text-box` cuts off. It doesn't come from the padding,
+   * because browsers don't cut the text in a flex container or in Safari's
+   * inputs. */
+  min-block-size: calc(1lh + var(--space)); /* 40px */
   outline: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
   outline-offset: -4px;
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: var(--space); /* 16px */
   text-align: center;
+
+  /* Fonts leave more room above the letters than below, on Windows about 2px,
+   * so the text sits too low. This centers the capital letters. */
+  text-box: trim-both cap alphabetic;
   text-decoration: none;
 
   /* Browsers keep submit and reset inputs on one line, so long ones would
    * stick out of the page. */
   white-space: normal;
-}
-
-/**
- * Fonts leave more room above the letters than below, on Windows about 2px, so
- * the text sits too low. Cut that room off and center the capital letters.
- * The minimum height makes up for it. It doesn't come from the padding, because
- * browsers don't cut the text in a flex container or in Safari's inputs.
- */
-@supports (text-box: trim-both cap alphabetic) {
-  button,
-  [type='button'],
-  [type='reset'],
-  [type='submit'],
-  ::file-selector-button,
-  .button {
-    align-content: center;
-    min-block-size: calc(1lh + var(--space)); /* 40px */
-    text-box: trim-both cap alphabetic;
-  }
 }
 
 /**
@@ -90,6 +82,25 @@ button,
 .button {
   margin-block: calc(var(--space) / 4); /* 4px */
   margin-inline-end: calc(var(--space) / 4); /* 4px */
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  /* Pressed, it sinks into the paper and keeps the colors of hover. */
+  &:active:not(:disabled) {
+    background-image: none;
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+  }
+
+  /* In light mode the colors of hover are dark, so the shadow has to be stronger. */
+  @media (hover: hover) {
+    &:hover:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent),
+        inset 0 2px 5px light-dark(color-mix(in srgb, var(--color-shadow) 80%, transparent), transparent);
+    }
+  }
 }
 
 ::file-selector-button {
@@ -106,31 +117,6 @@ button,
     background-color: var(--color-button);
     border-color: var(--color-button);
     color: var(--color-on-button);
-  }
-}
-
-/* Pressed, it sinks into the paper and keeps the colors of hover. */
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):active:not(:disabled) {
-  background-image: none;
-  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
-}
-
-/* In light mode the colors of hover are dark, so the shadow has to be stronger. */
-@media (hover: hover) {
-  :is(button, [type='button'], [type='reset'], [type='submit'], .button):hover:active:not(:disabled) {
-    box-shadow:
-      inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent),
-      inset 0 2px 5px light-dark(color-mix(in srgb, var(--color-shadow) 80%, transparent), transparent);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  button,
-  [type='button'],
-  [type='reset'],
-  [type='submit'],
-  .button {
-    transition: background-color 0.15s, color 0.15s;
   }
 }
 

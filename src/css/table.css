@@ -28,8 +28,7 @@ th {
 th,
 td {
   border-block-end: 1px solid var(--color-line);
-  padding-block: calc(var(--space) / 2); /* 8px */
-  padding-inline: calc(var(--space) / 2); /* 8px */
+  padding: calc(var(--space) / 2); /* 8px */
   text-align: start;
 }
 
