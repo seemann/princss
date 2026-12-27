@@ -23,9 +23,12 @@
   /* Everything below follows the base colors of the page. A part of the page
    * with its own base colors has to set them again. */
   --color-link: var(--color-primary);
-  --color-focus: var(--color-primary);
   --color-button: var(--color-secondary);
   --color-on-button: var(--color-on-secondary);
+
+  /* As bright as a middle gray, so the ring is visible on light and on dark
+   * grounds, whatever color scheme the page has. */
+  --color-focus: oklch(from var(--color-primary) 60% c h);
 
   /* Mixed from paper and ink: the ground of fields and dialogs, the
    * border of fields, thin lines, and text that steps back. */

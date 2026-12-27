@@ -102,6 +102,10 @@ The rules in full:
   in `--font-heading`, what you use (buttons, fields, labels) and the tables
   themselves in `--font-interface` at `--font-size-interface`. Rules use these, never `--font-serif` or
   `--font-sans`, which only name the two fonts.
+- Elements inside of a text, except links, set both text and background color or
+  neither, so they stay readable on every ground.
+- Line heights are factors without a unit, never lengths, so they grow with the
+  font size of the text inside.
 - Use logical properties (`margin-block`, `padding-inline`, `inset-inline`)
   so right-to-left works.
 - Colors use `light-dark()`. Text colors must reach WCAG AA (4.5:1) in light
@@ -114,8 +118,9 @@ The rules in full:
   background.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
-  `:focus-visible`. The ring looks the same on all of them, see
-  `src/css/focus.css`.
+  `:focus-visible`. The ring is one line in `--color-focus` with the same
+  width, gap and corners on all of them, see `src/css/focus.css`. It changes
+  nothing else: no ground, text color or shadow.
 - All buttons are one family: text, border and tint come from
   `--color-button`, submit is filled with it. Buttons and fields must not look
   alike: buttons are tinted and raised, fields plain and pressed in. Dropdowns

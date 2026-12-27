@@ -182,14 +182,12 @@ body {
   position: absolute;
 }
 
-/* Focus in the header: a longer stroke of the same pen. The plate of princss
- * would lie on the line. Its outline is only transparent, because high contrast
- * mode shows it. The midnight button has a stroke below
+/* Focus in the header: a longer stroke of the same pen instead of the ring of
+ * princss. The outline is only transparent, because high contrast mode shows
+ * it. The midnight button has a stroke below
  * each text, so the clock keeps its room. */
 .demo-header :is(a, button):focus-visible,
 .demo-header label:has(> :focus-visible) {
-  background-color: transparent;
-  box-shadow: none;
   outline-color: transparent;
   position: relative;
   text-decoration: none;
@@ -279,6 +277,7 @@ body {
 .demo-header .demo-midnight {
   background: none;
   border: 0;
+  box-shadow: none;
   color: var(--color-text);
   display: grid;
   font-family: var(--font-heading);
@@ -294,7 +293,6 @@ body {
 }
 
 .demo-header .demo-midnight:not(:focus-visible) {
-  box-shadow: none;
   outline: 0;
 }
 
@@ -541,10 +539,6 @@ body {
 .demo-actions pre {
   font-size: clamp(0.8125rem, 3.4vw, var(--font-size-interface));
   padding-block: calc(var(--space) / 2 - 1px);
-}
-
-.demo-actions .button {
-  --color-button: var(--color-secondary);
 }
 
 .demo-book-example {
