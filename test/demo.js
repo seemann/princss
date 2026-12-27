@@ -549,6 +549,18 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(gradients, []);
       });
 
+      test('the midnight clocks look the same by day and by night, also under the pointer', async () => {
+        const page = await openDemo();
+        const colors = () => page.locator('.demo-midnight .demo-icon').evaluateAll((clocks) => clocks.map((clock) => [getComputedStyle(clock).color, getComputedStyle(clock).getPropertyValue('--icon-paper')].join()));
+        await page.emulateMedia({ colorScheme: 'light' });
+        const byDay = await colors();
+        assert.equal(new Set(byDay).size, 1);
+        await page.emulateMedia({ colorScheme: 'dark' });
+        assert.deepEqual(await colors(), byDay);
+        await page.locator('.demo-book-note .demo-midnight').hover();
+        assert.deepEqual(await colors(), byDay);
+      });
+
       test('at midnight no drawing of princss is left in the examples', async () => {
         const page = await openDemo();
         // Both buttons have the same clock.
