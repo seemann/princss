@@ -863,11 +863,19 @@ describe('demo', { concurrency: true }, () => {
         const page = await openDemo();
         const wrong = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].flatMap((example) => {
           const title = example.querySelector(':scope > h3');
-          if (!title) return example.querySelector('legend') ? [] : [`${example.closest('section').id} has no title`];
+          if (!title) return [`${example.closest('section').id} has no title`];
           const { fontStyle, fontWeight } = getComputedStyle(title);
           return fontStyle === 'italic' && fontWeight === '400' ? [] : [title.textContent];
         }));
         assert.deepEqual(wrong, []);
+      });
+
+      // axe doesn't check this.
+      test('radios that belong together are in a group with a name', async () => {
+        const page = await openDemo();
+        const nameless = await page.evaluate(() => [...document.querySelectorAll('[type="radio"]')]
+          .filter((radio) => !radio.closest('fieldset')?.querySelector(':scope > legend')?.textContent.trim()).map((radio) => radio.id));
+        assert.deepEqual(nameless, []);
       });
 
       test('the demo around the examples uses at most eight font sizes', async () => {
