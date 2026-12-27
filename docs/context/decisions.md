@@ -258,6 +258,15 @@ doesn't stretch its line, so text keeps an even rhythm. Emphasis uses the
 weight 600 everywhere; 500 looks like normal text in fonts without that weight,
 such as Segoe UI on Windows. `b` and `strong` stay bold.
 
+## Headings are not bold
+
+**Why:** In a printed book size and space set a heading apart, not weight. So
+h1 to h6 and `legend` have the weight of the text (400), and a bold word in
+them stands out. Small titles that have no size of their own (`summary`,
+`caption`, `dt`, `th`, `label`) stay at 600.
+**Trade-off:** h6 is as large as text, so only the space around it shows that it
+is a heading.
+
 ## Controls lie on the paper, the page stays flat
 
 **Why:** What you can use should stand out a little from what you read.

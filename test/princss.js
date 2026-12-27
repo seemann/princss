@@ -223,6 +223,16 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.deepEqual(weights, ['400', '600']);
   });
 
+  test('headings and `legend` have the weight of the text, bold words in them stand out', async (t) => {
+    const page = await openPage(t);
+    const weights = await page.evaluate(() => ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'legend'].map((name) => {
+      const heading = document.querySelector('main').appendChild(document.createElement(name));
+      heading.innerHTML = 'x <b>x</b>';
+      return [heading, heading.firstElementChild].map((element) => getComputedStyle(element).fontWeight).join(' ');
+    }));
+    assert.deepEqual(weights, Array(7).fill('400 700'));
+  });
+
   test('buttons in a `menu` are as far apart as `--space` / 2', async (t) => {
     const page = await openPage(t);
     const gap = await page.evaluate(() => {
