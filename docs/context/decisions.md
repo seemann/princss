@@ -248,13 +248,15 @@ longer change its spacing. `calc(var(--space) / 2)` in the rules does.
 **Trade-off:** The multiples are written out in every rule: a quarter, a
 half, one or two times `--space`.
 
-## Line heights on a grid, two font weights
+## Line heights are factors, two font weights
 
-**Why:** Line heights of headings and text are rounded up to a quarter of
-`--space` and inline code no longer stretches its line, so text keeps an even
-rhythm. Emphasis uses the weight 600 everywhere; 500 looks like normal text in
-fonts without that weight, such as Segoe UI on Windows. `b` and `strong` stay
-bold.
+**Why:** princss reacts to changed properties and font sizes, so line heights
+are factors without a unit. Rounded to a quarter of `--space` (before), they
+became fixed lengths: larger text inside of a paragraph or list inherited them
+and overlapped, and with `--space: 0px` text had no height at all. Inline code
+doesn't stretch its line, so text keeps an even rhythm. Emphasis uses the
+weight 600 everywhere; 500 looks like normal text in fonts without that weight,
+such as Segoe UI on Windows. `b` and `strong` stay bold.
 
 ## Controls lie on the paper, the page stays flat
 
@@ -284,14 +286,20 @@ matching tint without more CSS. The lightness of the tint is fixed
 **Trade-off:** A very light or very dark `--color-button` can still be hard to
 read, the page has to check its own colors.
 
-## Focus looks like a bookplate
+## Focus is one line, the same everywhere
 
-**Why:** The ring used to differ from element to element and filled buttons,
-which looked like hover. Now it is one shape everywhere, with paper between
-the element and the line, and changes nothing inside. A 2px line with a strong
-shadow was too loud, because fields show it on every click.
-**Trade-off:** The strictest level of WCAG (AAA) asks for a line of 2px. The
-color has enough contrast for AA.
+**Why:** It used to look like a bookplate, with a plate of paper behind the
+element. On a dark area of a light page the plate made the light text
+unreadable, because CSS can't ask for the color of the ground. A line of 2px
+with a gap of 2px changes nothing inside of the element, so it works on every
+ground. `--color-focus` is as bright as a middle gray, which is at least 3:1 on
+light and on dark grounds, and also in the wrong color scheme.
+**Rejected:** Paper in the color of the text or half transparent, brackets,
+corners, a ribbon, a double line, a glow, embossing, sealing wax and an element
+that grows as under a magnifier. Growing alone isn't visible enough, and wide
+fields grow out of the page.
+**Trade-off:** On grounds of a middle brightness the page has to set its own
+`--color-focus`.
 
 ## Hovered buttons swap their colors, but not on touch screens
 
@@ -313,13 +321,22 @@ colors carry meaning.
 **Trade-off:** More CSS, and two copies of the rules for ranges, because
 browsers drop selectors they don't know. A range doesn't fill the side it has
 passed: Chrome and Safari offer no element for it. In high contrast mode the
-browser's own controls come back.
+browser's own controls come back, only progress bars stay drawn, in a system
+color.
 
 ## Red is for links and states, code is ink
 
 **Why:** Code used to be set in the primary color and looked like a link.
 Now code, keys and highlighted text keep the text color; the primary color
 marks what you can click and what is active.
+
+## Elements inside of a text set both colors or neither
+
+**Why:** `small` was muted and `mark` inherited its text color on a ground of its
+own. On a filled button or a dark part of the page both were hard to read. An
+exception for buttons was tried and dropped: it left dark parts as they were. Now
+`small` is only smaller, and `mark` brings its text color like `code`. Links keep
+their own color, because it shows what you can click.
 
 ## Quotes are indented, without a line
 

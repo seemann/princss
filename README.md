@@ -128,25 +128,32 @@ The other colors follow from these. Override one only if you want it to differ:
 | Property            | Made from                               | Used for                                       |
 | ------------------- | --------------------------------------- | ---------------------------------------------- |
 | `--color-link`      | `--color-primary`                       | Links                                          |
-| `--color-focus`     | `--color-primary`                       | Keyboard focus ring                            |
+| `--color-focus`     | `--color-primary`, as bright as gray    | Keyboard focus ring                            |
 | `--color-button`    | `--color-secondary`                     | Text, border, tint and fill of buttons         |
 | `--color-on-button` | `--color-on-secondary`                  | Text on submit and hovered buttons             |
 | `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |
 | `--color-border`    | text and background                     | Borders of fields                              |
 | `--color-line`      | text and background                     | Lines of tables, `hr`, details, dialogs        |
 | `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |
-| `--color-muted`     | text and background                     | `small`, captions, placeholders, reset buttons |
+| `--color-muted`     | text and background                     | Captions, placeholders, reset buttons          |
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes. If you
 change the primary or secondary color, check that the text on it is still
 readable, and set `--color-on-primary` or `--color-on-secondary` if not.
 
+If your own background is dark in both modes, also set `color-scheme: dark`
+(see below). Otherwise princss mixes light fields for it, and your light text
+isn't readable on them.
+
 If only a part of the page gets its own base colors, set the colors that
 follow from them there too.
 
+The focus ring is visible on light and dark backgrounds. On one of middle
+brightness, like a strong red or brown, set `--color-focus` yourself.
+
 princss has no warning color. To make a button stand out, for example to
-delete something, set `--color-button` in your own CSS. The tint, hover, focus
-and the pressed state follow:
+delete something, set `--color-button` in your own CSS. The tint, hover and
+the pressed state follow:
 
 ```css
 .delete {

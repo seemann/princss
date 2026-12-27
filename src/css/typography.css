@@ -4,9 +4,7 @@
  * Headlines
  *
  * More space above than below, so a heading belongs to the text it
- * introduces. No space above when it opens a container. The line height is
- * rounded up to a quarter of `--space`, so headings of every size keep the
- * text below on the same grid.
+ * introduces. No space above when it opens a container.
  */
 h1,
 h2,
@@ -16,7 +14,7 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 48px for h1 */
+  line-height: 1.15;
   margin-block: calc(var(--space) * 2) calc(var(--space) / 2); /* 32px 8px */
   text-wrap: balance;
 }
@@ -66,17 +64,6 @@ p {
 
 address {
   margin-block-end: var(--space); /* 16px */
-}
-
-/* Rounded up like the headings, so lines of text stay on the same grid. */
-p,
-li,
-dt,
-dd,
-address,
-blockquote,
-figcaption {
-  line-height: round(up, 1em * var(--line-height), calc(var(--space) / 4)); /* 28px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */
@@ -130,16 +117,16 @@ strong {
 }
 
 small {
-  color: var(--color-muted);
   font-size: 0.875em; /* 16px */
   line-height: 1; /* keeps the height of the line around it */
 }
 
-/* Like a highlighter on paper: the text keeps its color. */
+/* Like a highlighter on paper, with the color of the page text. The ground is
+ * light also where the text around it is, like on a filled button. */
 mark {
   background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));
   border-radius: calc(var(--radius) / 2); /* 3px */
-  color: inherit;
+  color: var(--color-text);
   padding-inline: 0.15em;
 }
 
@@ -256,6 +243,7 @@ details {
   background-color: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
+  color: var(--color-text);
   margin-block-end: var(--space); /* 16px */
 }
 
@@ -276,7 +264,7 @@ summary {
   display: block; /* without the triangle of the browser */
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 24px, like headings */
+  line-height: calc(var(--line-height) / 1.125); /* 24px, like the fields */
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: calc(var(--space) * 0.75) calc(var(--space) * 1.5 + 0.75em); /* 12px, 37.5px with the plus */
   position: relative;

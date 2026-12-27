@@ -76,6 +76,11 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
       assert.deepEqual(names(day), expected);
       // Longer than the 20px of the stroke that marks the choice.
       assert.ok(day.every(([, , length]) => length >= 30), JSON.stringify(day));
+      // The clock is a button without the look of one, also with the focus.
+      assert.equal(await page.locator('.demo-header .demo-midnight').evaluate((button) => {
+        button.focus({ focusVisible: true });
+        return getComputedStyle(button).boxShadow;
+      }), 'none');
       await page.locator('.demo-header .demo-midnight').click();
       assert.deepEqual(names(await strokes()), expected);
 
