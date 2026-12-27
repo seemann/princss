@@ -324,6 +324,14 @@ color.
 Now code, keys and highlighted text keep the text color; the primary color
 marks what you can click and what is active.
 
+## Elements inside of a text set both colors or neither
+
+**Why:** `small` was muted and `mark` inherited its text color on a ground of its
+own. On a filled button or a dark part of the page both were hard to read. An
+exception for buttons was tried and dropped: it left dark parts as they were. Now
+`small` is only smaller, and `mark` brings its text color like `code`. Links keep
+their own color, because it shows what you can click.
+
 ## Quotes are indented, without a line
 
 **Why:** A line at the side is a habit of the web. Books indent long quotes

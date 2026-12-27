@@ -390,12 +390,18 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.equal(raised, 0);
   });
 
-  test('`small` in a button has the color of the button', async (t) => {
+  test('elements inside of a text set both text and background color or neither', async (t) => {
     const page = await openPage(t);
     const wrong = await page.evaluate(() => {
       const main = document.querySelector('main');
-      main.innerHTML = '<button>x <small>x</small></button><button type="submit">x <small>x</small></button><button type="reset">x <small>x</small></button><a class="button" href="#">x <small>x</small></a>';
-      return [...main.querySelectorAll('small')].filter((small) => getComputedStyle(small).color !== getComputedStyle(small.parentElement).color).map((small) => small.parentElement.outerHTML);
+      main.innerHTML = '<button type="submit"></button><p style="background: rgb(0, 0, 0); color: rgb(255, 255, 255)"></p>';
+      return [...main.children].flatMap((parent) => ['abbr', 'b', 'cite', 'code', 'del', 'em', 'ins', 'kbd', 'mark', 'q', 's', 'samp', 'small', 'strong', 'sub', 'sup', 'time', 'u'].filter((name) => {
+        const element = parent.appendChild(document.createElement(name));
+        const { backgroundColor, color } = getComputedStyle(element);
+        const ownText = color !== getComputedStyle(parent).color;
+        const ownBackground = backgroundColor !== 'rgba(0, 0, 0, 0)';
+        return ownText !== ownBackground;
+      }).map((name) => `${name} in ${parent.localName}`));
     });
     assert.deepEqual(wrong, []);
   });

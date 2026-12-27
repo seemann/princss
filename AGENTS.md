@@ -102,6 +102,8 @@ The rules in full:
   in `--font-heading`, what you use (buttons, fields, labels) and the tables
   themselves in `--font-interface` at `--font-size-interface`. Rules use these, never `--font-serif` or
   `--font-sans`, which only name the two fonts.
+- Elements inside of a text, except links, set both text and background color or
+  neither, so they stay readable on every ground.
 - Line heights are factors without a unit, never lengths, so they grow with the
   font size of the text inside.
 - Use logical properties (`margin-block`, `padding-inline`, `inset-inline`)

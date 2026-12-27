@@ -135,7 +135,7 @@ The other colors follow from these. Override one only if you want it to differ:
 | `--color-border`    | text and background                     | Borders of fields                              |
 | `--color-line`      | text and background                     | Lines of tables, `hr`, details, dialogs        |
 | `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |
-| `--color-muted`     | text and background                     | `small`, captions, placeholders, reset buttons |
+| `--color-muted`     | text and background                     | Captions, placeholders, reset buttons          |
 
 All text colors meet WCAG AA contrast (at least 4.5:1) in both modes. If you
 change the primary or secondary color, check that the text on it is still

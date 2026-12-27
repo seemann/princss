@@ -117,21 +117,16 @@ strong {
 }
 
 small {
-  color: var(--color-muted);
   font-size: 0.875em; /* 16px */
   line-height: 1; /* keeps the height of the line around it */
 }
 
-/* The muted color is too weak on a filled button. */
-:is(button, .button) small {
-  color: inherit;
-}
-
-/* Like a highlighter on paper: the text keeps its color. */
+/* Like a highlighter on paper, with the color of the page text. The ground is
+ * light also where the text around it is, like on a filled button. */
 mark {
   background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));
   border-radius: calc(var(--radius) / 2); /* 3px */
-  color: inherit;
+  color: var(--color-text);
   padding-inline: 0.15em;
 }
 
