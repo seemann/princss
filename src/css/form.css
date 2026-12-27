@@ -17,6 +17,18 @@ textarea,
   margin: 0;
 }
 
+/* Everything around a control is set in the font of the controls. */
+input,
+label,
+meter,
+progress,
+select,
+textarea {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  line-height: var(--line-height);
+}
+
 /**
  * Remove the native styling of search inputs in Safari and Chrome.
  */
@@ -172,9 +184,7 @@ textarea {
   box-shadow: inset 0 2px 4px color-mix(in srgb, var(--color-shadow) 20%, transparent);
   color: var(--color-text);
   display: block;
-  font-size: var(--font-size);
   inline-size: 100%;
-  line-height: var(--line-height);
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: calc(var(--space) * 0.75); /* 12px */
 }
@@ -337,7 +347,7 @@ textarea {
         block-size: min(0.55em, anchor-size(block, 0px)); /* nothing without a visible select */
         clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
         content: '';
-        font-size: var(--font-size);
+        font-size: var(--font-size-ui);
         inline-size: 0.75em;
         inset-block: anchor(start, 0) anchor(end, 0);
         inset-inline-end: calc(anchor(self-end, 0px) + var(--space) * 0.75 + 1px); /* 13px */

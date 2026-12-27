@@ -34,7 +34,7 @@ h1 {
 }
 
 h2 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 28px, 33px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 29px, 34px */
 }
 
 /* Large type looks more widely set than small type. */
@@ -44,19 +44,19 @@ h2 {
 }
 
 h3 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 24px, 28px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 26px, 29px */
 }
 
 h4 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* 21px, 23px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* 23px, 25px */
 }
 
 h5 {
-  font-size: calc(var(--font-size) * var(--scale)); /* 18px, 19px */
+  font-size: calc(var(--font-size) * var(--scale)); /* 20px, 21px */
 }
 
 h6 {
-  font-size: var(--font-size); /* 16px */
+  font-size: var(--font-size); /* 18px */
 }
 
 /* Paragraph */
@@ -66,6 +66,17 @@ p {
 
 address {
   margin-block-end: var(--space); /* 16px */
+}
+
+/* Rounded up like the headings, so lines of text stay on the same grid. */
+p,
+li,
+dt,
+dd,
+address,
+blockquote,
+figcaption {
+  line-height: round(up, 1em * var(--line-height), calc(var(--space) / 4)); /* 28px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */
@@ -101,8 +112,6 @@ q {
 /* Indented on both sides and in the book face, like in a printed book. */
 blockquote {
   font-family: var(--font-heading);
-  font-size: 1.125em; /* 18px */
-  line-height: round(up, 1.5em, calc(var(--space) / 4)); /* 28px */
   margin: 0;
   margin-block-end: var(--space); /* 16px */
   padding-inline: calc(var(--space) * 2); /* 32px */
@@ -122,7 +131,8 @@ strong {
 
 small {
   color: var(--color-muted);
-  font-size: 0.875em; /* 14px */
+  font-size: 0.875em; /* 16px */
+  line-height: 1; /* keeps the height of the line around it */
 }
 
 /* Like a highlighter on paper: the text keeps its color. */
@@ -197,10 +207,15 @@ kbd {
 code,
 kbd {
   border-radius: calc(var(--radius) / 2); /* 3px */
-  font-size: 0.9em;
+  font-size: 0.85em;
   line-height: 1;
   padding-block: 0.125em;
   padding-inline: 0.25em;
+}
+
+samp {
+  font-size: 0.85em;
+  line-height: 1;
 }
 
 /* When inline code wraps, each line gets its own padding and corners.
@@ -216,6 +231,8 @@ code {
 pre {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
+  font-size: var(--font-size-ui);
+  line-height: var(--line-height);
   margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
   padding: var(--space);
@@ -258,7 +275,6 @@ summary {
   cursor: pointer;
   display: block; /* without the triangle of the browser */
   font-family: var(--font-heading);
-  font-size: 1.125em; /* 18px */
   font-weight: 600;
   line-height: round(up, 1.15em, calc(var(--space) / 4)); /* 24px, like headings */
   padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */

@@ -46,21 +46,25 @@
    * whole page flat. */
   --color-shadow: light-dark(var(--color-text), #000);
 
-  --font-body: system-ui, sans-serif;
+  /* What you read is set in a book face that is already on the device: macOS
+   * and iOS, Windows, Linux, Android. */
+  --font-body: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, 'Noto Serif', serif;
+  --font-heading: var(--font-body);
 
-  /* A book face that is already on the device: macOS and iOS, Windows,
-   * Linux, Android. */
-  --font-heading: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, 'Noto Serif', serif;
+  /* What you use: buttons, fields, labels and tables. */
+  --font-ui: system-ui, sans-serif;
 
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* Body text size. Headings are multiples of it. */
-  --font-size: 1rem; /* 16px */
+  /* Text size. Headings are multiples of it. Book faces look smaller than
+   * the system font, so controls and tables are set a bit smaller. */
+  --font-size: 1.125rem; /* 18px */
+  --font-size-ui: calc(var(--font-size) / 1.125); /* 16px */
   --line-height: 1.5;
 
   /* Ratio between heading levels, a bit larger from the medium breakpoint
-   * up (Minor Third). */
-  --scale: 1.15;
+   * up. */
+  --scale: 1.125;
 
   /* Spacing unit. Space between blocks and inside fields and buttons is
    * a multiple of it (/ 4, / 2, * 1, * 2). Space that belongs to the text, like
@@ -68,8 +72,9 @@
    * grows with the font size. */
   --space: 1rem; /* 16px */
 
-  /* Maximum line length of text, about 65 characters. */
-  --measure: 65ch;
+  /* Maximum line length of text, about 65 characters. Not in `ch`: that is the
+   * width of a zero, and most letters are narrower. */
+  --measure: 30em;
 
   /* Maximum content width of `.layout`. */
   --layout-max: 70rem; /* 1120px */
@@ -85,6 +90,6 @@
 
 @media (width >= 48rem) { /* medium, 768px */
   :root {
-    --scale: 1.2;
+    --scale: 1.175;
   }
 }

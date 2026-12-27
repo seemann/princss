@@ -109,20 +109,21 @@ deploy steps. `deploy.yml` runs only on pushes to `master`.
 of paper and ink. The page opens with a book: the title on the left, a real
 form on the right. Below it everything lies open on one page, without boxes
 around the chapters and examples, because frames in frames looked restless.
-The code always stands on the right, muted, no higher than 18rem and fading
-out, so the examples come first. Swapping the sides from example to example was
-tried and dropped.
+Chapters open with a light title in the middle; the text below starts at the
+edge, because centered lines are hard to follow. The code always stands on the
+right, muted, no higher than 18rem and fading out, so the examples come first.
+Swapping the sides from example to example was tried and dropped.
 The pictures are ink drawings with watercolor (before: flat vector drawings,
-before that: emojis, which look different on every system). Quotes come from the
-public domain (Grimm, Andersen, Perrault), so names from films stay out. Only
-the frame of the page follows the drawings; the examples show princss unchanged,
-so the demo promises nothing the package doesn't have.
+before that: emojis, which look different on every system). Quotes come from
+the public domain (Grimm, Andersen, Perrault), so names from films stay out.
+Only the frame of the page follows the drawings; the examples show princss
+unchanged, so the demo promises nothing the package doesn't have.
 The header is the running head of the book: one line, with a clock above the
 fold that turns princss off. As a princss button it looked out of place, and a
 ribbon, a bell and a watch hanging into the book looked stuck on.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
-watercolor filters are slow and look different in every browser. The script that
-draws them is in the repository.
+watercolor filters are slow and look different in every browser. The script
+that draws them is in the repository.
 
 ## axe checks the demo in CI
 
@@ -199,12 +200,25 @@ base colors looks right without changing more.
 use the secondary color, so the primary color stands out where it marks
 something.
 
-## Headings in a book face from the device
+## Text in a book face, controls in the system font
 
-**Why:** A serif for headings gives the page its book look, without loading a
-font. `--font-heading` lists faces of the same kind that are already on macOS,
-iOS, Windows, Linux and Android, so headings look related, not identical.
-**Trade-off:** Setting only `--font-body` no longer changes the headings.
+**Why:** A book is recognized by its text, so with a serif only in the
+headings (before) the page still looked like an app. Now everything you read
+is set in `--font-body`, a book face from the device, without loading a font.
+The list names faces of the same kind on macOS, iOS, Windows, Linux and
+Android, so pages look related, not identical. What you use (buttons, fields,
+labels) and tables stay in the system font, `--font-ui`: it is easier to read
+when small and looks at home on every device. Book faces look smaller, so text
+is 18px and controls are 16px. The ratios between headings became a bit
+smaller in return, so headings kept about their size.
+**Trade-off:** Setting only `--font-body` no longer changes buttons and
+fields. Small apps with little text get the book face, too, until they set it.
+
+## The line length is in `em`, not in `ch`
+
+**Why:** `65ch` was meant to be about 65 characters, but `ch` is the width of
+a zero and most letters are narrower: with a system font it became more than
+80. `30em` is about 65 characters in a serif and in a sans.
 
 ## Spacing is computed from `--space` where it is used
 
@@ -216,10 +230,11 @@ half, one or two times `--space`.
 
 ## Line heights on a grid, two font weights
 
-**Why:** Line heights of headings are rounded up to a quarter of `--space`
-and inline code no longer stretches its line, so text keeps an even rhythm.
-Emphasis uses the weight 600 everywhere; 500 looks like normal text in fonts
-without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
+**Why:** Line heights of headings and text are rounded up to a quarter of
+`--space` and inline code no longer stretches its line, so text keeps an even
+rhythm. Emphasis uses the weight 600 everywhere; 500 looks like normal text in
+fonts without that weight, such as Segoe UI on Windows. `b` and `strong` stay
+bold.
 
 ## Controls lie on the paper, the page stays flat
 

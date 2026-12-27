@@ -44,7 +44,8 @@ button,
   color: var(--color-button);
   cursor: pointer;
   display: inline-block;
-  font-size: var(--font-size);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
   font-weight: 600;
   line-height: var(--line-height);
   outline: 1px solid color-mix(in srgb, currentcolor 14%, transparent);

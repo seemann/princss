@@ -178,20 +178,22 @@ inherits the text color of the page:
 
 ## Other custom properties
 
-| Property          | Default         | Used for                            |
-| ----------------- | --------------- | ----------------------------------- |
-| `--font-body`     | `system-ui`     | Body text                           |
-| `--font-heading`  | book serifs     | Headings, `legend` and quotes       |
-| `--font-mono`     | monospace fonts | `code`, `kbd`, `pre`, `samp`        |
-| `--font-size`     | `1rem`          | Body text, headings scale with it   |
-| `--line-height`   | `1.5`           | Line height of text and controls    |
-| `--scale`         | `1.15` / `1.2`  | Ratio between heading levels        |
-| `--space`         | `1rem`          | Margins, paddings and gaps          |
-| `--measure`       | `65ch`          | Maximum line length of text         |
-| `--layout-max`    | `70rem`         | Maximum width of `.layout`          |
-| `--radius`        | `0.375rem`      | Corners, half of it on small things |
-| `--radius-button` | `--radius`      | Corners of buttons                  |
-| `--grid-min`      | `15rem`         | Minimum column width of `.grid`     |
+| Property          | Default           | Used for                                |
+| ----------------- | ----------------- | --------------------------------------- |
+| `--font-body`     | book serifs       | Text                                    |
+| `--font-heading`  | `--font-body`     | Headings, `legend` and quotes           |
+| `--font-ui`       | `system-ui`       | Buttons, fields, labels and tables      |
+| `--font-mono`     | monospace fonts   | `code`, `kbd`, `pre`, `samp`            |
+| `--font-size`     | `1.125rem`        | Text, headings scale with it            |
+| `--font-size-ui`  | `1rem`            | Controls and tables, from `--font-size` |
+| `--line-height`   | `1.5`             | Line height of text and controls        |
+| `--scale`         | `1.125` / `1.175` | Ratio between heading levels            |
+| `--space`         | `1rem`            | Margins, paddings and gaps              |
+| `--measure`       | `30em`            | Maximum line length of text             |
+| `--layout-max`    | `70rem`           | Maximum width of `.layout`              |
+| `--radius`        | `0.375rem`        | Corners, half of it on small things     |
+| `--radius-button` | `--radius`        | Corners of buttons                      |
+| `--grid-min`      | `15rem`           | Minimum column width of `.grid`         |
 
 All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
 page to make only that part tighter or looser:

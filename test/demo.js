@@ -207,7 +207,7 @@ describe('demo', { concurrency: true }, () => {
           await page.addStyleTag({ content: `:root { --space: ${space}; }` });
           const off = await page.evaluate(() => {
             const step = parseFloat(getComputedStyle(document.documentElement).fontSize) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--space')) / 4;
-            const headings = [...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend)')]
+            const headings = [...document.querySelectorAll('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, p, li, dt, dd, figcaption, address, blockquote)')]
               .map((element) => [element.localName, parseFloat(getComputedStyle(element).lineHeight) / step])
               .filter(([, lines]) => Math.abs(lines - Math.round(lines)) > 0.02);
             const p = document.querySelector('.demo-example-preview').appendChild(document.createElement('p'));
@@ -275,14 +275,84 @@ describe('demo', { concurrency: true }, () => {
         assert.deepEqual(same, []);
       });
 
-      test('headings and quotes use `--font-heading`, everything else `--font-body`', async () => {
+      test('headings and quotes use `--font-heading`, text `--font-body`, controls and tables `--font-ui`', async () => {
         const page = await openDemo();
         const fonts = await page.evaluate(() => {
-          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont';
+          document.documentElement.style.cssText = '--font-heading: HeadingFont; --font-body: BodyFont; --font-ui: UiFont';
           const read = (selector) => [...new Set([...document.querySelectorAll(selector)].map((element) => getComputedStyle(element).fontFamily))];
-          return [read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'), read('.demo-example-preview :is(p:not(blockquote *), label, button, input, td, th, dt)')];
+          return [
+            read('.demo-example-preview :is(h1, h2, h3, h4, h5, h6, legend, blockquote, summary)'),
+            read('.demo-example-preview :is(p:not(blockquote *), li, dt, dd, address, figcaption)'),
+            read('.demo-example-preview :is(label, button, .button, input, select, textarea, progress, meter, caption, td, th)'),
+          ];
         });
-        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont']]);
+        assert.deepEqual(fonts, [['HeadingFont'], ['BodyFont'], ['UiFont']]);
+      });
+
+      test('headings follow `--font-body` until they get a font of their own', async () => {
+        const page = await openDemo();
+        await page.addStyleTag({ content: ':root { --font-body: BodyFont; }' });
+        assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.demo-example-preview h2')).fontFamily), 'BodyFont');
+      });
+
+      test('text is larger than controls, no heading is smaller than text', async () => {
+        const page = await openDemo();
+        const [text, control, ...headings] = await page.evaluate(() => {
+          const preview = document.querySelector('.demo-example-preview');
+          preview.innerHTML = '<p>x</p><button>x</button><h6>x</h6><h5>x</h5><h4>x</h4><h3>x</h3><h2>x</h2><h1>x</h1>';
+          return [...preview.children].map((element) => parseFloat(getComputedStyle(element).fontSize));
+        });
+        assert.deepEqual([text, control], [18, 16]);
+        assert.ok(headings.every((size, index) => size >= (headings[index - 1] ?? text)), headings.join(' '));
+      });
+
+      test('a line of text has 45 to 80 characters, with a serif and a sans', async () => {
+        const page = await openDemo({ viewport: { width: 1280, height: 900 } });
+        const lengths = await page.evaluate(() => {
+          const main = document.querySelector('main');
+          return ['var(--font-body)', 'system-ui, sans-serif'].map((font) => {
+            const p = main.appendChild(document.createElement('p'));
+            p.style.fontFamily = font;
+            p.textContent = 'The king requests the pleasure of your company at the royal ball. '.repeat(20);
+            const { height } = p.getBoundingClientRect();
+            const length = p.textContent.length / Math.round(height / parseFloat(getComputedStyle(p).lineHeight));
+            p.remove();
+            return length;
+          });
+        });
+        assert.ok(lengths.every((length) => length >= 45 && length <= 80), lengths.join(' '));
+      });
+
+      test('chapters have a light title in the middle and text that starts at the edge, in lines of at most 80 characters', async () => {
+        const page = await openDemo({ viewport: { width: 1280, height: 900 } });
+        const { titles, texts } = await page.evaluate(() => {
+          const longest = (element) => {
+            const range = document.createRange();
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const lines = [];
+            let middle = -Infinity;
+            while (walker.nextNode()) {
+              for (let index = 0; index < walker.currentNode.length; index++) {
+                range.setStart(walker.currentNode, index);
+                range.setEnd(walker.currentNode, index + 1);
+                const box = range.getClientRects()[0];
+                if (!box) continue;
+                // Code sits a little higher or lower than the text of its line.
+                if (Math.abs((box.top + box.bottom) / 2 - middle) > 10) lines.push(0);
+                middle = (box.top + box.bottom) / 2;
+                lines[lines.length - 1]++;
+              }
+            }
+            return Math.max(...lines);
+          };
+          return {
+            titles: [...document.querySelectorAll('.demo-section > h2')].map((title) => getComputedStyle(title)).map(({ fontWeight, textAlign }) => `${fontWeight} ${textAlign}`),
+            texts: [...document.querySelectorAll('.demo-section > p, .demo-section > details > p')].map((text) => ({ start: text.textContent.slice(0, 30), align: getComputedStyle(text).textAlign, longest: longest(text) })),
+          };
+        });
+        assert.deepEqual([...new Set(titles)], ['400 center']);
+        assert.ok(texts.length > 10);
+        assert.deepEqual(texts.filter(({ align, longest }) => align !== 'start' || longest > 80), []);
       });
 
       test('the keyboard shows the same focus ring on everything', async () => {
@@ -310,8 +380,9 @@ describe('demo', { concurrency: true }, () => {
           const face = new FontFace('Low', ['Liberation Sans', 'DejaVu Sans', 'Inter', 'Arial'].map((name) => `local('${name}')`).join(), { ascentOverride: '108%', descentOverride: '25%' });
           document.fonts.add(await face.load());
           const preview = document.querySelector('.demo-example-preview');
-          preview.style.setProperty('--font-body', 'Low');
+          preview.style.setProperty('--font-ui', 'Low');
           preview.style.fontFamily = 'Low';
+          preview.style.fontSize = 'var(--font-size-ui)';
           preview.innerHTML = '<button>H<i></i></button><a class="button" href="#">H<i></i></a><i id="cap" style="block-size: 1cap"></i>';
           preview.querySelectorAll('i').forEach((strut) => { strut.style.display = 'inline-block'; });
           const cap = preview.querySelector('#cap').getBoundingClientRect().height;
