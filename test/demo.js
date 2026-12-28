@@ -157,7 +157,7 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
       }
       // The pointer is still over the button.
       assert.equal(await page.locator('.demo-header .demo-clock-minute').evaluate((hand) => getComputedStyle(hand).rotate), '0deg');
-      // The clock hangs over the fold of the book.
+      // The clock stands above the fold of the book.
       if (width >= 768) assert.ok(Math.abs((rest[1][0] + rest[1][2]) / 2 - await page.evaluate(() => document.documentElement.clientWidth / 2)) <= 1, `clock ${rest[1]}`);
     });
   }

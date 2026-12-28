@@ -6,7 +6,7 @@ const subs=d=>d.replace(/\s+/g,' ').split(/(?=M)/).filter(x=>x.trim());
 const pts=(d,step)=>{const e=el(d),L=e.getTotalLength(),n=Math.max(2,Math.ceil(L/step)),a=[];for(let i=0;i<=n;i++){const q=e.getPointAtLength(L*i/n);a.push([q.x,q.y])}e.remove();return a};
 const f1=n=>+n.toFixed(1);
 const poly=a=>'M'+a.map(([x,y])=>f1(x)+' '+f1(y)).join('L')+'Z';
-// U: size of the drawing relative to the 800 grid
+// k: size of the drawing relative to the 800 grid
 class Pic{
  constructor(k=1){this.k=k;this.w=[];this.i=[];this.under=[]}
  // a pen stroke: a ribbon that gets thinner and thicker and wobbles a little

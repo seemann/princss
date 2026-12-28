@@ -118,8 +118,9 @@ small {
   line-height: 1; /* keeps the height of the line around it */
 }
 
-/* Like a highlighter on paper, with the color of the page text. The ground is
- * light also where the text around it is, like on a filled button. */
+/* Like a highlighter on paper, with the color of the page text. It sets both
+ * colors, so it stays readable where the text around it is light, like on a
+ * filled button. */
 mark {
   background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));
   border-radius: calc(var(--radius) / 2); /* 3px */
@@ -219,7 +220,7 @@ pre {
   line-height: var(--line-height);
   margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
-  padding: var(--space);
+  padding: var(--space); /* 16px */
 }
 
 /* Code blocks are usually written as `<pre><code>`: the `pre` draws the box. */

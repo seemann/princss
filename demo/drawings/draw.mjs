@@ -53,14 +53,17 @@ for (let i = 0; i < fps * 7; i++) {
 const video = spawnSync('ffmpeg', ['-y', '-framerate', `${fps}`, '-i', `${frames}/%03d.png`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', '-movflags', '+faststart', publicFile('midnight.mp4')]);
 if (video.status !== 0) throw new Error(`ffmpeg: ${video.error ?? video.stderr}`);
 
-// Favicon and touch icon: the crown with fewer details and stronger lines.
-const crown = (ink) => `<path d="M7 41L3 13l12 10 9-17 9 17 12-10-4 28z" fill="#DDA440" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="31" r="4" fill="#B02A3F"/>`;
-await show(180, 180, `<svg viewBox="-12 -12 72 72" style="background: #FDF1F0">${crown('#33272A')}</svg>`);
+// Favicon and touch icon: the crown of the header, cut closer to fill the tab.
+const crown = drawings['icons.svg'].match(/<symbol id="crown"[^>]*>(.*?)<\/symbol>/s)[1];
+// The colors of .demo-icon in demo.css.
+const light = 'color: #2D2423; --icon-gold: #DDA23A; --icon-red: #B02A3F';
+const dark = 'color: #EFE1E0; --icon-gold: #C98F33; --icon-red: #C2405A';
+await show(180, 180, `<svg viewBox="-8 -9 64 64" style="background: #FDF1F0; ${light}">${crown}</svg>`);
 await page.screenshot({ path: publicFile('apple-touch-icon.png') });
-await writeFile(publicFile('favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+await writeFile(publicFile('favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 1 44 44">
   <!-- Drawn by demo/drawings/draw.mjs. The ink gets light on dark browser tabs. -->
-  <style>path { color: #33272A } @media (prefers-color-scheme: dark) { path { color: #EFE1E0 } }</style>
-  ${crown('currentcolor')}
+  <style>svg { ${light} } @media (prefers-color-scheme: dark) { svg { ${dark} } }</style>
+  ${crown}
 </svg>
 `);
 
@@ -68,7 +71,7 @@ await writeFile(publicFile('favicon.svg'), `<svg xmlns="http://www.w3.org/2000/s
 await show(1200, 630, `<style>
   body { align-items: center; background: #FDF1F0; box-sizing: border-box; color: #2D2423; display: flex; gap: 48px; height: 630px; padding: 0 72px }
   img { width: 500px }
-  h1 { font: 600 132px/1 'Palatino Linotype', 'URW Palladio L', P052, serif; letter-spacing: -0.02em; margin: 0 0 20px }
+  h1 { font: 400 132px/1 'Palatino Linotype', 'URW Palladio L', P052, serif; letter-spacing: -0.02em; margin: 0 0 20px }
   p { font: italic 36px/1.35 'Palatino Linotype', 'URW Palladio L', P052, serif; margin: 0 0 36px }
   code { background: #F1DFDC; border-radius: 8px; font: 25px 'Liberation Mono', monospace; padding: 14px 20px }
 </style><img src="data:image/webp;base64,${pictures['castle.svg']}"><div><h1>princss</h1><p>A small and simple CSS starting point so you can feel like a princess.</p><code>npm install @seemann/princss</code></div>`);

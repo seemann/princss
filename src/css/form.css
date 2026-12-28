@@ -37,7 +37,7 @@ textarea {
 }
 
 form {
-  margin-block-end: var(--space);
+  margin-block-end: var(--space); /* 16px */
 }
 
 /**

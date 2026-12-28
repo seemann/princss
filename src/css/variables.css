@@ -45,8 +45,8 @@
   --color-line: color-mix(in srgb, var(--color-text) 18%, var(--color-bg));
   --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
 
-  /* Buttons, fields and dialogs cast small shadows. `transparent` makes the
-   * whole page flat. */
+  /* The shadows of buttons, fields and dialogs, and the light on buttons.
+   * `transparent` takes them away. */
   --color-shadow: light-dark(var(--color-text), #000);
 
   /* The two fonts, both already on the device: a book face (macOS and iOS,
@@ -73,7 +73,7 @@
   --scale: 1.125;
 
   /* Spacing unit. Space between blocks and inside fields and buttons is
-   * a multiple of it (/ 4, / 2, * 1, * 2). Space that belongs to the text, like
+   * a multiple of it, like / 2 or * 2. Space that belongs to the text, like
    * the padding of `code` or the offset of `sup`, uses `em` instead, so it
    * grows with the font size. */
   --space: 1rem; /* 16px */
