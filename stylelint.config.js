@@ -15,6 +15,8 @@ export default {
     'at-rule-disallowed-list': ['custom-media'],
     // Every query uses the same two breakpoints.
     'media-feature-name-value-allowed-list': { width: ['48rem', '64rem'] },
+    // Shadows have a name for their purpose.
+    'declaration-property-value-disallowed-list': { 'box-shadow': [/--color-shadow/] },
     // Logical properties also fit right-to-left pages.
     'property-disallowed-list': [
       /^(margin|padding|border|inset)-(top|right|bottom|left)/,

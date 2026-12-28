@@ -279,6 +279,17 @@ inside, fields a shadow inwards. On dark paper a shadow is hardly visible, so
 there the light and the gradient do most of the work. Everything else is flat paper. `--color-shadow:
 transparent` takes shadows and gradients away.
 
+## Four shadows, named after their purpose
+
+**Why:** The shadow color was mixed in nine strengths (3 to 80%), and nobody
+could tell which one belonged to what. Now each purpose has one property: raised,
+sunken, pressed and floating, with 25 or 50% of `--color-shadow`. The gradients
+of buttons and dropdowns are no shadows and keep their own values. A pressed
+button has one shadow for light and dark buttons, so it is also easier to see on
+touch screens, where the colors of hover are missing.
+**Trade-off:** The properties are computed on `:root`. A part of the page with its
+own `--color-shadow` has to set them again, like `--color-button`.
+
 ## Buttons are tinted, fields are plain
 
 **Why:** Buttons and fields had the same ground, border, line and height. Next
