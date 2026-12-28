@@ -649,7 +649,7 @@ main {
 
 /* Names like `--color-button` stay in one piece. princss can't do that: it
  * doesn't know if a name is longer than the line. */
-.demo-section > :is(p, details) code {
+.demo-section > :is(p, details) code:not(pre > code) {
   white-space: nowrap;
 }
 
