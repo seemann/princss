@@ -17,11 +17,13 @@ need no class.
 Link the file in the `head` of your page, no install needed:
 
 ```html
+<!-- princss guide: https://cdn.jsdelivr.net/npm/@seemann/princss@2/README.md -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css">
 ```
 
-`@2` gets the latest 2.x version. For the readable, commented file, use
-`princss.css` instead. Both files are also on
+The comment tells people and AI agents who work on the page where to read how
+princss works. `@2` gets the latest 2.x version. For the readable, commented
+file, use `princss.css` instead. Both files are also on
 [unpkg](https://unpkg.com/@seemann/princss@2/dist/princss.min.css).
 
 ### With npm
@@ -141,9 +143,10 @@ demo page:
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
-  and textareas share one look and fill the available width. Put checkboxes
-  and radios inside their label, so both line up. If the text has a link or
-  bold words in it, wrap the whole text in a `span`.
+  and textareas share one look and fill the available width. Put each label and
+  its field in a `p`, so there is space between them. Put checkboxes and radios
+  inside their label, so both line up. If the text has a link or bold words in
+  it, wrap the whole text in a `span`.
 - [Table](https://princss.manuelseemann.de/#table): Tables fill the
   available width. Wrap wide ones in `.table-scroll`, so they scroll sideways
   on small screens. Add `.text-end` to the cells of a column with numbers, so

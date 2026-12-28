@@ -161,8 +161,9 @@
         <details name="install" open>
           <summary>From a CDN</summary>
           <p>Link the file in the <code>head</code> of your page, no install needed:</p>
-          <pre tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css"&gt;</code></pre>
-          <p><code>@2</code> gets the latest 2.x version.</p>
+          <pre tabindex="0"><code>&lt;!-- princss guide: https://cdn.jsdelivr.net/npm/@seemann/princss@2/README.md --&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css"&gt;</code></pre>
+          <p>The comment tells people and AI agents who work on the page where to read how princss works. <code>@2</code> gets the latest 2.x version.</p>
         </details>
         <details name="install">
           <summary>With npm</summary>
@@ -367,7 +368,7 @@
 
       <section id="form" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#letter"/></svg> Form</h2>
-        <p>Text fields, selects and textareas share one look and fill the available width. Put checkboxes and radios inside their label, so both line up. If the text has a link or bold words in it, wrap the whole text in a <code>span</code>.</p>
+        <p>Text fields, selects and textareas share one look and fill the available width. Put each label and its field in a <code>p</code>, so there is space between them. Put checkboxes and radios inside their label, so both line up. If the text has a link or bold words in it, wrap the whole text in a <code>span</code>.</p>
         <div class="demo-example" id="example-inputs">
           <h3>Inputs</h3>
           <div class="demo-example-preview">

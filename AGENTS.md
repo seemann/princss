@@ -204,8 +204,9 @@ The rules in full:
 2. Bump `version` in `package.json` and `package-lock.json` in a pull
    request (semver: changes that existing pages have to adapt to are major,
    new elements or properties are minor, fixes are patch).
-3. For a new major version, also change it in the CDN links in `README.md` and
-   `index.html` and rewrite "Upgrade from" in `README.md`.
+3. For a new major version, also change it in the CDN links in `README.md`,
+   `index.html` and the banner of `src/index.css`, and rewrite "Upgrade from"
+   in `README.md`.
 4. After the merge, ask the maintainer to run `npm publish` and push the tag
    `v<version>`. The tag triggers `.github/workflows/release.yml`.
 
