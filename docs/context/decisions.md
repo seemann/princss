@@ -107,15 +107,17 @@ deploy steps. `deploy.yml` runs only on pushes to `master`.
 
 **Why:** The texts already played with fairy tales, and the new look is made
 of paper and ink. The page opens with a book: the title on the left, a real
-form on the right. Below it everything lies open on one page, without boxes
-around the chapters and examples, because frames in frames looked restless.
-Chapters open with a light title in the middle; the text below starts at the
+form on the right. Below it the demo reads like the pages of that book, without
+boxes around the chapters and examples, because frames in frames looked
+restless. Everything stands in one column as wide as a line of text. Before,
+text, examples and code started at three different edges, which looked uneven.
+The contents list the chapters and their parts with page numbers. Every example
+is a page. Chapters open with a light title in the middle; the text below starts at the
 edge, because centered lines are hard to follow. Titles of examples are light
-and italic, so nobody takes them for a part of the example. Chapters are twice
-as far apart as examples, and the page around the examples gets by with eight
-font sizes. The code always stands on the right, muted, no higher than 18rem
-and fading out, so the examples come first. Swapping the sides from example to
-example was tried and dropped.
+and italic, so nobody takes them for a part of the example. The HTML opens below
+its example on demand, so the examples come first.
+Tried and dropped: the code on the right or on alternating sides, a spread of an
+open book for every chapter, and contents that stay in the margin.
 The pictures are ink drawings with watercolor (before: flat vector drawings,
 before that: emojis, which look different on every system). Quotes come from
 the public domain (Grimm, Andersen, Perrault), so names from films stay out.
@@ -130,7 +132,9 @@ plain ring, corners, a double stroke and a circle were tried and dropped. It
 starts as a hairline the ink runs into; only uncovering it looked dull.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
 watercolor filters are slow and look different in every browser. The script
-that draws them is in the repository.
+that draws them is in the repository. The page numbers in the contents are
+written by hand, because CSS can't look them up; a test compares them with the
+examples.
 
 ## axe checks the demo in CI
 

@@ -156,7 +156,8 @@ The rules in full:
    import it in `src/index.css` with `layer(princss)`.
 2. Show the element in its section of `index.html`, inside a
    `.demo-example-preview`. Its code block is filled from that HTML by the
-   script in `index.html`, so don't write the code twice. Demo-only styles
+   script in `index.html`, so don't write the code twice. Every example is a
+   page: update the page numbers and parts in the contents. Demo-only styles
    go in `demo/demo.css`, never in `src/`. Add it to `test/elements.html`, too.
 3. Update the matching item under "Elements" in `README.md`; it uses the same
    sentences as the demo section intro.

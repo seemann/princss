@@ -520,42 +520,90 @@ body {
   padding-block-start: 1.5rem;
 }
 
-/* Page: contents and chapters */
-.demo-nav ol {
-  columns: 3 14rem;
+/* Page: contents and chapters, set in one column like the text of a book. It is
+ * as wide as a line of text, so text, examples and code end at one edge. */
+.demo-nav,
+main {
+  margin-inline: auto;
+  max-inline-size: calc(var(--font-size) * 30); /* --measure */
+}
+
+.demo-nav {
+  padding-block-start: clamp(4rem, 9vw, 6.5rem);
+}
+
+/* Titles of chapters, and of the contents. */
+.demo-nav > h2,
+.demo-section > h2 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  margin-block-end: 1.5rem;
+  max-inline-size: none;
+  text-align: center;
+}
+
+.demo-nav > ol {
   counter-reset: chapter;
   font-family: var(--font-heading);
-  gap: 3rem;
   list-style: none;
-  margin: 3.5rem auto 0;
-  max-inline-size: 56rem;
+  margin: 2.5rem 0 0;
   padding: 0;
 }
 
+.demo-nav > ol > li {
+  counter-increment: chapter;
+  margin-block-end: 1rem;
+  max-inline-size: none;
+  padding-inline-start: 3.25rem;
+  position: relative;
+}
+
+.demo-nav > ol > li::before {
+  color: var(--color-primary);
+  content: counter(chapter, upper-roman);
+  font-size: calc(var(--font-size) * var(--scale));
+  inset-inline-start: 0;
+  position: absolute;
+}
+
 .demo-nav a {
-  align-items: baseline;
-  color: var(--color-text);
-  display: flex;
-  gap: 0.5rem;
-  padding-block: 0.25rem;
+  color: inherit;
   text-decoration: none;
 }
 
-/* Dots lead to the number of the chapter. */
-.demo-nav a::before {
+/* Dots lead to the page of the chapter. */
+.demo-nav > ol > li > a {
+  align-items: baseline;
+  display: flex;
+  font-size: calc(var(--font-size) * var(--scale));
+  gap: 0.625rem;
+}
+
+.demo-nav > ol > li > a::before {
   border-block-end: 2px dotted var(--color-line);
   content: '';
   flex: 1;
   order: 1;
 }
 
-.demo-nav a::after {
-  color: var(--color-primary);
-  content: counter(chapter, upper-roman);
-  counter-increment: chapter;
-  min-inline-size: 1.75em;
+.demo-nav > ol > li > a > span {
   order: 2;
-  text-align: end;
+}
+
+/* The parts of a chapter follow each other in one line. */
+.demo-nav ul {
+  color: var(--color-muted);
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-nav ul > li {
+  display: inline;
+}
+
+/* After the part, so no line starts with a dot. */
+.demo-nav ul > li:not(:last-child)::after {
+  content: '\a0·';
 }
 
 @media (hover: hover) {
@@ -564,13 +612,39 @@ body {
   }
 }
 
+/* On small screens all chapters fit on one screen, without their parts. The
+ * space is part of the links, so they are easy to hit. */
+@media (width < 48rem) {
+  .demo-nav {
+    padding-block-start: 2.5rem;
+  }
+
+  .demo-nav > ol {
+    margin-block-start: 0;
+  }
+
+  .demo-nav > ol > li {
+    margin-block-end: 0;
+  }
+
+  .demo-nav > ol > li::before,
+  .demo-nav > ol > li > a {
+    font-size: var(--font-size);
+    padding-block: 0.25rem;
+  }
+
+  .demo-nav ul {
+    display: none;
+  }
+}
+
 /* Chapters open like in a book: number, drawing and title in the middle. */
 main {
-  counter-reset: chapter;
+  counter-reset: chapter page;
 }
 
 .demo-section {
-  padding-block-start: clamp(7rem, 16vw, 12rem); /* twice the space between examples */
+  padding-block-start: clamp(6rem, 13vw, 10rem); /* much more than between examples */
 }
 
 /* Names like `--color-button` stay in one piece. princss can't do that: it
@@ -584,9 +658,6 @@ main {
   counter-increment: chapter;
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.25rem, 5vw, 3rem);
-  margin-block-end: 1rem;
-  text-align: center;
 }
 
 .demo-section > h2 .demo-icon {
@@ -602,29 +673,13 @@ main {
   margin-block-end: 0.75rem;
 }
 
-/* The title stands in the middle, the text starts at the edge of a column as
- * wide as a line of text. */
-.demo-section > h2 + p {
-  margin: 0 auto;
-}
-
-#start > :not(h2, h2 + p) {
-  margin-inline: auto;
-  max-inline-size: calc(var(--font-size) * 30); /* --measure */
-}
-
-#start > h2 + p + p {
-  margin-block-start: 1rem;
-}
-
 #start > h3 {
   margin-block-start: 3rem;
 }
 
-/* Example: live preview, next to it its HTML. Without frames, the space
- * keeps them apart. */
+/* Example: live preview, below it its HTML. */
 .demo-example {
-  margin-block-start: clamp(3.5rem, 8vw, 6rem);
+  margin-block-start: 3.5rem;
 }
 
 /* Italic, so it doesn't look like a part of the example. */
@@ -637,26 +692,48 @@ main {
   margin-block-end: 0;
 }
 
-/* The code steps back: no ground, muted, and it fades out where it goes on.
- * The script marks code that is longer than the block. */
-.demo-example-code {
-  --fade-below: 0rem;
+/* Every example is a page, a chapter without examples is one, too. */
+.demo-example::after,
+.demo-section:not(:has(.demo-example))::after {
+  color: var(--color-muted);
+  content: '– ' counter(page) ' –' / '';
+  counter-increment: page;
+  display: block;
+  font-family: var(--font-heading);
+  margin-block-start: 2.5rem;
+  text-align: center;
+}
 
+/* The HTML steps back until it is opened: a line of text instead of a sheet
+ * of paper, so it doesn't look like a part of the example. */
+.demo-example-code {
   background: none;
   border: 0;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  margin: 1.5rem 0 0;
-  mask: linear-gradient(to left, transparent, #000 8rem) intersect, linear-gradient(to top, transparent, #000 var(--fade-below));
-  max-block-size: 18rem;
-  overflow: auto;
-  padding: 0 8rem var(--fade-below) 0;
-  scrollbar-color: transparent transparent;
-  scrollbar-width: thin;
+  margin-block: 1rem 0;
 
-  &:is(:hover, :focus-visible) {
-    mask: none;
-    scrollbar-color: var(--color-border) transparent;
+  > summary {
+    color: var(--color-muted);
+    font-style: italic;
+    font-weight: 400;
+    inline-size: fit-content;
+    padding-inline: 1.25em 0;
+  }
+
+  > summary::after {
+    block-size: 0.625em;
+    inline-size: 0.625em;
+    inset-inline: 0 auto;
+  }
+
+  &[open]::details-content {
+    padding: 0.25rem 0 0;
+  }
+
+  > pre {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    max-block-size: 26rem;
+    overflow: auto;
   }
 
   code {
@@ -664,41 +741,17 @@ main {
   }
 }
 
-.demo-example-code-long {
-  --fade-below: 9rem;
-}
-
-/* Both centered, the code doesn't grow with the example. */
-@media (width >= 64rem) {
-  .demo-example {
-    align-items: center;
-    column-gap: 4rem;
-    display: grid;
-    grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
-
-    > h3,
-    > .demo-example-preview {
-      grid-column: 1;
-      grid-row: 2;
-    }
-
-    > h3 + .demo-example-preview {
-      grid-row: 3;
-    }
-
-    > .demo-example-code {
-      grid-column: 2;
-      grid-row: 1 / -1;
-      margin: 0;
-    }
+@media (hover: hover) {
+  .demo-example-code > summary:hover {
+    color: var(--color-primary);
   }
 }
 
 /* Color swatches */
 .demo-swatches {
-  --grid-min: 9rem;
+  --grid-min: 11rem;
 
-  margin-block-start: 3rem;
+  margin-block-start: 2.5rem;
 }
 
 .demo-swatch {
