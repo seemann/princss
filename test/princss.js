@@ -190,14 +190,15 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     }
   });
 
-  test('the last element in a fieldset or table cell adds no space of its own', async (t) => {
+  test('the last element in a box or table cell adds no space of its own', async (t) => {
     const page = await openPage(t);
     const rest = await page.evaluate(() => {
       const main = document.querySelector('main');
-      main.innerHTML = '<fieldset><p>x</p></fieldset><table><tr><td><p>x</p></td></tr></table>';
+      const boxes = ['blockquote', 'details', 'dialog', 'fieldset', 'div popover'].map((box) => `<${box}><p>x</p></${box.split(' ')[0]}>`);
+      main.innerHTML = `${boxes.join('')}<table><tr><td><p>x</p></td></tr></table>`;
       return [...main.querySelectorAll('p')].map((p) => getComputedStyle(p).marginBlockEnd);
     });
-    assert.deepEqual(rest, ['0px', '0px']);
+    assert.deepEqual(rest, Array(6).fill('0px'));
   });
 
   test('a button in a table cell has the same space above and below', async (t) => {

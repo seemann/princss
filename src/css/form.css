@@ -54,11 +54,6 @@ fieldset {
   padding: 0;
 }
 
-/* The fieldset brings the space below, its last element would double it. */
-fieldset > :last-child {
-  margin-block-end: 0;
-}
-
 /* Legend */
 legend {
   font-family: var(--font-heading);
