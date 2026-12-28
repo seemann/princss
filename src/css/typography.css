@@ -101,10 +101,6 @@ blockquote {
   padding-inline: calc(var(--space) * 2); /* 32px */
 }
 
-blockquote > :last-child {
-  margin-block-end: 0;
-}
-
 /* Inline */
 
 /* Browsers use `bolder`, which turns bold text in a label into black (900). */
@@ -294,10 +290,6 @@ details[open] > summary::after {
 /* Only while open: the padding would show below a closed summary. */
 details[open]::details-content {
   padding: 0 calc(var(--space) * 0.75) calc(var(--space) * 0.75); /* 12px */
-}
-
-details > :last-child {
-  margin-block-end: 0;
 }
 
 /* High contrast mode replaces background colors, except system colors. */
