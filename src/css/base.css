@@ -3,7 +3,8 @@
 /**
  * The root font size stays untouched, which keeps the user's browser setting.
  * So 1rem = 16px by default and grows when the user picks a larger font.
- * `accent-color` colors checkboxes, radios, ranges and progress bars.
+ * `accent-color` colors what the browser still draws itself, like a progress
+ * bar without a value.
  */
 html {
   accent-color: var(--color-primary);
@@ -46,38 +47,39 @@ body {
   display: none !important;
 }
 
-/* Focus
- *
- * Show a clear focus ring for keyboard users only.
- */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 /* Anchors */
 a {
   color: var(--color-link);
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 0.2em;
 }
 
-a:focus-visible,
-a:hover {
-  text-decoration: none;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentcolor;
+  }
 }
 
 /* Dialog and popover
  *
  * Browsers draw them in the system colors (`Canvas`, `CanvasText`), which
- * don't match the page. Use the page colors and the field look instead,
- * with the same space inside as around blocks.
+ * don't match the page. Here they are the top sheet of a stack of paper. The
+ * sheets have the same size and lie straight below each other: moved to the
+ * side as well, the gap would be wider at the round corner than at the edges.
+ * Without shadows (`--color-shadow: transparent`) the stack stays.
  */
 dialog,
 [popover] {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius);
+  box-shadow:
+    0 3px 0 -1px var(--color-bg), 0 3px 0 0 var(--color-line),
+    0 6px 0 -1px var(--color-bg), 0 6px 0 0 var(--color-line),
+    0 9px 0 -1px var(--color-bg), 0 9px 0 0 var(--color-line),
+    0 22px 36px color-mix(in srgb, var(--color-shadow) 45%, transparent);
   color: var(--color-text);
-  padding: var(--space); /* 16px */
+  padding: calc(var(--space) * 1.5); /* 24px */
 }
 
 /* Browsers hide them with a plain `display: none` while closed, which the
@@ -91,10 +93,10 @@ dialog:not([open]) {
   margin-block-end: 0;
 }
 
-/* A modal dialog fades the page behind it into the page color. Popovers
- * keep the page usable, so their backdrop stays transparent. */
+/* A modal dialog dims the page behind it. Popovers keep the page usable, so
+ * their backdrop stays transparent. */
 dialog::backdrop {
-  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  background-color: light-dark(color-mix(in srgb, var(--color-text) 45%, transparent), rgb(0 0 0 / 50%));
 }
 
 /* Horizontal rule
@@ -103,6 +105,6 @@ dialog::backdrop {
  */
 hr {
   border: 0;
-  border-block-start: 1px solid var(--color-text);
-  margin-block: 0 var(--space); /* 16px */
+  border-block-start: 1px solid var(--color-line);
+  margin-block: calc(var(--space) * 2); /* 32px */
 }

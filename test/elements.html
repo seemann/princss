@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Every element, class and input type princss styles, for princss.js. The page
+     has no styles of its own. A test tells when something is missing. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elements</title>
+  </head>
+  <body>
+    <main class="layout">
+      <h1>Heading 1</h1>
+      <h2>Heading 2</h2>
+      <h3>Heading 3</h3>
+      <h4>Heading 4</h4>
+      <h5>Heading 5</h5>
+      <h6>Heading 6</h6>
+
+      <p>Text with <a href="#">a link</a>, <strong>strong</strong>, <b>b</b>, <em>em</em>, <s>s</s>, <u>u</u>, <del>del</del>, <ins>ins</ins>, <mark>mark</mark>, <abbr title="Abbreviation">abbr</abbr>, <cite>cite</cite>, <q>q</q>, <small>small</small>, <sub>sub</sub>, <sup>sup</sup>, <time>20:00</time>, <kbd>kbd</kbd>, <kbd><a href="#">kbd link</a></kbd>, <code>code</code>, <code><a href="#">code link</a></code>, <samp>samp</samp> and <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h16v16H0z"/></svg>.</p>
+      <p class="text-start">Start</p>
+      <p class="text-center">Center</p>
+      <p class="text-end">End</p>
+      <p class="truncate">A long line that ends early. A long line that ends early. A long line that ends early. A long line that ends early.</p>
+      <figure>
+        <blockquote><p>Quote</p></blockquote>
+        <figcaption><cite>Source</cite></figcaption>
+      </figure>
+      <address>Address</address>
+      <hr>
+      <pre tabindex="0">Preformatted</pre>
+      <pre tabindex="0"><code>Preformatted code</code></pre>
+
+      <details>
+        <summary>Summary</summary>
+        <p>Details</p>
+      </details>
+      <details>
+        <summary>Another summary</summary>
+        <p>More details</p>
+      </details>
+
+      <ul>
+        <li>Item</li>
+        <li>Item with a list
+          <ul><li>Nested</li></ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Item</li>
+        <li>Item with a list
+          <ol><li>Nested</li></ol>
+        </li>
+      </ol>
+      <dl>
+        <dt>Term</dt>
+        <dd>Description</dd>
+      </dl>
+      <menu>
+        <li><button type="button">One</button></li>
+        <li><button type="button">Two</button></li>
+      </menu>
+
+      <section id="button">
+        <button>Button</button>
+        <a class="button" href="#">Link</a>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+        <button disabled>Disabled</button>
+        <button style="--color-button: light-dark(#B3261E, #FFA08C)">Delete</button>
+      </section>
+      <button><span aria-hidden="true">×</span><span class="visually-hidden">Close</span></button>
+
+      <button command="show-modal" commandfor="dialog">Open the dialog</button>
+      <button popovertarget="popover">Open the popover</button>
+      <dialog id="dialog" aria-labelledby="dialog-title">
+        <h2 id="dialog-title">Dialog</h2>
+        <p>Text</p>
+        <form method="dialog">
+          <button type="submit">Accept</button>
+          <button value="decline">Decline</button>
+        </form>
+      </dialog>
+      <div id="popover" popover><p>Popover</p></div>
+
+      <form>
+        <fieldset>
+          <legend>Fields</legend>
+          <div class="grid">
+            <p><label for="text">Text</label><input id="text" type="text"></p>
+            <p><label for="untyped">Without a type</label><input id="untyped" placeholder="Placeholder"></p>
+            <p><label for="search">Search</label><input id="search" type="search"></p>
+            <p><label for="number">Number</label><input id="number" type="number"></p>
+            <p><label for="email">Email</label><input id="email" type="email"></p>
+            <p><label for="password">Password</label><input id="password" type="password"></p>
+            <p><label for="date">Date</label><input id="date" type="date"></p>
+            <p><label for="time">Time</label><input id="time" type="time"></p>
+            <p><label for="datetime-local">Date and time</label><input id="datetime-local" type="datetime-local"></p>
+            <p><label for="month">Month</label><input id="month" type="month"></p>
+            <p><label for="week">Week</label><input id="week" type="week"></p>
+            <p><label for="file">File</label><input id="file" type="file"></p>
+            <p><label for="color">Color</label><input id="color" type="color"></p>
+            <p><label for="range">Range</label><input id="range" type="range"></p>
+            <p><label for="disabled">Disabled</label><input id="disabled" type="text" disabled></p>
+          </div>
+        </fieldset>
+        <p><label for="textarea">Textarea</label><textarea id="textarea"></textarea></p>
+        <p><label for="select">Select</label><select id="select"><option>One</option><option>Two</option></select></p>
+        <p><label for="select-multiple">Multiple</label><select id="select-multiple" multiple><option>One</option><option selected>Two</option></select></p>
+        <p><label for="select-disabled">Disabled</label><select id="select-disabled" disabled><option>One</option></select></p>
+        <p><label for="progress">Progress</label><progress id="progress" max="100" value="70"></progress></p>
+        <p><label for="meter">Meter</label><meter id="meter" max="100" value="60"></meter></p>
+        <p><label><input id="checkbox1" type="checkbox"> Checkbox</label></p>
+        <p><label><input id="checkbox2" type="checkbox" checked> Checked</label></p>
+        <p><label><input type="checkbox" disabled> Disabled</label></p>
+        <fieldset>
+          <legend>Radios</legend>
+          <p><label><input id="radio1" name="radio" type="radio"> Radio</label></p>
+          <p><label><input id="radio2" name="radio" type="radio" checked> Checked</label></p>
+        </fieldset>
+      </form>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="caption">
+        <table>
+          <caption id="caption">Caption</caption>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col" class="text-end">Number</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">One</th><td class="text-end">1</td><td><button type="button">Open</button></td></tr>
+            <tr><th scope="row">Two</th><td class="text-end">2</td><td><button type="button">Open</button></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td class="text-end">3</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <figure>
+        <picture><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'/>" alt="Nothing" width="160" height="90"></picture>
+        <figcaption>Caption</figcaption>
+      </figure>
+      <video aria-label="Video" width="160" height="90" controls></video>
+      <canvas role="img" aria-label="Canvas" width="160" height="90"></canvas>
+      <iframe title="Frame" srcdoc="Frame"></iframe>
+    </main>
+  </body>
+</html>

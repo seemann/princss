@@ -17,12 +17,12 @@ need no class.
 Link the file in the `head` of your page, no install needed:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@1/dist/princss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css">
 ```
 
-`@1` gets the latest 1.x version. For the readable, commented file, use
+`@2` gets the latest 2.x version. For the readable, commented file, use
 `princss.css` instead. Both files are also on
-[unpkg](https://unpkg.com/@seemann/princss@1/dist/princss.min.css).
+[unpkg](https://unpkg.com/@seemann/princss@2/dist/princss.min.css).
 
 ### With npm
 
@@ -73,6 +73,56 @@ yourself, set the order before any stylesheet loads, with princss first:
 The one exception is the `hidden` attribute: it always hides an element, even
 if your own styles set `display`. To show the element, remove the attribute.
 
+### Upgrade from 1.x
+
+Version 2 has a new look, and pages made with 1.x look different with it. A CDN
+link with `@1` stays on 1.x until you change it to `@2`. No class or custom
+property was removed, but some work differently:
+
+- Buttons take their color from `--color-secondary`, no longer from
+  `--color-primary`. If you set only the primary color, set the secondary color
+  or `--color-button`, too. The text of buttons needs a
+  [stronger color](#colors) than links.
+- `--font-body` sets the font of text and headings only. Buttons, fields, labels
+  and tables use `--font-interface`.
+- Text is 18px instead of 16px, in a book face instead of the system font.
+  Controls and tables stay at 16px and follow `--font-size`.
+- Buttons have the small corners of fields instead of round ends, and headings
+  are no longer bold.
+- princss draws checkboxes, radios, ranges and progress bars itself, in
+  `--color-primary`. Your own `accent-color` no longer changes them.
+- In Firefox, princss draws the arrow of a select with the `::after` of its
+  parent element. Don't use that `::after` for something else.
+
+To keep the colors, fonts and sizes of 1.x, add these values to your own CSS.
+Only the pink of buttons is stronger, so it is readable on their tint:
+
+```css
+:root {
+  --color-primary: light-dark(#BF406A, #ED82A6);
+  --color-secondary: light-dark(#7A43B1, #AF86EA);
+  --color-bg: light-dark(#FFF2F6, #221D21);
+  --color-text: light-dark(#303841, #E6E8EB);
+  --color-on-primary: light-dark(#FFF, #221D21);
+  --color-on-secondary: light-dark(#FFF, #221D21);
+  --color-button: light-dark(#A5305A, #F5AAC3);
+  --color-on-button: var(--color-on-primary);
+  --font-body: var(--font-sans);
+  --font-size: 1rem;
+  --font-size-interface: 1rem;
+  --measure: 65ch;
+  --radius: 0.25rem;
+  --radius-button: 100vmax;
+  --scale: 1.2;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --scale: 1.25;
+  }
+}
+```
+
 ## Elements
 
 princss styles plain HTML elements. Each part has its own section on the
@@ -84,9 +134,10 @@ demo page:
   Put buttons in a `menu` to get a toolbar.
 - [Button](https://princss.manuelseemann.de/#button): Buttons share one
   look, whether they are a `button`, an `input` or part of a file field.
-  Buttons with `type="submit"` are filled, reset buttons use the secondary
-  color. Set `--color-button` on a button to give it its own color. To make a
-  link look like a button, add `.button`.
+  Text, border and tint come from `--color-button`, and buttons with
+  `type="submit"` are filled with it. Reset buttons use the muted color. Set
+  `--color-button` on a button to give it its own color. To make a link look
+  like a button, add `.button`.
 - [Dialog](https://princss.manuelseemann.de/#dialog): Dialogs and popovers
   need no class and use the page colors.
 - [Form](https://princss.manuelseemann.de/#form): Text fields, selects
@@ -113,36 +164,59 @@ Checkboxes inside their label:
 Light and dark mode follow the system setting. Each color is a custom
 property with `light-dark()`:
 
-| Property               | Light     | Dark      | Used for                                   |
-| ---------------------- | --------- | --------- | ------------------------------------------ |
-| `--color-primary`      | `#BF406A` | `#ED82A6` | Links, buttons, focus, checkboxes, code    |
-| `--color-secondary`    | `#7A43B1` | `#AF86EA` | `mark`, `blockquote`, `kbd`, reset buttons |
-| `--color-bg`           | `#FFF2F6` | `#221D21` | Page background                            |
-| `--color-text`         | `#303841` | `#E6E8EB` | Text, borders of fields and tables         |
-| `--color-on-primary`   | `#FFFFFF` | `#221D21` | Text on the primary color                  |
-| `--color-on-secondary` | `#FFFFFF` | `#221D21` | Text on the secondary color                |
-| `--color-link`         | primary   | primary   | Links                                      |
-| `--color-focus`        | primary   | primary   | Keyboard focus ring                        |
-| `--color-button`       | primary   | primary   | Buttons                                    |
-| `--color-on-button`    | on primary | on primary | Text on filled and hovered buttons       |
+| Property               | Light     | Dark      | Used for                                 |
+| ---------------------- | --------- | --------- | ---------------------------------------- |
+| `--color-bg`           | `#FDF1F0` | `#1F1717` | Page background                          |
+| `--color-text`         | `#2D2423` | `#EFE1E0` | Text                                     |
+| `--color-primary`      | `#A3263A` | `#F08E94` | Links, focus, checkboxes, `mark`         |
+| `--color-secondary`    | `#7D3F2A` | `#EBCDBF` | Buttons                                  |
+| `--color-on-primary`   | `#FFFAF9` | `#1F1717` | Text on the primary color                |
+| `--color-on-secondary` | `#FFFAF9` | `#1F1717` | Text on the secondary color              |
 
-All text colors meet WCAG AA contrast (at least 4.5:1) in both modes.
+The other colors follow from these. Override one only if you want it to differ:
 
-Links, the focus ring and buttons follow the primary color of the page. If
-only a part of the page gets its own `--color-primary`, set `--color-link`,
-`--color-focus`, `--color-button` and `--color-on-button` there too.
+| Property            | Made from                               | Used for                                       |
+| ------------------- | --------------------------------------- | ---------------------------------------------- |
+| `--color-link`      | `--color-primary`                       | Links                                          |
+| `--color-focus`     | `--color-primary`, as bright as gray    | Keyboard focus ring                            |
+| `--color-button`    | `--color-secondary`                     | Text, border, tint and fill of buttons         |
+| `--color-on-button` | `--color-on-secondary`                  | Text on submit and hovered buttons             |
+| `--color-surface`   | background and white, in dark mode text | Fields, dialogs                                |
+| `--color-border`    | text and background                     | Borders of fields                              |
+| `--color-line`      | text and background                     | Lines of tables, `hr`, details, dialogs        |
+| `--color-shadow`    | text, in dark mode black                | Shadows, `transparent` makes all flat          |
+| `--color-muted`     | text and background                     | Captions, placeholders, reset buttons          |
+
+All text colors meet WCAG AA contrast (at least 4.5:1) in both modes. If you
+change the primary or secondary color, check that the text on it is still
+readable, and set `--color-on-primary` or `--color-on-secondary` if not.
+
+If your own background is dark in both modes, also set `color-scheme: dark`
+(see below). Otherwise princss mixes light fields for it, and your light text
+isn't readable on them.
+
+If only a part of the page gets its own base colors, set the colors that
+follow from them there too.
+
+The focus ring is visible on light and dark backgrounds. On one of middle
+brightness, like a strong red or brown, set `--color-focus` yourself.
 
 princss has no warning color. To make a button stand out, for example to
-delete something, set `--color-button` in your own CSS. Hover, focus and the
-pressed state follow:
+delete something, set `--color-button` in your own CSS. The tint, hover and
+the pressed state follow:
 
 ```css
 .delete {
-  --color-button: light-dark(#B3261E, #FF8B73);
+  --color-button: light-dark(#B3261E, #FFA08C);
 }
 ```
 
-If the button text isn't readable on your color, set `--color-on-button` too.
+The text sits on a tint of its own color, so that color needs more contrast
+than other text: about 6:1 to the page background in light mode and 9.5:1 in
+dark mode.
+
+If the text of the hovered button isn't readable on your color, set
+`--color-on-button` too.
 
 To force one scheme for the whole page, set `color-scheme` on `:root`:
 
@@ -165,19 +239,33 @@ inherits the text color of the page:
 
 ## Other custom properties
 
-| Property          | Default         | Used for                         |
-| ----------------- | --------------- | -------------------------------- |
-| `--font-body`     | `system-ui`     | Body text                        |
-| `--font-mono`     | monospace fonts | `code`, `kbd`, `pre`, `samp`     |
-| `--font-size`     | `1rem`          | Body text, headings scale with it |
-| `--line-height`   | `1.5`           | Line height of text and controls |
-| `--scale`         | `1.2` / `1.25`  | Ratio between heading levels     |
-| `--space`         | `1rem`          | Margins, paddings and gaps       |
-| `--measure`       | `65ch`          | Maximum line length of text      |
-| `--layout-max`    | `70rem`         | Maximum width of `.layout`       |
-| `--radius`        | `0.25rem`       | Corners of fields and code       |
-| `--radius-button` | `100vmax`       | Corners of buttons (a pill)      |
-| `--grid-min`      | `15rem`         | Minimum column width of `.grid`  |
+| Property                | Default           | Used for                                |
+| ----------------------- | ----------------- | --------------------------------------- |
+| `--font-serif`          | book serifs       | Text and headings                       |
+| `--font-sans`           | `system-ui`       | Controls and tables                     |
+| `--font-body`           | `--font-serif`    | Text                                    |
+| `--font-heading`        | `--font-body`     | Headings, `legend`, `caption`, quotes   |
+| `--font-interface`      | `--font-sans`     | Buttons, fields, labels and tables      |
+| `--font-mono`           | monospace fonts   | `code`, `kbd`, `pre`, `samp`            |
+| `--font-size`           | `1.125rem`        | Text, headings scale with it            |
+| `--font-size-interface` | `1rem`            | Controls and tables, from `--font-size` |
+| `--line-height`         | `1.5`             | Line height of text and controls        |
+| `--scale`               | `1.125` / `1.175` | Ratio between heading levels            |
+| `--space`               | `1rem`            | Margins, paddings and gaps              |
+| `--measure`             | `30em`            | Maximum line length of text             |
+| `--layout-max`          | `70rem`           | Maximum width of `.layout`              |
+| `--radius`              | `0.375rem`        | Corners, half of it on small things     |
+| `--radius-button`       | `--radius`        | Corners of buttons                      |
+| `--grid-min`            | `15rem`           | Minimum column width of `.grid`         |
+
+All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
+page to make only that part tighter or looser:
+
+```css
+.compact {
+  --space: 0.625rem;
+}
+```
 
 ## Layout
 
@@ -224,7 +312,7 @@ npm install
 | Build the demo into `site/`        | `npm run build`     |
 | Build `dist/princss(.min).css`     | `npm run build:css` |
 | Lint the CSS                       | `npm run lint`      |
-| Test the demo and the package files | `npm test`         |
+| Run all tests                      | `npm test`          |
 
 Tooling:
 
@@ -233,12 +321,13 @@ Tooling:
   without rewriting the CSS for older browsers.
 - [Stylelint](https://stylelint.io/) with `stylelint-config-standard` and
   alphabetical property order.
-- [Playwright](https://playwright.dev/) opens the built demo in Chrome,
-  Firefox and WebKit, the engine of Safari. There,
+- [Playwright](https://playwright.dev/) opens a plain page with princss and the
+  built demo in Chrome, Firefox and WebKit, the engine of Safari. There,
   [axe](https://github.com/dequelabs/axe-core) checks the accessibility in
   light and dark mode, and more tests check the layout and the behavior.
 
-`npm test` needs both builds and an installed Chrome. Install the other two
+`npm test` needs both builds and an installed Chrome. `npm run test:princss`
+and `npm run test:demo` run one half, with only its build. Install the other two
 browsers once, and again after an update of Playwright:
 
 ```shell

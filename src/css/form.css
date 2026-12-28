@@ -17,6 +17,18 @@ textarea,
   margin: 0;
 }
 
+/* Everything around a control is set in the font of the controls. */
+input,
+label,
+meter,
+progress,
+select,
+textarea {
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
+  line-height: var(--line-height);
+}
+
 /**
  * Remove the native styling of search inputs in Safari and Chrome.
  */
@@ -25,7 +37,7 @@ textarea,
 }
 
 form {
-  margin-block-end: var(--space);
+  margin-block-end: var(--space); /* 16px */
 }
 
 /**
@@ -42,10 +54,16 @@ fieldset {
   padding: 0;
 }
 
+/* The fieldset brings the space below, its last element would double it. */
+fieldset > :last-child {
+  margin-block-end: 0;
+}
+
 /* Legend */
 legend {
+  font-family: var(--font-heading);
   font-size: calc(var(--font-size) * pow(var(--scale), 2)); /* like h4 */
-  font-weight: bold;
+  line-height: 1.15; /* like headings */
   margin-block-end: var(--space); /* 16px */
   padding: 0;
 }
@@ -53,14 +71,15 @@ legend {
 /* Label */
 label {
   display: block;
-  margin-block-end: calc(var(--space) / 2); /* 8px */
+  font-weight: 600;
+  margin-block-end: calc(var(--space) / 4); /* 4px */
 }
 
 /* Range, progress and meter
  *
- * Full width like the fields. Ranges and progress bars take the primary
- * color from `accent-color` (see base.css); meters keep the browser's
- * green, yellow and red, because those colors carry meaning.
+ * Full width like the fields. Ranges and progress bars run in a groove that
+ * looks like a field. Meters keep the browser's green, yellow and red,
+ * because those colors carry meaning.
  */
 [type='range'],
 progress,
@@ -69,32 +88,142 @@ meter {
   inline-size: 100%;
 }
 
+[type='range'] {
+  appearance: none;
+  background: none;
+  block-size: 1lh; /* 24px */
+}
+
+/* Browsers drop a rule with a selector they don't know, so Safari and Chrome
+ * need their own copy next to the one for Firefox. */
+::-webkit-slider-runnable-track {
+  background-color: var(--color-surface);
+  block-size: 0.5em; /* 8px */
+  border: 1px solid var(--color-border);
+  border-radius: 1em;
+  box-sizing: border-box;
+}
+
+::-moz-range-track {
+  background-color: var(--color-surface);
+  block-size: 0.5em; /* 8px */
+  border: 1px solid var(--color-border);
+  border-radius: 1em;
+  box-sizing: border-box;
+}
+
+::-webkit-slider-thumb {
+  appearance: none;
+  background-color: var(--color-primary);
+  block-size: 1.25em; /* 20px, like checkboxes */
+  border: 1px solid color-mix(in srgb, var(--color-primary) 85%, #000);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 24%, transparent);
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  margin-block-start: calc((0.5em - 1.25em) / 2 - 1px); /* centers it on the track */
+}
+
+::-moz-range-thumb {
+  background-color: var(--color-primary);
+  block-size: 1.25em;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 85%, #000);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 24%, transparent);
+  box-sizing: border-box;
+  inline-size: 1.25em;
+}
+
+/* Without a value, the browser shows its own animation. */
+progress[value] {
+  appearance: none;
+  background-color: var(--color-surface);
+  block-size: 0.5em; /* 8px */
+  border: 1px solid var(--color-border);
+  border-radius: 1em;
+  margin-block: 0.5em; /* one line of text, 24px, together with the bar */
+  overflow: hidden;
+}
+
+::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+::-webkit-progress-value {
+  background-color: var(--color-primary);
+}
+
+::-moz-progress-bar {
+  background-color: var(--color-primary);
+}
+
 /* File inputs have a fixed width of their own, which can be wider than a
- * narrow container. */
+ * narrow container. They cut off what sticks out, so the padding makes room for
+ * the shadow of the button, and the margin takes it back. */
 [type='file'] {
-  max-inline-size: 100%;
+  margin: calc(var(--space) / -4); /* -4px */
+  max-inline-size: calc(100% + var(--space) / 2);
+  padding: calc(var(--space) / 4); /* 4px */
 }
 
 /* Fields
  *
  * Text inputs, textareas and selects share one look. Every input type that
- * takes text is styled; checkboxes, radios, buttons, ranges, colors and
- * files keep their own look.
+ * takes text is styled. A field is plain and pressed into the paper, buttons
+ * are tinted and lie on it, so nobody mixes them up. With the border, a field
+ * is one line of text plus `--space` high, the same as a button.
  */
 
 input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']),
 select,
 textarea {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--color-shadow) 20%, transparent);
   color: var(--color-text);
   display: block;
-  font-size: var(--font-size);
   inline-size: 100%;
-  line-height: var(--line-height);
-  padding-block: calc(var(--space) / 2); /* 8px */
-  padding-inline: var(--space); /* 16px */
+  padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
+  padding-inline: calc(var(--space) * 0.75); /* 12px */
+}
+
+/* A dropdown is opened, not typed into: it lies on the paper and has the fine
+ * line of a button. `:where()` keeps the specificity low, so disabled ones can
+ * lie flat. */
+select:where(:not([multiple], [size]:not([size='1']))) {
+  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
+  background-origin: border-box;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+  cursor: pointer;
+  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  outline-offset: -4px;
+}
+
+/* A color field is a field with the color in its mount. */
+[type='color'] {
+  background-color: var(--color-surface);
+  block-size: calc(1lh + var(--space)); /* 40px */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: block;
+  inline-size: calc(var(--space) * 4); /* 64px */
+  padding: 3px;
+}
+
+::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius) - 4px); /* less the border and padding */
+}
+
+::-moz-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
 }
 
 /**
@@ -103,7 +232,8 @@ textarea {
  * On iPhone and iPad, Safari gives them a minimum width, ignores
  * `box-sizing` and centers the value, so a full-width field sticks out of
  * its container. `appearance: none` turns that off; the value then needs
- * its own height, because Safari collapses empty fields.
+ * its own height, because Safari collapses empty fields. Safari also pads the
+ * value, so the field gets the height of the others.
  */
 [type='date'],
 [type='datetime-local'],
@@ -111,6 +241,7 @@ textarea {
 [type='time'],
 [type='week'] {
   appearance: none;
+  block-size: calc(1lh + var(--space)); /* 40px */
 }
 
 ::-webkit-date-and-time-value {
@@ -118,9 +249,9 @@ textarea {
   text-align: start;
 }
 
-/* Chrome pads the value by 1px, which makes the field taller than the others. */
+/* Chrome pads the value by 1px, so it wouldn't line up with other fields. */
 ::-webkit-datetime-edit-fields-wrapper {
-  padding-block: 0;
+  padding: 0;
 }
 
 /* Textareas only grow downwards, so they can't break the layout. */
@@ -130,42 +261,33 @@ textarea {
 
 /* Muted, but still readable (at least 4.5:1). */
 ::placeholder {
-  color: color-mix(in srgb, var(--color-text) 70%, var(--color-bg));
+  color: var(--color-muted);
   opacity: 1;
-}
-
-/**
- * Fields show the focus ring on every focus, not only after keyboard use
- * like other controls (see base.css). Browsers disagree on which fields
- * count as typing, so with `:focus-visible` a click on a date or select
- * field showed the ring in one browser and not in the next.
- */
-:is(input:not([type='button'], [type='checkbox'], [type='color'], [type='file'], [type='hidden'], [type='image'], [type='radio'], [type='range'], [type='reset'], [type='submit']), select, textarea):focus {
-  border-color: var(--color-primary);
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 /* Select
  *
  * Selects share the field look (see Fields above). Where the browser supports
  * `appearance: base-select` (Chrome, Edge, Safari), princss draws the arrow
- * as a chevron in the text color via `::picker-icon`. Other browsers, like
- * Firefox, keep their native arrow. The open list of options always stays
- * native.
+ * as a chevron in the text color via `::picker-icon`. In other browsers, like
+ * Firefox, the element around the select draws the same chevron. The open list
+ * of options always stays native.
  */
-
-select {
-  cursor: pointer;
-}
 
 /* Only dropdowns: list boxes show their options and need no arrow. */
 @supports (appearance: base-select) {
-  select:not([multiple], [size]:not([size='1'])) {
-    align-items: center;
+  /* A long option in a narrow select breaks onto a second line in Chrome. The
+   * fixed height and the clipping hide it, so the select stays one line high
+   * and the arrow stays visible. */
+  select:where(:not([multiple], [size]:not([size='1']))) {
+    align-items: start;
     appearance: base-select;
+    block-size: calc(1lh + var(--space)); /* 40px */
     display: flex;
     justify-content: space-between;
+    overflow: clip;
+    overflow-clip-margin: content-box;
+    overflow-wrap: anywhere;
   }
 
   /**
@@ -181,7 +303,8 @@ select {
     flex-shrink: 0;
     inline-size: 0.75em;
     margin: 0;
-    margin-inline-start: var(--space); /* 16px */
+    margin-block: auto;
+    margin-inline-start: calc(var(--space) / 2); /* 8px */
 
     /* Safari pads the icon and moves it up by default. */
     padding: 0;
@@ -197,17 +320,57 @@ select {
 
 /**
  * Firefox ignores the line height of dropdowns, so they come out shorter
- * than the other fields. Give them the same height: one line, the padding
- * and the border.
+ * than the other fields. Give them the same height: one line and the
+ * padding, which includes the border.
  */
 @supports not (appearance: base-select) {
-  select:not([multiple], [size]:not([size='1'])) {
-    min-block-size: calc(1em * var(--line-height) + var(--space) + 2px);
+  select:where(:not([multiple], [size]:not([size='1']))) {
+    /* The list takes over the background, so an inner shadow stands in for
+     * the gradient. */
+    background-image: none;
+    box-shadow:
+      inset 0 -1.5em 1em -1em color-mix(in srgb, var(--color-shadow) 3%, transparent),
+      0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+    min-block-size: calc(1em * var(--line-height) + var(--space));
   }
-}
 
-select:is([multiple], [size]:not([size='1'])) {
-  cursor: default;
+  /* The native arrow sticks to the edge and can't be moved. The parent draws
+   * the chevron instead, and anchor positioning puts it on the select. That
+   * works for one select per parent, others keep the native arrow. */
+  @supports (anchor-scope: --princss-select) {
+    :has(> select:not([multiple], [size]:not([size='1']))):not(:has(> select ~ select)) {
+      anchor-scope: --princss-select;
+
+      &::after {
+        background-color: currentcolor;
+        block-size: min(0.55em, anchor-size(block, 0px)); /* nothing without a visible select */
+        clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
+        content: '';
+        font-size: var(--font-size-interface);
+        inline-size: 0.75em;
+        inset-block: anchor(start, 0) anchor(end, 0);
+        inset-inline-end: calc(anchor(self-end, 0px) + var(--space) * 0.75 + 1px); /* 13px */
+        margin-block: auto;
+        pointer-events: none;
+        position: absolute;
+        position-anchor: --princss-select;
+
+        @media (forced-colors: active) {
+          background-color: canvastext;
+        }
+      }
+
+      &:has(> select:disabled)::after {
+        opacity: 0.5;
+      }
+
+      > select {
+        anchor-name: --princss-select;
+        appearance: none;
+        padding-inline-end: calc(var(--space) * 1.5 + 0.75em); /* 36px */
+      }
+    }
+  }
 }
 
 /* Checkbox and radio
@@ -221,15 +384,17 @@ select:is([multiple], [size]:not([size='1'])) {
  *
  * <label><input type="checkbox"> <span>I accept the <a>terms</a></span></label>
  *
- * The check color comes from `accent-color` (see base.css).
+ * Drawn here instead of by the browser, so they look like the fields.
  */
 
 label:has(> [type='checkbox'], > [type='radio']) {
   align-items: center;
   cursor: pointer;
   display: inline-flex;
+  font-weight: inherit;
   gap: calc(var(--space) / 2); /* 8px */
   margin: 0;
+  vertical-align: top; /* no extra space for the baseline */
 }
 
 label:has(> :disabled) {
@@ -240,22 +405,89 @@ label:has(> :disabled) {
  * with the text and stays square when a long label wraps. */
 [type='checkbox'],
 [type='radio'] {
+  appearance: none;
+  background-color: var(--color-surface);
+  background-origin: border-box;
   block-size: 1.25em;
+  border: 1px solid var(--color-border);
+  border-radius: min(var(--radius) / 2, 0.35em); /* 3px, never a circle */
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 20%, transparent);
   cursor: inherit;
   flex: none;
   inline-size: 1.25em;
+  position: relative;
+  vertical-align: -0.25em; /* centered on the capital letters */
+}
+
+[type='radio'] {
+  border-radius: 50%;
+}
+
+:is([type='checkbox'], [type='radio']):checked {
+  background-color: var(--color-primary);
+  background-image: linear-gradient(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.08)), transparent 60%);
+  border-color: color-mix(in srgb, var(--color-primary) 85%, #000);
+}
+
+/* The mark is taken out of the flow, it would move the baseline of the box. */
+:is([type='checkbox'], [type='radio']):checked::before {
+  background-color: var(--color-on-primary);
+  content: '';
+  inset: 0;
+  margin: auto;
+  position: absolute;
+}
+
+[type='checkbox']:checked::before {
+  block-size: 0.75em;
+  clip-path: polygon(14% 47%, 3% 59%, 39% 92%, 97% 22%, 85% 11%, 38% 68%);
+  inline-size: 0.75em;
+}
+
+[type='radio']:checked::before {
+  block-size: 0.5em;
+  border-radius: 50%;
+  inline-size: 0.5em;
+}
+
+/* High contrast mode replaces background colors, which draw the marks and
+ * bars here. So checkboxes, radios and ranges are the browser's own again. */
+@media (forced-colors: active) {
+  [type='checkbox'],
+  [type='radio'],
+  [type='range'] {
+    appearance: auto;
+  }
+
+  :is([type='checkbox'], [type='radio']):checked::before {
+    content: none;
+  }
+
+  /* Bars stay drawn here, in a system color, which is not replaced. */
+  ::-webkit-progress-value {
+    background-color: highlight;
+  }
+
+  ::-moz-progress-bar {
+    background-color: highlight;
+  }
 }
 
 /* Disabled
  *
  * Show that disabled controls can't be used, including controls inside a
- * disabled fieldset. Checkboxes and radios are already dimmed by the
- * browser.
+ * disabled fieldset. They lie flat, without a shadow.
  */
-:disabled {
+:is(button, fieldset, input, select, textarea):disabled {
   cursor: not-allowed;
 }
 
-:is(button, input:not([type='checkbox'], [type='radio']), select, textarea):disabled {
+:is(button, input, select, textarea):disabled {
+  box-shadow: none;
   opacity: 0.5;
+}
+
+:disabled::file-selector-button {
+  box-shadow: none;
+  cursor: inherit;
 }

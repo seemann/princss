@@ -2,35 +2,65 @@
 
 table {
   border-collapse: collapse;
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
 
   /* All digits get the same width, so numbers line up below each other. */
   font-variant-numeric: tabular-nums;
   inline-size: 100%;
+  line-height: var(--line-height);
   margin-block-end: var(--space); /* 16px */
 }
 
+/* The title of the table, in the font of headings. */
 caption {
-  font-weight: bold;
+  font-family: var(--font-heading);
+  font-size: var(--font-size); /* 18px */
+  font-weight: 600;
   padding-block-end: calc(var(--space) / 2); /* 8px */
   text-align: start;
 }
 
+th {
+  font-weight: 600;
+}
+
 th,
 td {
-  border-block-end: 1px solid var(--color-text);
-  padding-block: calc(var(--space) / 2); /* 8px */
-  padding-inline: calc(var(--space) / 2); /* 8px */
+  border-block-end: 1px solid var(--color-line);
+  padding: calc(var(--space) / 2); /* 8px */
   text-align: start;
 }
 
-thead th {
-  border-block-end: 2px solid var(--color-primary);
+/* The space around a cell is its padding, text adds none of its own. */
+:is(th, td) > :is(dl, menu, ol, p, ul):last-child {
+  margin-block-end: 0;
+}
+
+/* The text of the outer columns lines up with the text of the page. Not with
+ * a `rowspan`: the first cell of a row can then sit in the second column. */
+table:not(:has([rowspan])) :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+table:not(:has([rowspan])) :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* Lines like in a printed book: strong ones around the header and above the
+ * footer, thin ones between the rows. */
+thead :is(th, td) {
+  border-block: 1px solid var(--color-text);
   vertical-align: bottom;
 }
 
-/* A footer, e.g. with totals, is set apart like the header. */
+/* Where two lines meet, the browser keeps the upper one. */
+tbody:has(+ tfoot) > tr:last-child > :is(th, td) {
+  border-block-end: 0;
+}
+
 tfoot > tr:first-child > :is(th, td) {
-  border-block-start: 2px solid var(--color-primary);
+  border-block-start: 1px solid var(--color-text);
 }
 
 /**

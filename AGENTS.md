@@ -43,29 +43,38 @@ Never remove:
 Plain CSS in `src/`, Vite for the demo and the bundle, Stylelint. Node.js
 version: see `.nvmrc`. Install with `npm ci`.
 
-| Task                                       | Command             |
-| ------------------------------------------ | ------------------- |
-| Demo with reload                           | `npm start`         |
-| Lint the CSS                               | `npm run lint`      |
-| Fix lint errors that can be fixed          | `npm run lint:fix`  |
-| Build `dist/princss.css` and `.min.css`    | `npm run build:css` |
-| Build the demo into `site/`                | `npm run build`     |
-| Serve the built demo                       | `npm run preview`   |
-| Test the built demo and the package files  | `npm test`          |
+| Task                                    | Command                |
+| --------------------------------------- | ---------------------- |
+| Demo with reload                        | `npm start`            |
+| Lint the CSS                            | `npm run lint`         |
+| Fix lint errors that can be fixed       | `npm run lint:fix`     |
+| Build `dist/princss.css` and `.min.css` | `npm run build:css`    |
+| Build the demo into `site/`             | `npm run build`        |
+| Serve the built demo                    | `npm run preview`      |
+| Run all tests                           | `npm test`             |
+| Test princss and the package files      | `npm run test:princss` |
+| Test the built demo                     | `npm run test:demo`    |
 
-`npm test` needs a fresh `npm run build` and `npm run build:css`, an installed
-Chrome, and Firefox and WebKit from
+`test:princss` needs a fresh `npm run build:css`, `test:demo` a fresh
+`npm run build`. Both need an installed Chrome, and Firefox and WebKit from
 `npx playwright-core install firefox webkit`. CI (`.github/workflows/ci.yml`)
 runs on every pull request: lint, `build:css`, `build` and the tests.
 
 ## Rules for tests
 
+- Before each step of a change, think about what could break and which tests
+  make sense. Write those tests first and see them fail, then make the change.
 - Every fixed bug gets a test that fails without the fix.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
-- Every element, class and input type princss styles is in an example of the
-  demo, because the tests check the demo.
-- `test/demo.js` runs in Chrome, Firefox and WebKit.
+- What princss does is tested in `test/princss.js`, with `dist/princss.min.css`
+  on the plain page `test/elements.html`. What only the demo page does is
+  tested in `test/demo.js`. A test of princss never depends on the demo.
+- Every element, class and input type princss styles is in
+  `test/elements.html` and in an example of the demo. Both files run in
+  Chrome, Firefox and WebKit.
+- Tests check behavior and rules, not taste that only the demo has, like how
+  many font sizes it uses.
 - When something can't be tested automatically, like a real iPhone, the pull
   request says what to check by hand.
 - Only the maintainer decides about exceptions: skipping a test or not
@@ -89,15 +98,36 @@ The rules in full:
 - Make values themeable through the custom properties in
   `src/css/variables.css` (`--space`, `--radius`, `--font-size`, …). Spacing
   is a multiple of `--space`; spacing that belongs to text uses `em`.
+- What you read is set in `--font-body`, headings and table titles (`caption`)
+  in `--font-heading`, what you use (buttons, fields, labels) and the tables
+  themselves in `--font-interface` at `--font-size-interface`. Rules use these, never `--font-serif` or
+  `--font-sans`, which only name the two fonts.
+- Elements inside of a text, except links, set both text and background color or
+  neither, so they stay readable on every ground.
+- Line heights are factors without a unit, never lengths, so they grow with the
+  font size of the text inside.
 - Use logical properties (`margin-block`, `padding-inline`, `inset-inline`)
   so right-to-left works.
 - Colors use `light-dark()`. Text colors must reach WCAG AA (4.5:1) in light
   and dark mode.
 - Select: `appearance: base-select` with `::picker-icon` drawn by
-  `clip-path`; Firefox keeps its native arrow. Never draw the arrow with a
-  gradient or a background image.
-- Fields (text, date, select, textarea) show the focus ring on `:focus`;
-  buttons, checkboxes, radios and links on `:focus-visible`.
+  `clip-path`; without support (Firefox) the parent of the select draws the
+  same arrow in `::after`. Never draw the arrow with a gradient or a
+  background image. The only one a select has is a soft gradient like
+  the buttons, in Firefox an inner shadow, because the open list takes over the
+  background.
+- Fields (text, date, select, textarea) show the focus ring on every focus
+  (`:focus-within`); buttons, checkboxes, radios and links on
+  `:focus-visible`. The ring is one line in `--color-focus` with the same
+  width, gap and corners on all of them, see `src/css/focus.css`. It changes
+  nothing else: no ground, text color or shadow.
+- All buttons are one family: text, border and tint come from
+  `--color-button`, submit is filled with it. Buttons and fields must not look
+  alike: buttons are tinted and raised, fields plain and pressed in. Dropdowns
+  are plain and raised.
+- Nested corners: inner radius = outer radius minus the distance between them.
+  Buttons and fields are one line of text plus `--space` high.
+- `:hover` styles go inside `@media (hover: hover)`.
 - Comment the why, and the pixel value next to rem values (`/* 16px */`), as
   the existing files do.
 - Media queries use the two breakpoints `(width >= 48rem)` and
@@ -126,8 +156,9 @@ The rules in full:
    import it in `src/index.css` with `layer(princss)`.
 2. Show the element in its section of `index.html`, inside a
    `.demo-example-preview`. Its code block is filled from that HTML by the
-   script in `index.html`, so don't write the code twice. Demo-only styles
-   go in `demo/demo.css`, never in `src/`.
+   script in `index.html`, so don't write the code twice. Every example is a
+   page: update the page numbers and parts in the contents. Demo-only styles
+   go in `demo/demo.css`, never in `src/`. Add it to `test/elements.html`, too.
 3. Update the matching item under "Elements" in `README.md`; it uses the same
    sentences as the demo section intro.
 4. Look at it in light and dark mode, on a narrow screen (375px) and in
@@ -144,8 +175,11 @@ The rules in full:
 ### Prepare a release
 
 1. Bump `version` in `package.json` and `package-lock.json` in a pull
-   request (semver: new elements or properties are minor, fixes are patch).
-2. After the merge, ask the maintainer to run `npm publish` and push the tag
+   request (semver: changes that existing pages have to adapt to are major,
+   new elements or properties are minor, fixes are patch).
+2. For a new major version, also change it in the CDN links in `README.md` and
+   `index.html` and rewrite "Upgrade from" in `README.md`.
+3. After the merge, ask the maintainer to run `npm publish` and push the tag
    `v<version>`. The tag triggers `.github/workflows/release.yml`.
 
 ## Done means

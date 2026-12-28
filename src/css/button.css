@@ -2,7 +2,15 @@
  *
  * Buttons, submit and reset inputs and the button of file inputs are
  * styled without a class. Add `.button` to a link to make it look the same.
- * The colors come from `--color-button` and `--color-on-button`.
+ *
+ * All buttons are one family: text, border and tint of a button come from
+ * `--color-button`, the main action is filled with it. On the filled ones the
+ * text is `--color-on-button`.
+ *
+ * Buttons lie on the paper of the page: light on the upper edge, a gradient,
+ * a soft shadow and a fine line inside. The line is an outline, because its
+ * corners follow those of the button at any `--radius`. The light has the
+ * alpha of `--color-shadow`, so `transparent` takes it away, too.
  */
 
 button,
@@ -11,18 +19,52 @@ button,
 [type='submit'],
 ::file-selector-button,
 .button {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-button);
+  align-content: center;
+
+  /* The lightness is fixed, so the text is readable on the tint if its color
+   * has a contrast to the page of about 6:1 in light and 9.5:1 in dark mode.
+   * The shift in hue keeps brown from turning pink in light and olive in dark
+   * mode. */
+  background-color: light-dark(
+    oklch(from var(--color-button) 89% min(c * 0.55, 0.036) calc(h + 8)),
+    oklch(from var(--color-button) 41% min(c * 1.4, 0.06) calc(h - 8))
+  );
+  background-image: linear-gradient(
+    light-dark(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.55)), rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.2))) 2px,
+    light-dark(rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.25)), rgb(from var(--color-shadow) 255 255 255 / calc(alpha * 0.07))) 2px,
+    transparent 50%,
+    light-dark(color-mix(in srgb, var(--color-shadow) 5%, transparent), color-mix(in srgb, var(--color-shadow) 20%, transparent))
+  );
+  background-origin: border-box;
+  border: 1px solid light-dark(
+    color-mix(in oklab, var(--color-button) 80%, var(--color-surface)),
+    color-mix(in oklab, var(--color-button) 58%, var(--color-bg))
+  );
   border-radius: var(--radius-button);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-shadow) 25%, transparent),
+    0 3px 6px light-dark(transparent, color-mix(in srgb, var(--color-shadow) 45%, transparent));
   color: var(--color-button);
   cursor: pointer;
   display: inline-block;
-  font-size: var(--font-size);
-  font-weight: bolder;
+  font-family: var(--font-interface);
+  font-size: var(--font-size-interface);
+  font-weight: 600;
   line-height: var(--line-height);
-  padding-block: calc(var(--space) / 2); /* 8px */
+
+  /* Makes up for the room `text-box` cuts off. It doesn't come from the padding,
+   * because browsers don't cut the text in a flex container or in Safari's
+   * inputs. */
+  min-block-size: calc(1lh + var(--space)); /* 40px */
+  outline: 1px solid color-mix(in srgb, currentcolor 14%, transparent);
+  outline-offset: -4px;
+  padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
   padding-inline: var(--space); /* 16px */
   text-align: center;
+
+  /* Fonts leave more room above the letters than below, on Windows about 2px,
+   * so the text sits too low. This centers the capital letters. */
+  text-box: trim-both cap alphabetic;
   text-decoration: none;
 
   /* Browsers keep submit and reset inputs on one line, so long ones would
@@ -41,32 +83,68 @@ button,
 .button {
   margin-block: calc(var(--space) / 4); /* 4px */
   margin-inline-end: calc(var(--space) / 4); /* 4px */
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  /* Pressed, it sinks into the paper and keeps the colors of hover. */
+  &:active:not(:disabled) {
+    background-image: none;
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+  }
+
+  /* In light mode the colors of hover are dark, so the shadow has to be stronger. */
+  @media (hover: hover) {
+    &:hover:active:not(:disabled) {
+      box-shadow:
+        inset 0 1px 3px color-mix(in srgb, var(--color-shadow) 35%, transparent),
+        inset 0 2px 5px light-dark(color-mix(in srgb, var(--color-shadow) 80%, transparent), transparent);
+    }
+  }
 }
 
 ::file-selector-button {
   margin-inline-end: calc(var(--space) / 2); /* 8px */
 }
 
-:is(button, [type='button'], [type='reset'], [type='submit'], .button):is(:hover, :focus-visible):not(:active, :disabled),
-[type='file']:not(:disabled)::file-selector-button:hover {
-  background-color: var(--color-button);
-  color: var(--color-on-button);
+/**
+ * Hovered, a button swaps its two colors. Only where the pointer can hover:
+ * on a touch screen a button would stay swapped after a tap.
+ */
+@media (hover: hover) {
+  :is(button, [type='button'], [type='reset'], [type='submit'], .button):hover:not(:disabled),
+  [type='file']:not(:disabled)::file-selector-button:hover {
+    background-color: var(--color-button);
+    border-color: var(--color-button);
+    color: var(--color-on-button);
+  }
 }
 
-/* Submit is the main action of a form, so it is filled. A `button` without a
- * `type` submits too, but stays outlined: often it is only a forgotten type. */
+/* Submit is the main action of a form, so it is filled. A `button`
+ * without a `type` submits too, but only gets the tint: often it is only a
+ * forgotten type. */
 [type='submit'] {
   background-color: var(--color-button);
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--color-button) 85%, #000);
   color: var(--color-on-button);
 }
 
-[type='submit']:is(:hover, :focus-visible):not(:active, :disabled) {
-  background-color: color-mix(in srgb, var(--color-button) 80%, var(--color-text));
+/* It already has the color others get on hover, so it turns to ink. The text
+ * color in the dark is too close to the button, white is not. */
+@media (hover: hover) {
+  [type='submit']:hover:not(:disabled) {
+    background-color: light-dark(var(--color-text), color-mix(in oklab, #FFF 80%, var(--color-text)));
+    border-color: light-dark(var(--color-text), color-mix(in oklab, #FFF 80%, var(--color-text)));
+    color: var(--color-bg);
+  }
 }
 
-/* Reset clears the form, so it stands apart in the secondary color. */
+/* Reset clears the form, so it steps back in the muted color. A lighter
+ * tint keeps that readable. */
 [type='reset'] {
-  --color-button: var(--color-secondary);
-  --color-on-button: var(--color-on-secondary);
+  --color-button: var(--color-muted);
+  --color-on-button: var(--color-bg);
+
+  background-color: color-mix(in oklab, var(--color-button) 9%, var(--color-surface));
 }

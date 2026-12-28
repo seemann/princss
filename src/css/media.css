@@ -35,6 +35,17 @@ figure {
 }
 
 figcaption {
-  font-size: 0.875em; /* 14px */
+  color: var(--color-muted);
+  font-size: 0.875em; /* 16px */
   margin-block-start: calc(var(--space) / 2); /* 8px */
+}
+
+/* A quote with its source: HTML wants the source outside of the `blockquote`,
+ * so both go into a `figure`. */
+figure > blockquote {
+  margin-block-end: 0;
+}
+
+blockquote + figcaption {
+  padding-inline: calc(var(--space) * 2); /* 32px, like the quote */
 }

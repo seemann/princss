@@ -12,8 +12,11 @@ h3,
 h4,
 h5,
 h6 {
-  line-height: 1.2;
+  font-family: var(--font-heading);
+  font-weight: 400; /* size and space already set them apart */
+  line-height: 1.15;
   margin-block: calc(var(--space) * 2) calc(var(--space) / 2); /* 32px 8px */
+  text-wrap: balance;
 }
 
 :is(h1, h2, h3, h4, h5, h6):first-child {
@@ -25,15 +28,21 @@ h6 {
  * smaller one, starting at `--font-size` for h6 (see variables.css).
  */
 h1 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 5)); /* 40px, 49px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 5)); /* 32px, 40px */
 }
 
 h2 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 33px, 39px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 4)); /* 29px, 34px */
+}
+
+/* Large type looks more widely set than small type. */
+h1,
+h2 {
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 28px, 31px */
+  font-size: calc(var(--font-size) * pow(var(--scale), 3)); /* 26px, 29px */
 }
 
 h4 {
@@ -41,20 +50,17 @@ h4 {
 }
 
 h5 {
-  font-size: calc(var(--font-size) * var(--scale)); /* 19px, 20px */
+  font-size: calc(var(--font-size) * var(--scale)); /* 20px, 21px */
 }
 
 h6 {
-  font-size: var(--font-size); /* 16px */
+  font-size: var(--font-size); /* 18px */
 }
 
-/* Paragraph */
-p {
-  margin-block: 0 var(--space); /* 16px */
-}
-
+/* Paragraph and address */
+p,
 address {
-  margin-block-end: var(--space); /* 16px */
+  margin-block: 0 var(--space); /* 16px */
 }
 
 /* Line length: long lines are hard to read, so text stops at `--measure`. */
@@ -73,35 +79,53 @@ h6 {
   max-inline-size: var(--measure);
 }
 
+/* Keep single words off the last line. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
 /* Quotes */
 blockquote,
 q {
   font-style: italic;
 }
 
+/* Indented on both sides and in the book face, like in a printed book. */
 blockquote {
-  border-inline-start: 0.25rem solid var(--color-secondary); /* 4px */
+  font-family: var(--font-heading);
   margin: 0;
   margin-block-end: var(--space); /* 16px */
-  padding-inline-start: var(--space); /* 16px */
+  padding-inline: calc(var(--space) * 2); /* 32px */
+}
+
+blockquote > :last-child {
+  margin-block-end: 0;
 }
 
 /* Inline */
 
-/* Browsers use `bolder`, which turns bold text in a heading into black (900). */
+/* Browsers use `bolder`, which turns bold text in a label into black (900). */
 b,
 strong {
   font-weight: bold;
 }
 
 small {
-  font-size: 0.875em; /* 14px */
+  font-size: 0.875em; /* 16px */
+  line-height: 1; /* keeps the height of the line around it */
 }
 
-/* The secondary color keeps highlights apart from links. */
+/* Like a highlighter on paper, with the color of the page text. It sets both
+ * colors, so it stays readable where the text around it is light, like on a
+ * filled button. */
 mark {
-  background-color: var(--color-secondary);
-  color: var(--color-on-secondary);
+  background-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-bg));
+  border-radius: calc(var(--radius) / 2); /* 3px */
+  color: var(--color-text);
+  padding-inline: 0.15em;
 }
 
 /* The link color is too weak on these backgrounds. */
@@ -146,30 +170,37 @@ samp {
   font-family: var(--font-mono);
 }
 
-/**
- * Code sits on a light tint of the primary color and is set in a slightly
- * darker primary, mixed with the text color so it keeps 4.5:1 contrast.
- */
+/* Ink on tinted paper. The primary color is left to links and controls, so
+ * code never looks like something to click. */
 code,
+kbd,
 pre {
-  background-color: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg));
-  border-radius: var(--radius);
-  color: color-mix(in srgb, var(--color-primary) 80%, var(--color-text));
+  background-color: color-mix(in oklab, var(--color-text) 6%, var(--color-bg));
+  color: var(--color-text);
 }
 
-/* Keys look like code, in the secondary color. A key combination like
+/* A key has an edge, thicker at the bottom. A key combination like
  * "Ctrl + S" stays on one line. */
 kbd {
-  background-color: color-mix(in srgb, var(--color-secondary) 10%, var(--color-bg));
-  border-radius: var(--radius);
-  color: color-mix(in srgb, var(--color-secondary) 80%, var(--color-text));
+  border: 1px solid var(--color-line);
+  border-block-end-width: 2px;
   white-space: nowrap;
 }
 
+/* Monospace looks larger than the text around it. With its own line height
+ * it would also push the lines of a paragraph apart. */
 code,
 kbd {
+  border-radius: calc(var(--radius) / 2); /* 3px */
+  font-size: 0.85em;
+  line-height: 1;
   padding-block: 0.125em;
   padding-inline: 0.25em;
+}
+
+samp {
+  font-size: 0.85em;
+  line-height: 1;
 }
 
 /* When inline code wraps, each line gets its own padding and corners.
@@ -183,37 +214,97 @@ code {
 }
 
 pre {
-  border-inline-start: 0.25rem solid; /* 4px, in the code color */
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-size: var(--font-size-interface);
+  line-height: var(--line-height);
   margin-block: 0 var(--space); /* 16px */
   overflow-x: auto;
-  padding: var(--space);
+  padding: var(--space); /* 16px */
 }
 
 /* Code blocks are usually written as `<pre><code>`: the `pre` draws the box. */
 pre code {
   background-color: transparent;
+  font-size: inherit;
+  line-height: inherit;
   padding: 0;
 }
 
 /* Details
  *
- * The summary shows it can be clicked; the open content gets some space.
+ * A flat sheet of paper with a title in the book face. Details below each
+ * other become one sheet. Without the shadow and the strong border of
+ * dropdowns, because details open text and select nothing.
  */
 details {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-text);
   margin-block-end: var(--space); /* 16px */
+}
+
+details:has(+ details) {
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+  margin-block-end: 0;
+}
+
+details + details {
+  border-start-end-radius: 0;
+  border-start-start-radius: 0;
+  margin-block-start: -1px; /* the two borders become one */
 }
 
 summary {
   cursor: pointer;
-  font-weight: bold;
+  display: block; /* without the triangle of the browser */
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: calc(var(--line-height) / 1.125); /* 24px, like the fields */
+  padding-block: calc(var(--space) / 2 - 1px); /* 8px with the border */
+  padding-inline: calc(var(--space) * 0.75) calc(var(--space) * 1.5 + 0.75em); /* 12px, 37.5px with the plus */
+  position: relative;
 }
 
-details[open] > summary {
-  margin-block-end: calc(var(--space) / 2); /* 8px */
+/* A plus, open a minus. The strokes are 2px thick. */
+summary::after {
+  background-color: var(--color-primary);
+  block-size: 0.75em;
+  clip-path: polygon(0 calc(50% - 1px), calc(50% - 1px) calc(50% - 1px), calc(50% - 1px) 0, calc(50% + 1px) 0, calc(50% + 1px) calc(50% - 1px), 100% calc(50% - 1px), 100% calc(50% + 1px), calc(50% + 1px) calc(50% + 1px), calc(50% + 1px) 100%, calc(50% - 1px) 100%, calc(50% - 1px) calc(50% + 1px), 0 calc(50% + 1px));
+  content: '';
+  inline-size: 0.75em;
+  inset-block: 0;
+  inset-inline-end: calc(var(--space) * 0.75); /* 12px */
+  margin-block: auto;
+  position: absolute;
+}
+
+details[open] > summary::after {
+  clip-path: inset(calc(50% - 1px) 0);
+}
+
+@media (hover: hover) {
+  summary:hover {
+    color: var(--color-primary);
+  }
+}
+
+/* Only while open: the padding would show below a closed summary. */
+details[open]::details-content {
+  padding: 0 calc(var(--space) * 0.75) calc(var(--space) * 0.75); /* 12px */
 }
 
 details > :last-child {
   margin-block-end: 0;
+}
+
+/* High contrast mode replaces background colors, except system colors. */
+@media (forced-colors: active) {
+  summary::after {
+    background-color: canvastext;
+  }
 }
 
 /* Lists
@@ -239,9 +330,10 @@ ol {
 }
 
 /* `menu` is a list of commands, so it looks like a toolbar: side by side,
- * without bullets. Buttons bring their own space above and below. */
+ * without bullets. Buttons bring half of the space between them and all of
+ * the space above and below. */
 menu {
-  column-gap: calc(var(--space) / 2); /* 8px */
+  column-gap: calc(var(--space) / 4); /* 4px */
   display: flex;
   flex-wrap: wrap;
   list-style: none;
@@ -249,7 +341,7 @@ menu {
 }
 
 dt {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 dd {
