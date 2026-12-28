@@ -21,9 +21,8 @@ Link the file in the `head` of your page, no install needed:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@seemann/princss@2/dist/princss.min.css">
 ```
 
-The comment tells people and AI agents who work on the page where to read how
-princss works. `@2` gets the latest 2.x version. For the readable, commented
-file, use `princss.css` instead. Both files are also on
+`@2` gets the latest 2.x version. For the readable, commented file, use
+`princss.css` instead. Both files are also on
 [unpkg](https://unpkg.com/@seemann/princss@2/dist/princss.min.css).
 
 ### With npm
