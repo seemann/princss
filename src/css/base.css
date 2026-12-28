@@ -77,7 +77,7 @@ dialog,
     0 3px 0 -1px var(--color-bg), 0 3px 0 0 var(--color-line),
     0 6px 0 -1px var(--color-bg), 0 6px 0 0 var(--color-line),
     0 9px 0 -1px var(--color-bg), 0 9px 0 0 var(--color-line),
-    0 22px 36px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+    var(--shadow-floating);
   color: var(--color-text);
   padding: calc(var(--space) * 1.5); /* 24px */
 }

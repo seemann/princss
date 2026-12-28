@@ -45,9 +45,25 @@
   --color-line: color-mix(in srgb, var(--color-text) 18%, var(--color-bg));
   --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
 
-  /* The shadows of buttons, fields and dialogs, and the light on buttons.
-   * `transparent` takes them away. */
+  /* The color of all shadows, and the light on buttons. `transparent` takes
+   * them away. */
   --color-shadow: light-dark(var(--color-text), #000);
+
+  /* One shadow for each purpose. Raised lies on the paper: buttons, dropdowns
+   * and the handle of ranges. On dark paper a shadow is hardly visible, so
+   * there it is stronger. */
+  --shadow-raised:
+    0 1px 2px color-mix(in srgb, var(--color-shadow) 25%, transparent),
+    0 3px 6px light-dark(transparent, color-mix(in srgb, var(--color-shadow) 50%, transparent));
+
+  /* Pressed into the paper: fields, checkboxes and radios. */
+  --shadow-sunken: inset 0 2px 4px color-mix(in srgb, var(--color-shadow) 25%, transparent);
+
+  /* A button while it is pressed. */
+  --shadow-pressed: inset 0 2px 5px color-mix(in srgb, var(--color-shadow) 50%, transparent);
+
+  /* Above the page: dialogs and popovers. */
+  --shadow-floating: 0 22px 36px color-mix(in srgb, var(--color-shadow) 50%, transparent);
 
   /* The two fonts, both already on the device: a book face (macOS and iOS,
    * Windows, Linux, Android) and the system font. */

@@ -148,6 +148,10 @@ The rules in full:
   `--color-button`, submit is filled with it. Buttons and fields must not look
   alike: buttons are tinted and raised, fields plain and pressed in. Dropdowns
   are plain and raised.
+- Shadows come from the four properties `--shadow-raised` (lies on the paper),
+  `--shadow-sunken` (pressed into it), `--shadow-pressed` (a button while it is
+  pressed) and `--shadow-floating` (above the page). No rule mixes a shadow of
+  its own.
 - Nested corners: inner radius = outer radius minus the distance between them.
   Buttons and fields are one line of text plus `--space` high.
 - `:hover` styles go inside `@media (hover: hover)`.

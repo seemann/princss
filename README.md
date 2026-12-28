@@ -257,6 +257,15 @@ inherits the text color of the page:
 | `--radius`              | `0.375rem`        | Corners, half of it on small things     |
 | `--radius-button`       | `--radius`        | Corners of buttons                      |
 | `--grid-min`            | `15rem`           | Minimum column width of `.grid`         |
+| `--shadow-raised`       | small, soft       | Buttons, dropdowns, handle of ranges    |
+| `--shadow-sunken`       | small, inside     | Fields, checkboxes, radios              |
+| `--shadow-pressed`      | stronger, inside  | Buttons while they are pressed          |
+| `--shadow-floating`     | large, soft       | Dialogs and popovers                    |
+
+The shadows take a value of `box-shadow`. To remove one, set it to
+`0 0 transparent`, not to `none`, because princss combines it with others.
+All of them use `--color-shadow`. If you change that color only for a part of
+the page, set the shadows there too.
 
 All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
 page to make only that part tighter or looser:

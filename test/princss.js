@@ -613,6 +613,40 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     assert.deepEqual(rules, []);
   });
 
+  test('each shadow has one purpose and one property', async (t) => {
+    const page = await openPage(t);
+    await page.addStyleTag({ content: `:root {
+      --shadow-raised: 1px 0 red;
+      --shadow-sunken: 2px 0 red;
+      --shadow-pressed: 3px 0 red;
+      --shadow-floating: 4px 0 red;
+    }` });
+    await page.evaluate(() => {
+      document.querySelector('main').innerHTML = `<button>x</button><button type="submit">x</button><select><option>x</option></select>
+        <input><input type="date"><textarea></textarea><select multiple></select><input type="checkbox"><input type="radio">
+        <dialog>x</dialog><div popover>x</div>`;
+    });
+    // The property that sets the last shadow: others, like the stack of a dialog, come first.
+    const used = () => page.evaluate(() => [...document.querySelectorAll('main > *')]
+      .map((element) => ['raised', 'sunken', 'pressed', 'floating'][getComputedStyle(element).boxShadow.match(/(\d)px 0px 0px 0px$/)?.[1] - 1]));
+    assert.deepEqual(await used(), [...Array(3).fill('raised'), ...Array(6).fill('sunken'), 'floating', 'floating']);
+
+    await page.hover('main > button');
+    await page.mouse.down();
+    assert.equal((await used())[0], 'pressed');
+    await page.mouse.up();
+  });
+
+  test('a removed shadow leaves the stack of a dialog and the gradient of a dropdown', async (t) => {
+    const page = await openPage(t);
+    const shadows = () => page.evaluate(() => ['dialog', '#select'].map((selector) => getComputedStyle(document.querySelector(selector)).boxShadow));
+    const before = await shadows();
+    await page.addStyleTag({ content: ':root { --shadow-raised: 0 0 transparent; --shadow-floating: 0 0 transparent; }' });
+    const after = await shadows();
+    assert.notDeepEqual(after, before);
+    assert.ok(after.every((shadow) => shadow !== 'none'), after.join(' | '));
+  });
+
   test('`--color-shadow: transparent` makes everything flat', async (t) => {
     const page = await openPage(t);
     const shadows = () => page.evaluate(() => [...document.querySelectorAll('main :is(button, input, select, textarea)')]
