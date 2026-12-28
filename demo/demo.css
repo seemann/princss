@@ -601,8 +601,9 @@ main {
   display: inline;
 }
 
-.demo-nav ul > li + li::before {
-  content: '· ';
+/* After the part, so no line starts with a dot. */
+.demo-nav ul > li:not(:last-child)::after {
+  content: ' ·';
 }
 
 @media (hover: hover) {
