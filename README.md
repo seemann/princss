@@ -195,8 +195,8 @@ If your own background is dark in both modes, also set `color-scheme: dark`
 (see below). Otherwise princss mixes light fields for it, and your light text
 isn't readable on them.
 
-If only a part of the page gets its own base colors, set the colors that
-follow from them there too.
+If only a part of the page gets its own base colors, set the colors and
+shadows that follow from them there too.
 
 The focus ring is visible on light and dark backgrounds. On one of middle
 brightness, like a strong red or brown, set `--color-focus` yourself.
@@ -262,10 +262,16 @@ inherits the text color of the page:
 | `--shadow-pressed`      | stronger, inside  | Buttons while they are pressed          |
 | `--shadow-floating`     | large, soft       | Dialogs and popovers                    |
 
-The shadows take a value of `box-shadow`. To remove one, set it to
-`0 0 transparent`, not to `none`, because princss combines it with others.
-All of them use `--color-shadow`. If you change that color only for a part of
-the page, set the shadows there too.
+One line removes all shadows:
+
+```css
+:root {
+  --color-shadow: transparent;
+}
+```
+
+To change a single one, give it your own `box-shadow`. `0 0 transparent`
+removes it (`none` would also remove the paper edges of dialogs).
 
 All spacing is a multiple of `--space`. Set it on `:root`, or on a part of the
 page to make only that part tighter or looser:
