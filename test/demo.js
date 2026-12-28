@@ -292,6 +292,17 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
     assert.deepEqual(contents, chapters);
   });
 
+  test('the contents fit a phone below the header, with links that are easy to hit', async (t) => {
+    const page = await openPage(t, { viewport: { width: 375, height: 667 } });
+    const { height, room, links } = await page.evaluate(() => ({
+      height: document.querySelector('.demo-nav').offsetHeight,
+      room: innerHeight - document.querySelector('.demo-header').offsetHeight,
+      links: [...document.querySelectorAll('.demo-nav a')].filter((link) => link.checkVisibility()).map((link) => link.offsetHeight),
+    }));
+    assert.ok(height <= room, `${height}px high, room for ${room}px`);
+    assert.ok(links.length > 5 && links.every((link) => link >= 32), `links ${links}`);
+  });
+
   test('every example and chapter without examples ends with a page number', async (t) => {
     const page = await openPage(t);
     const without = await page.evaluate(() => [...document.querySelectorAll('.demo-example, .demo-section:not(:has(.demo-example))')]
