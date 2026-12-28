@@ -36,6 +36,12 @@ body {
   box-sizing: inherit;
 }
 
+/* These boxes bring the space at their end themselves, the last element would
+ * double it. */
+:is(blockquote, details, dialog, fieldset, [popover]) > :last-child {
+  margin-block-end: 0;
+}
+
 /* Hidden
  *
  * Browsers hide `hidden` elements with a plain `display: none`, which every
@@ -87,10 +93,6 @@ dialog,
 [popover]:not(:popover-open),
 dialog:not([open]) {
   display: none;
-}
-
-:is(dialog, [popover]) > :last-child {
-  margin-block-end: 0;
 }
 
 /* A modal dialog dims the page behind it. Popovers keep the page usable, so
