@@ -16,7 +16,7 @@ const browsers = {
 
 // Pages per browser. More at once make Firefox so slow that tests run into the
 // timeout.
-const concurrency = 8;
+const concurrency = 4;
 
 // `load` fills a new page, `examples` selects what holds the examples in it, and
 // `tests` defines the tests. The checks at the end apply to every page.
