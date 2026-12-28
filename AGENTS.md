@@ -57,8 +57,8 @@ version: see `.nvmrc`. Install with `npm ci`.
 
 `test:princss` needs a fresh `npm run build:css`, `test:demo` a fresh
 `npm run build`. Both need an installed Chrome, and Firefox and WebKit from
-`npx playwright-core install firefox webkit`. CI (`.github/workflows/ci.yml`)
-runs on every pull request: lint, `build:css`, `build` and the tests.
+`npx playwright-core install firefox webkit`. CI runs all of it on every pull
+request.
 
 ## Rules for tests
 
@@ -67,12 +67,10 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 - Every fixed bug gets a test that fails without the fix.
 - Every rule in this file that a machine can check is checked in CI, by
   Stylelint or by `npm test`.
-- What princss does is tested in `test/princss.js`, with `dist/princss.min.css`
-  on the plain page `test/elements.html`. What only the demo page does is
-  tested in `test/demo.js`. A test of princss never depends on the demo.
-- Every element, class and input type princss styles is in
-  `test/elements.html` and in an example of the demo. Both files run in
-  Chrome, Firefox and WebKit.
+- What princss does is tested in `test/princss.js` on the plain page
+  `test/elements.html`, what only the demo page does in `test/demo.js`. A test
+  of princss never depends on the demo.
+- Every element, class and input type princss styles is on both pages.
 - Tests check behavior and rules, not taste that only the demo has, like how
   many font sizes it uses.
 - When something can't be tested automatically, like a real iPhone, the pull
@@ -136,9 +134,7 @@ The rules in full:
 - Select: `appearance: base-select` with `::picker-icon` drawn by
   `clip-path`; without support (Firefox) the parent of the select draws the
   same arrow in `::after`. Never draw the arrow with a gradient or a
-  background image. The only one a select has is a soft gradient like
-  the buttons, in Firefox an inner shadow, because the open list takes over the
-  background.
+  background image.
 - Fields (text, date, select, textarea) show the focus ring on every focus
   (`:focus-within`); buttons, checkboxes, radios and links on
   `:focus-visible`. The ring is one line in `--color-focus` with the same

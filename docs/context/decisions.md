@@ -46,7 +46,7 @@ existing package `precss`.
 
 **Why:** Using princss should be as common and simple as possible: a
 readable file for reading and importing, a minified one for linking from a
-CDN or downloading. The tag workflow attaches both to the GitHub release.
+CDN or downloading.
 
 ## Demo on its own subdomain (#2)
 
@@ -98,51 +98,33 @@ helps with, so attribution per commit adds nothing.
 
 ## CI and deploy are separate workflows
 
-**Why:** Pull requests only run `ci.yml`, so they no longer show skipped
-deploy steps. `deploy.yml` runs only on pushes to `master`.
+**Why:** In one workflow, pull requests showed skipped deploy steps.
 **Trade-off:** Deploy runs neither lint nor `build:css`. It relies on
 `master` changing only through pull requests with green CI.
 
 ## The demo is a fairy tale book
 
-**Why:** The texts already played with fairy tales, and the new look is made
-of paper and ink. The page opens with a book: the title on the left, a real
-form on the right. Below it the demo reads like the pages of that book, without
-boxes around the chapters and examples, because frames in frames looked
-restless. Everything stands in one column as wide as a line of text. Before,
-text, examples and code started at three different edges, which looked uneven.
-The contents list the chapters and their parts with page numbers. Every example
-is a page. Chapters open with a light title in the middle; the text below starts at the
-edge, because centered lines are hard to follow. Titles of examples are light
-and italic, so nobody takes them for a part of the example. The HTML opens below
-its example on demand, so the examples come first.
-Tried and dropped: the code on the right or on alternating sides, a spread of an
-open book for every chapter, and contents that stay in the margin.
-The pictures are ink drawings with watercolor (before: flat vector drawings,
-before that: emojis, which look different on every system). Quotes come from
-the public domain (Grimm, Andersen, Perrault), so names from films stay out.
-Only the frame of the page follows the drawings; the examples show princss
-unchanged, so the demo promises nothing the package doesn't have.
+**Why:** The texts play with fairy tales, and the look is made of paper and
+ink. Below the open book the demo reads like its pages: one column as wide as
+a line of text, without boxes, because frames in frames and text, examples and
+code at three different edges looked restless. Titles of examples are light and
+italic, so nobody takes them for a part of the example. The HTML opens on
+demand, so the examples come first. Only the frame of the page follows the
+drawings; the examples show princss unchanged, so the demo promises nothing the
+package doesn't have. Quotes come from the public domain (Grimm, Andersen,
+Perrault), so names from films stay out.
 The header is the running head of the book: one line, with a clock above the
-fold that turns princss off. As a princss button it looked out of place, and a
-ribbon, a bell and a watch hanging into the book looked stuck on.
-Focus in the header is a stroke of the pen, a longer one than the stroke below
-the chosen color scheme. The white plate of princss didn't fit the line; a
-plain ring, corners, a double stroke and a circle were tried and dropped. It
-starts as a hairline the ink runs into; only uncovering it looked dull.
+fold that turns princss off. Focus there is a stroke of the pen, because the
+ring of princss didn't fit the line.
+**Rejected:** Flat vector drawings and emojis, which look different on every
+system. The code on the right or on alternating sides, a spread of an open book
+for every chapter, and contents that stay in the margin. In the header a
+princss button, a ribbon, a bell and a watch hanging into the book. For its
+focus a plain ring, corners, a double stroke and a circle.
 **Trade-off:** The pictures are WebP files instead of small SVGs, because the
-watercolor filters are slow and look different in every browser. The script
-that draws them is in the repository. The page numbers in the contents are
-written by hand, because CSS can't look them up; a test compares them with the
-examples.
-
-## axe checks the demo in CI
-
-**Why:** The contrast rule (4.5:1) had no automatic check, so a changed color
-could break it unnoticed. The demo shows every element. axe started in
-Chrome only and now runs in three browsers, see "Fixed rules for tests" below.
-**Trade-off:** axe doesn't see everything: hover and focus colors still need a
-look by hand.
+watercolor filters are slow and look different in every browser. The page
+numbers in the contents are written by hand, because CSS can't look them up; a
+test compares them with the examples.
 
 ## `hidden` always hides
 
@@ -155,30 +137,24 @@ same.
 is the only exception to "your own styles always win". To show an element,
 remove the attribute.
 
-## The test checks the page width at 375px
-
-**Why:** Single elements, like date and file fields or hidden text in a wide
-table, have pushed the page wider than a phone more than once. Nobody noticed
-until they looked at a narrow screen.
-**Trade-off:** It only finds what the demo shows.
-
 ## Fixed rules for tests
 
 **Why:** Whether a change got a test depended on what the agent found
-sensible at the time. The rules in `AGENTS.md` settle that, and exceptions are
-up to the maintainer. princss promises the same result in Chrome, Firefox and
-Safari, so the tests run in all three. They use `node --test`, which needs no
-dependency.
+sensible at the time. The rules in `AGENTS.md` settle that. princss promises
+the same result in Chrome, Firefox and Safari, so the tests run in all three.
+They use `node --test`, which needs no dependency. axe checks the contrast
+rule, and the width at 375px is tested because date fields, file fields and
+hidden text in wide tables have pushed the page wider than a phone more than
+once.
 **Trade-off:** CI downloads Firefox and WebKit on every run. WebKit on Linux is
 close to Safari, but not the same: a real iPhone still needs a check by hand.
+The tests only find what the two test pages show.
 
 ## princss and the demo are tested apart
 
-**Why:** All tests used to open the demo. They checked princss mixed with
-`demo.css`, not the file that goes to npm, and a new example in the demo could
-break a test of princss. Now princss is tested on a plain page of its own. The
-tests that only fixed the taste of the demo (how many font sizes, how far apart
-chapters are, light or italic titles) are gone: they only failed when the taste changed.
+**Why:** Tests on the demo check princss mixed with `demo.css`, not the file
+that goes to npm, and a new example could break a test of princss. So princss
+has a plain page of its own.
 **Trade-off:** A new element goes into two pages, the demo and
 `test/elements.html`. A test tells when one is missing.
 
@@ -222,21 +198,17 @@ something.
 
 ## Text in a book face, controls in the system font
 
-**Why:** A book is recognized by its text, so with a serif only in the
-headings (before) the page still looked like an app. Now everything you read
-is set in a book face from the device, without loading a font. The list names
-faces of the same kind on macOS, iOS, Windows, Linux and Android, so pages
-look related, not identical. What you use (buttons, fields, labels) and tables
-stay in the system font: it is easier to read when small and looks at home on
-every device. The `caption` of a table is its title, so it is set like one.
-Book faces look smaller, so text is 18px and controls are 16px.
-The ratios between headings became a bit smaller in return, so headings kept
-about their size. As with the colors, `--font-serif` and `--font-sans` name
-the fonts, `--font-body`, `--font-heading` and `--font-interface` say where
-they are used. The last one is not called `controls`, because it covers
-tables, too.
-**Trade-off:** Setting only `--font-body` no longer changes buttons and
-fields. Small apps with little text get the book face, too, until they set it.
+**Why:** A book is recognized by its text: with a serif only in the headings
+the page looked like an app. So everything you read is set in a book face from
+the device, without loading a font. The list names faces of the same kind on
+macOS, iOS, Windows, Linux and Android, so pages look related, not identical.
+What you use (buttons, fields, labels) and tables stay in the system font: it
+is easier to read when small and looks at home on every device. The `caption`
+of a table is its title, so it is set like one. Book faces look smaller, so
+text is 18px and controls are 16px. `--font-interface` is not called
+`controls`, because it covers tables, too.
+**Trade-off:** Setting only `--font-body` doesn't change buttons and fields.
+Small apps with little text get the book face, too, until they set it.
 
 ## The line length is in `em`, not in `ch`
 
@@ -254,13 +226,11 @@ half, one or two times `--space`.
 
 ## Line heights are factors, two font weights
 
-**Why:** princss reacts to changed properties and font sizes, so line heights
-are factors without a unit. Rounded to a quarter of `--space` (before), they
-became fixed lengths: larger text inside of a paragraph or list inherited them
-and overlapped, and with `--space: 0px` text had no height at all. Inline code
-doesn't stretch its line, so text keeps an even rhythm. Emphasis uses the
-weight 600 everywhere; 500 looks like normal text in fonts without that weight,
-such as Segoe UI on Windows. `b` and `strong` stay bold.
+**Why:** As lengths, line heights don't grow with larger text inside of a
+paragraph or list, so it overlapped, and with `--space: 0px` text had no height
+at all. Inline code doesn't stretch its line, so text keeps an even rhythm.
+Emphasis uses the weight 600 everywhere; 500 looks like normal text in fonts
+without that weight, such as Segoe UI on Windows. `b` and `strong` stay bold.
 
 ## Headings are not bold
 
@@ -273,31 +243,28 @@ is a heading.
 
 ## Controls lie on the paper, the page stays flat
 
-**Why:** What you can use should stand out a little from what you read.
-Buttons get light on the upper edge, a gradient, a soft shadow and a fine line
-inside, fields a shadow inwards. On dark paper a shadow is hardly visible, so
-there the light and the gradient do most of the work. Everything else is flat paper. `--color-shadow:
-transparent` takes shadows and gradients away.
+**Why:** What you can use should stand out a little from what you read. On dark
+paper a shadow is hardly visible, so there the light on the upper edge and the
+gradient do most of the work. `--color-shadow: transparent` takes shadows and
+gradients away.
 
 ## Four shadows, named after their purpose
 
-**Why:** The shadow color was mixed in nine strengths (3 to 80%), and nobody
-could tell which one belonged to what. Now each purpose has one property: raised,
-sunken, pressed and floating, with 25 or 50% of `--color-shadow`. The gradients
-of buttons and dropdowns are no shadows and keep their own values. A pressed
-button has one shadow for light and dark buttons, so it is also easier to see on
-touch screens, where the colors of hover are missing.
+**Why:** With a mix of strengths in every rule nobody could tell which one
+belonged to what. Now each purpose has one property. The gradients of buttons
+and dropdowns are no shadows and keep their own values. A pressed button has one
+shadow for light and dark buttons, so it is also easy to see on touch screens,
+where the colors of hover are missing.
 **Trade-off:** The properties are computed on `:root`. A part of the page with its
 own `--color-shadow` has to set them again, like `--color-button`.
 
 ## Buttons are tinted, fields are plain
 
-**Why:** Buttons and fields had the same ground, border, line and height. Next
-to each other, as in a search form, they were hard to tell apart. Now two
-things differ: buttons are tinted and lie on the paper, fields are plain and
-pressed into it, without the fine line. Dropdowns are opened, not typed into,
-so they are plain like fields but lie on the paper. Thin lines look weaker in
-the dark, so the borders and grounds of fields differ more from the page there.
+**Why:** With the same ground, border and height they were hard to tell apart
+next to each other, as in a search form. So two things differ: the tint, and
+raised or pressed in. Dropdowns are opened, not typed into, so they are plain
+like fields but raised. Thin lines look weaker in the dark, so the borders and
+grounds of fields differ more from the page there.
 
 ## All buttons are one family
 
@@ -313,10 +280,9 @@ check its own `--color-button`.
 
 ## Focus is one line, the same everywhere
 
-**Why:** It used to look like a bookplate, with a plate of paper behind the
-element. On a dark area of a light page the plate made the light text
-unreadable, because CSS can't ask for the color of the ground. A line of 2px
-with a gap of 2px changes nothing inside of the element, so it works on every
+**Why:** A line of 2px with a gap of 2px changes nothing inside of the element,
+so it works on every ground. A plate behind the element made light text on a
+dark area of a light page unreadable, because CSS can't ask for the color of the
 ground. `--color-focus` is as bright as a middle gray, which is at least 3:1 on
 light and on dark grounds, and also in the wrong color scheme.
 **Rejected:** Paper in the color of the text or half transparent, brackets,
@@ -331,9 +297,8 @@ fields grow out of the page.
 **Why:** Filling the button with its text color works with any `--color-button`
 and keeps its contrast. On a touch screen a button would stay swapped after a
 tap, so hover styles only apply where the pointer can hover. Pressed, a button
-keeps the colors of hover and only sinks in. It used to go back to its normal
-colors, from the time before the shadow, when that was the only sign of being
-pressed; with the shadow the colors jumped too much.
+keeps the colors of hover and only sinks in; going back to its normal colors
+jumped too much.
 **Exception:** Submit is already filled, so it turns to ink, in the dark to
 white. Swapped, it would look like the normal button next to it; a slightly
 darker brown was hardly visible.
@@ -351,17 +316,16 @@ color.
 
 ## Red is for links and states, code is ink
 
-**Why:** Code used to be set in the primary color and looked like a link.
-Now code, keys and highlighted text keep the text color; the primary color
-marks what you can click and what is active.
+**Why:** Code in the primary color looked like a link. So code, keys and
+highlighted text keep the text color; the primary color marks what you can
+click and what is active.
 
 ## Elements inside of a text set both colors or neither
 
-**Why:** `small` was muted and `mark` inherited its text color on a ground of its
-own. On a filled button or a dark part of the page both were hard to read. An
-exception for buttons was tried and dropped: it left dark parts as they were. Now
-`small` is only smaller, and `mark` brings its text color like `code`. Links keep
-their own color, because it shows what you can click.
+**Why:** On a filled button or a dark part of the page a muted `small` or a
+`mark` with only a ground was hard to read. An exception for buttons was tried
+and dropped: it left dark parts as they were. Links keep their own color,
+because it shows what you can click.
 
 ## Quotes are indented, without a line
 
@@ -379,14 +343,12 @@ text inside of inputs.
 
 ## Details are a flat sheet with a plus
 
-**Why:** Details open a piece of text, a dropdown selects a value. They
-used to share ground, border, shadow, line and arrow with dropdowns and
-couldn't be told apart. Now they are a flat sheet with a thin border, a title
-in the book face and a plus that becomes a minus; the arrow belongs to
-dropdowns. Tried and dropped: plain lines with the triangle of the browser,
-which looked like text, and an arrow in front of the title. The plus is placed
-on its own instead of with flexbox, so a link or bold word in a summary stays
-in the text.
+**Why:** Details open a piece of text, a dropdown selects a value, so they must
+not look alike. The arrow and the shadow belong to dropdowns. The plus is
+placed on its own instead of with flexbox, so a link or bold word in a summary
+stays in the text.
+**Rejected:** Plain lines with the triangle of the browser, which looked like
+text, and an arrow in front of the title.
 
 ## Tables are set like in a book
 
@@ -405,10 +367,9 @@ tried and dropped: at round corners the gap got wider and looked like a lip.
 
 **Why:** Agents solve one task at a time, and the shortest change is often a
 copy or an exception. Each is reasonable alone, together they make the code
-worse. With the look of 2.0.0 the minified file grew from 2.7 to 4.6 KB with
-gzip without anyone watching it, and a cleanup at the end removed 95 lines
-without changing the look. So agents tidy up with every change, a test limits
-the size, and the structure gets a look before each release.
+worse: the look of 2.0.0 took the minified file from 2.7 to 4.6 KB with gzip
+without anyone watching it, and a cleanup then removed 95 lines without changing
+the look.
 **Trade-off:** Size says little about quality, the limit only makes growth a
 decision. There is no test for repeated code, because CSS needs some
 repetition, for example for browsers that drop selectors they don't know.
