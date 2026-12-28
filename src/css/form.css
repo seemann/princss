@@ -188,18 +188,6 @@ textarea {
   padding-inline: calc(var(--space) * 0.75); /* 12px */
 }
 
-/* A dropdown is opened, not typed into: it lies on the paper and has the fine
- * line of a button. `:where()` keeps the specificity low, so disabled ones can
- * lie flat. */
-select:where(:not([multiple], [size]:not([size='1']))) {
-  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
-  background-origin: border-box;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
-  cursor: pointer;
-  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
-  outline-offset: -4px;
-}
-
 /* A color field is a field with the color in its mount. */
 [type='color'] {
   background-color: var(--color-surface);
@@ -274,12 +262,22 @@ textarea {
  * of options always stays native.
  */
 
-/* Only dropdowns: list boxes show their options and need no arrow. */
-@supports (appearance: base-select) {
-  /* A long option in a narrow select breaks onto a second line in Chrome. The
-   * fixed height and the clipping hide it, so the select stays one line high
-   * and the arrow stays visible. */
-  select:where(:not([multiple], [size]:not([size='1']))) {
+/* A dropdown is opened, not typed into: it lies on the paper and has the fine
+ * line of a button. List boxes show their options, so they stay plain fields
+ * without an arrow. `:where()` keeps the specificity low, so disabled dropdowns
+ * can lie flat. */
+select:where(:not([multiple], [size]:not([size='1']))) {
+  background-image: linear-gradient(transparent 40%, color-mix(in srgb, var(--color-shadow) 3%, transparent));
+  background-origin: border-box;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+  cursor: pointer;
+  outline: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  outline-offset: -4px;
+
+  @supports (appearance: base-select) {
+    /* A long option in a narrow select breaks onto a second line in Chrome. The
+     * fixed height and the clipping hide it, so the select stays one line high
+     * and the arrow stays visible. */
     align-items: start;
     appearance: base-select;
     block-size: calc(1lh + var(--space)); /* 40px */
@@ -288,43 +286,39 @@ textarea {
     overflow: clip;
     overflow-clip-margin: content-box;
     overflow-wrap: anywhere;
+
+    /**
+     * A chevron cut out of a box with `clip-path`, so it never reaches out
+     * of its box like a turned one would. Safari on iOS cut off its tip.
+     * The shape is symmetric, so it needs no care in RTL.
+     */
+    &::picker-icon {
+      background-color: currentcolor;
+      block-size: 0.55em;
+      clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
+      content: '';
+      flex-shrink: 0;
+      inline-size: 0.75em;
+      margin: 0;
+      margin-block: auto;
+      margin-inline-start: calc(var(--space) / 2); /* 8px */
+
+      /* Safari pads the icon and moves it up by default. */
+      padding: 0;
+
+      /* High contrast mode replaces background colors, except system colors. */
+      @media (forced-colors: active) {
+        background-color: canvastext;
+      }
+    }
   }
 
   /**
-   * A chevron cut out of a box with `clip-path`, so it never reaches out
-   * of its box like a turned one would. Safari on iOS cut off its tip.
-   * The shape is symmetric, so it needs no care in RTL.
+   * Firefox ignores the line height of dropdowns, so they come out shorter
+   * than the other fields. Give them the same height: one line and the
+   * padding, which includes the border.
    */
-  select::picker-icon {
-    background-color: currentcolor;
-    block-size: 0.55em;
-    clip-path: polygon(0 0, 50% calc(100% - 0.18em), 100% 0, 100% 0.18em, 50% 100%, 0 0.18em);
-    content: '';
-    flex-shrink: 0;
-    inline-size: 0.75em;
-    margin: 0;
-    margin-block: auto;
-    margin-inline-start: calc(var(--space) / 2); /* 8px */
-
-    /* Safari pads the icon and moves it up by default. */
-    padding: 0;
-  }
-
-  /* High contrast mode replaces background colors, except system colors. */
-  @media (forced-colors: active) {
-    select::picker-icon {
-      background-color: canvastext;
-    }
-  }
-}
-
-/**
- * Firefox ignores the line height of dropdowns, so they come out shorter
- * than the other fields. Give them the same height: one line and the
- * padding, which includes the border.
- */
-@supports not (appearance: base-select) {
-  select:where(:not([multiple], [size]:not([size='1']))) {
+  @supports not (appearance: base-select) {
     /* The list takes over the background, so an inner shadow stands in for
      * the gradient. */
     background-image: none;
@@ -333,7 +327,9 @@ textarea {
       0 1px 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
     min-block-size: calc(1em * var(--line-height) + var(--space));
   }
+}
 
+@supports not (appearance: base-select) {
   /* The native arrow sticks to the edge and can't be moved. The parent draws
    * the chevron instead, and anchor positioning puts it on the select. That
    * works for one select per parent, others keep the native arrow. */
