@@ -80,6 +80,26 @@ runs on every pull request: lint, `build:css`, `build` and the tests.
 - Only the maintainer decides about exceptions: skipping a test or not
   writing one.
 
+## Rules for the long run
+
+The code should get better with every change, not worse:
+
+- Aim for the simplest code after the change, not for the smallest change. Fix
+  the cause where it is defined instead of adding an exception next to it.
+- If the code makes a change hard, tidy it up first, in a separate commit that
+  doesn't change the look.
+- Before the same value or selector is written a third time, bring it together,
+  or say in a comment why that doesn't work.
+- Custom properties, classes and the elements princss styles are a promise to
+  the pages that use it. Add one only for a real need. Removing or renaming one
+  is a major version.
+- Before you are done, read the whole files you changed, not only the diff, and
+  remove what the change made unnecessary. Tell the maintainer in one sentence
+  what got simpler and what got more complicated. Name problems outside of the
+  task, but don't fix them along the way.
+- `dist/princss.min.css` stays below 5 KB with gzip. Only the maintainer raises
+  the limit.
+
 ## Rules for the code
 
 Stylelint (`stylelint.config.js`) enforces formatting, alphabetical property
@@ -98,6 +118,9 @@ The rules in full:
 - Make values themeable through the custom properties in
   `src/css/variables.css` (`--space`, `--radius`, `--font-size`, …). Spacing
   is a multiple of `--space`; spacing that belongs to text uses `em`.
+- No fixed pixels for sizes and spacing, they follow the custom properties.
+  Pixels are only for thin lines, the focus ring, shadows and the small gaps
+  that belong to them.
 - What you read is set in `--font-body`, headings and table titles (`caption`)
   in `--font-heading`, what you use (buttons, fields, labels) and the tables
   themselves in `--font-interface` at `--font-size-interface`. Rules use these, never `--font-serif` or
@@ -174,12 +197,16 @@ The rules in full:
 
 ### Prepare a release
 
-1. Bump `version` in `package.json` and `package-lock.json` in a pull
+1. Look at the files that changed most since the last release and propose at
+   most three improvements of their structure. The maintainer picks. Each
+   becomes a pull request of its own that doesn't change the look, checked with
+   screenshots before and after.
+2. Bump `version` in `package.json` and `package-lock.json` in a pull
    request (semver: changes that existing pages have to adapt to are major,
    new elements or properties are minor, fixes are patch).
-2. For a new major version, also change it in the CDN links in `README.md` and
+3. For a new major version, also change it in the CDN links in `README.md` and
    `index.html` and rewrite "Upgrade from" in `README.md`.
-3. After the merge, ask the maintainer to run `npm publish` and push the tag
+4. After the merge, ask the maintainer to run `npm publish` and push the tag
    `v<version>`. The tag triggers `.github/workflows/release.yml`.
 
 ## Done means
