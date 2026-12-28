@@ -37,7 +37,9 @@ the package. The theme switch works with `:has()` on radio buttons; a small
 inline script at the end of `index.html` only remembers the choice and updates
 `theme-color`. The same script fills the code block of every
 `.demo-example` from the HTML in its `.demo-example-preview`, so examples
-are written once, and marks code that is longer than its block, so it fades out.
+are written once. The code sits in a closed `details` below the example. CSS
+counts the pages below the examples; the numbers in the contents are written
+into `index.html`.
 
 `public/` holds the pictures, the icons of the chapters and controls
 (`icons.svg`), the video, `favicon.svg`, `apple-touch-icon.png` and `og.png`,

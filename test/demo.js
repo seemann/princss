@@ -206,27 +206,30 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
     assert.equal(await scrollY(), 3000, 'tab');
   });
 
-  test('the code of an example stands next to it, centered and never higher than 18rem', async (t) => {
-    const page = await openPage(t, { viewport: { width: 1280, height: 900 } });
-    const examples = await page.evaluate(() => [...document.querySelectorAll('.demo-example')].map((example) => {
-      const code = example.querySelector('.demo-example-code');
-      const [first, last, box] = [example.firstElementChild, example.querySelector('.demo-example-preview'), code].map((element) => element.getBoundingClientRect());
+  test('the HTML of an example is closed at first and opens below it, as wide and at most half a screen high', async (t) => {
+    const page = await openPage(t);
+    const examples = () => page.evaluate(() => [...document.querySelectorAll('.demo-example')].map((example) => {
+      const [preview, details, pre] = ['.demo-example-preview', '.demo-example-code', '.demo-example-code > pre'].map((selector) => example.querySelector(selector));
+      const [above, box] = [preview, pre].map((element) => element.getBoundingClientRect());
       return {
-        name: code.ariaLabel,
-        beside: box.left >= last.right,
-        off: Math.abs((first.top + last.bottom) - (box.top + box.bottom)) / 2,
-        height: box.height,
-        // Only code that goes on below fades out there.
-        fades: code.classList.contains('demo-example-code-long') === code.scrollHeight > code.clientHeight + 1,
+        name: pre.ariaLabel,
+        summary: details.querySelector('summary').ariaLabel,
+        open: details.open,
+        visible: pre.checkVisibility({ contentVisibilityAuto: true }) && box.height > 0,
+        fits: box.top >= above.bottom && Math.abs(box.left - above.left) <= 1 && Math.abs(box.right - above.right) <= 1 && box.height <= innerHeight / 2 + 1,
+        code: pre.textContent.startsWith('<'),
       };
     }));
-    assert.ok(examples.length > 10);
-    assert.deepEqual(examples.filter(({ beside, off, height, fades }) => !beside || off > 1 || height > 288 || !fades), []);
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const open = await examples();
+      assert.ok(open.length > 10);
+      assert.deepEqual(open.filter(({ name, summary, visible, fits, code }) => !visible || !fits || !code || !name.startsWith('HTML for ') || name !== summary), [], `${width}px wide`);
+    }
 
-    await page.setViewportSize({ width: 375, height: 800 });
-    const below = await page.evaluate(() => [...document.querySelectorAll('.demo-example')]
-      .every((example) => example.querySelector('.demo-example-code').getBoundingClientRect().top >= example.querySelector('.demo-example-preview').getBoundingClientRect().bottom));
-    assert.ok(below, 'on a narrow screen the code follows below');
+    // `openPage` opens all details.
+    await page.reload();
+    assert.deepEqual((await examples()).filter(({ open }) => open), []);
   });
 
   test('every example has a title', async (t) => {
@@ -253,23 +256,46 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
     }
   });
 
-  test('every picture and icon of the demo exists, the contents list every chapter', async (t) => {
+  test('every picture and icon of the demo exists', async (t) => {
     const page = await openPage(t);
-    const { broken, chapters, contents } = await page.evaluate(async () => {
+    const broken = await page.evaluate(async () => {
       const icons = new DOMParser().parseFromString(await (await fetch('./icons.svg')).text(), 'image/svg+xml');
       const images = [...document.images];
       for (const image of images) image.loading = 'eager';
       await Promise.allSettled(images.map((image) => image.decode()));
-      return {
-        broken: [
-          ...images.filter((image) => !image.naturalWidth).map((image) => image.src),
-          ...[...document.querySelectorAll('use')].map((use) => use.getAttribute('href')).filter((href) => !icons.getElementById(href.split('#')[1])),
-        ],
-        chapters: [...document.querySelectorAll('main > section')].map(({ id }) => `#${id}`),
-        contents: [...document.querySelectorAll('.demo-nav a')].map((link) => link.getAttribute('href')),
-      };
+      return [
+        ...images.filter((image) => !image.naturalWidth).map((image) => image.src),
+        ...[...document.querySelectorAll('use')].map((use) => use.getAttribute('href')).filter((href) => !icons.getElementById(href.split('#')[1])),
+      ];
     });
     assert.deepEqual(broken, []);
+  });
+
+  // The page numbers are written into the contents, because CSS can't look them up.
+  test('the contents list every chapter with its page and its parts', async (t) => {
+    const page = await openPage(t);
+    const { chapters, contents } = await page.evaluate(() => {
+      const text = (element) => element.textContent.trim();
+      let next = 1;
+      return {
+        // Every example is a page, a chapter without examples is one, too.
+        chapters: [...document.querySelectorAll('main > section')].map((section) => {
+          const page = next;
+          next += section.querySelectorAll('.demo-example').length || 1;
+          const parts = [...section.querySelectorAll(':scope > h3, :scope > .demo-example > h3')].map((title) => `#${(title.closest('.demo-example') ?? title).id} ${text(title)}`);
+          return [`#${section.id} ${text(section.querySelector('h2'))} ${page}`, ...(parts.length > 1 ? parts : [])];
+        }),
+        contents: [...document.querySelectorAll('.demo-nav > ol > li')].map((item) => [...item.querySelectorAll('a')].map((link) => `${link.getAttribute('href')} ${text(link).replace(/\s+/g, ' ')}`)),
+      };
+    });
+    assert.ok(chapters.length > 5);
     assert.deepEqual(contents, chapters);
+  });
+
+  test('every example and chapter without examples ends with a page number', async (t) => {
+    const page = await openPage(t);
+    const without = await page.evaluate(() => [...document.querySelectorAll('.demo-example, .demo-section:not(:has(.demo-example))')]
+      .filter((element) => !getComputedStyle(element, '::after').content.includes('counter(')).map((element) => element.id));
+    assert.deepEqual(without, []);
   });
 });

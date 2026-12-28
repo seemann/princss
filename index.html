@@ -90,18 +90,64 @@
     </section>
 
     <div class="layout">
-      <nav class="demo-nav" aria-label="Contents">
+      <nav class="demo-nav" aria-labelledby="contents-title">
+        <h2 id="contents-title">Contents</h2>
         <ol>
-          <li><a href="#start">Getting started</a></li>
-          <li><a href="#colors">Colors</a></li>
-          <li><a href="#typography">Typography</a></li>
-          <li><a href="#button">Button</a></li>
-          <li><a href="#dialog">Dialog</a></li>
-          <li><a href="#form">Form</a></li>
-          <li><a href="#table">Table</a></li>
-          <li><a href="#media">Media</a></li>
-          <li><a href="#layout">Layout</a></li>
-          <li><a href="#utilities">Utilities</a></li>
+          <li>
+            <a href="#start">Getting started <span>1</span></a>
+            <ul>
+              <li><a href="#add-princss">Add princss</a></li>
+              <li><a href="#make-it-yours">Make it yours</a></li>
+              <li><a href="#add-your-own-styles">Add your own styles</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#colors">Colors <span>2</span></a>
+          </li>
+          <li>
+            <a href="#typography">Typography <span>3</span></a>
+            <ul>
+              <li><a href="#example-headings">Headings</a></li>
+              <li><a href="#example-text">Text</a></li>
+              <li><a href="#example-inline-elements">Inline elements</a></li>
+              <li><a href="#example-details">Details</a></li>
+              <li><a href="#example-lists">Lists</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#button">Button <span>8</span></a>
+          </li>
+          <li>
+            <a href="#dialog">Dialog <span>9</span></a>
+          </li>
+          <li>
+            <a href="#form">Form <span>10</span></a>
+            <ul>
+              <li><a href="#example-inputs">Inputs</a></li>
+              <li><a href="#example-textarea">Textarea</a></li>
+              <li><a href="#example-select">Select</a></li>
+              <li><a href="#example-progress-and-meter">Progress and meter</a></li>
+              <li><a href="#example-checkbox">Checkbox</a></li>
+              <li><a href="#example-radio">Radio</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#table">Table <span>16</span></a>
+          </li>
+          <li>
+            <a href="#media">Media <span>17</span></a>
+          </li>
+          <li>
+            <a href="#layout">Layout <span>18</span></a>
+          </li>
+          <li>
+            <a href="#utilities">Utilities <span>19</span></a>
+            <ul>
+              <li><a href="#example-text-alignment">Text alignment</a></li>
+              <li><a href="#example-truncate">Truncate</a></li>
+              <li><a href="#example-visually-hidden">Visually hidden</a></li>
+            </ul>
+          </li>
         </ol>
       </nav>
 
@@ -111,7 +157,7 @@
         <p>Add one stylesheet and your plain HTML is ready for the ball. Most elements need no class.</p>
         <p>Curious what princss does for you? Press “Strike midnight” at the top to see the examples in the browser’s own styles.</p>
 
-        <h3>Add princss</h3>
+        <h3 id="add-princss">Add princss</h3>
         <details name="install" open>
           <summary>From a CDN</summary>
           <p>Link the file in the <code>head</code> of your page, no install needed:</p>
@@ -129,7 +175,7 @@
           <p>Get <code>princss.css</code> to read and edit, or the smaller <code>princss.min.css</code>, from the <a href="https://github.com/seemann/princss/releases/latest">latest release</a>.</p>
         </details>
 
-        <h3>Make it yours</h3>
+        <h3 id="make-it-yours">Make it yours</h3>
         <p>Colors, fonts, font size, line height, spacing, corners and the page width are custom properties. Override them in your own CSS:</p>
         <pre tabindex="0"><code>:root {
   --color-primary: light-dark(#7048E8, #B197FC);
@@ -138,7 +184,7 @@
 }</code></pre>
         <p>The README lists all <a href="https://github.com/seemann/princss#colors">colors</a> and <a href="https://github.com/seemann/princss#other-custom-properties">other custom properties</a>.</p>
 
-        <h3>Add your own styles</h3>
+        <h3 id="add-your-own-styles">Add your own styles</h3>
         <p>All of princss sits in the cascade layer <code>princss</code>. Your own styles outside a layer always win, whatever their selector or load order. If you use layers yourself, set the order before any stylesheet loads, with princss first:</p>
         <pre tabindex="0"><code>@layer princss, app;</code></pre>
         <p>The one exception is the <code>hidden</code> attribute: it always hides an element, even if your own styles set <code>display</code>. To show the element, remove the attribute.</p>
@@ -163,7 +209,7 @@
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#feather"/></svg> Typography</h2>
         <p>Headings, text, quotes, code, lists and details need no class. Headings scale with <code>--font-size</code>, and lines of text end at <code>--measure</code>, about 65 characters. Put buttons in a <code>menu</code> to get a toolbar.</p>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-headings">
           <h3>Headings</h3>
           <div class="demo-example-preview">
             <h1>Heading 1</h1>
@@ -173,10 +219,10 @@
             <h5>Heading 5</h5>
             <h6>Heading 6</h6>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-text">
           <h3>Text</h3>
           <div class="demo-example-preview">
             <p>Once upon a time there was a stylesheet that was <strong>small</strong>, <em>simple</em> and had <a href="#">beautiful links</a>.</p>
@@ -194,10 +240,10 @@
             <pre tabindex="0">Rapunzel, Rapunzel,
     let down your hair to me.</pre>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-inline-elements">
           <h3>Inline elements</h3>
           <div class="demo-example-preview">
             <p>
@@ -208,10 +254,10 @@
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentcolor" aria-hidden="true"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg> svg
             </p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-details">
           <h3>Details</h3>
           <div class="demo-example-preview">
             <details>
@@ -223,10 +269,10 @@
               <p>At the west gate. After midnight, pumpkins go to the field next door.</p>
             </details>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-lists">
           <h3>Lists</h3>
           <div class="demo-example-preview">
             <ul>
@@ -270,7 +316,7 @@
             </menu>
 
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -278,7 +324,7 @@
       <section id="button" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#crown"/></svg> Button</h2>
         <p>Buttons share one look, whether they are a <code>button</code>, an <code>input</code> or part of a file field. Text, border and tint come from <code>--color-button</code>, and buttons with <code>type="submit"</code> are filled with it. Reset buttons use the muted color. Set <code>--color-button</code> on a button to give it its own color. To make a link look like a button, add <code>.button</code>.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-kinds-of-buttons">
           <h3>Kinds of buttons</h3>
           <div class="demo-example-preview">
             <button>Button</button>
@@ -288,7 +334,7 @@
             <button disabled>Disabled</button>
             <button style="--color-button: light-dark(#B3261E, #FFA08C)">Delete</button>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -296,7 +342,7 @@
       <section id="dialog" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#mirror"/></svg> Dialog</h2>
         <p>Dialogs and popovers need no class and use the page colors. The buttons below open them without JavaScript.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-dialog-and-popover">
           <h3>Dialog and popover</h3>
           <div class="demo-example-preview">
             <button command="show-modal" commandfor="invitation">Open the invitation</button>
@@ -314,7 +360,7 @@
               <button popovertarget="wish" popovertargetaction="hide">Close</button>
             </div>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -322,7 +368,7 @@
       <section id="form" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#letter"/></svg> Form</h2>
         <p>Text fields, selects and textareas share one look and fill the available width. Put checkboxes and radios inside their label, so both line up. If the text has a link or bold words in it, wrap the whole text in a <code>span</code>.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-inputs">
           <h3>Inputs</h3>
           <div class="demo-example-preview">
             <fieldset>
@@ -406,9 +452,9 @@
               </div>
             </fieldset>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
-        <div class="demo-example">
+        <div class="demo-example" id="example-textarea">
           <h3>Textarea</h3>
           <div class="demo-example-preview">
             <p>
@@ -421,9 +467,9 @@
               <textarea id="textarea-disabled" name="textarea-disabled" placeholder="Sealed with wax" rows="4" disabled></textarea>
             </p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
-        <div class="demo-example">
+        <div class="demo-example" id="example-select">
           <h3>Select</h3>
           <div class="demo-example-preview">
             <p>
@@ -452,9 +498,9 @@
               </select>
             </p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
-        <div class="demo-example">
+        <div class="demo-example" id="example-progress-and-meter">
           <h3>Progress and meter</h3>
           <div class="demo-example-preview">
             <p>
@@ -467,9 +513,9 @@
               <meter id="meter" min="0" max="100" low="30" high="80" optimum="100" value="60">60 %</meter>
             </p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
-        <div class="demo-example">
+        <div class="demo-example" id="example-checkbox">
           <h3>Checkbox</h3>
           <div class="demo-example-preview">
             <p>
@@ -493,9 +539,9 @@
               </label>
             </p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
-        <div class="demo-example">
+        <div class="demo-example" id="example-radio">
           <h3>Radio</h3>
           <div class="demo-example-preview">
             <fieldset>
@@ -523,7 +569,7 @@
               </p>
             </fieldset>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -531,7 +577,7 @@
       <section id="table" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#table"/></svg> Table</h2>
         <p>Tables fill the available width. Wrap wide ones in <code>.table-scroll</code>, so they scroll sideways on small screens. Add <code>.text-end</code> to the cells of a column with numbers, so the digits line up.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-text-and-numbers">
           <h3>Text and numbers</h3>
           <div class="demo-example-preview">
             <div class="table-scroll" tabindex="0" role="region" aria-labelledby="places-caption">
@@ -614,7 +660,7 @@
             </table>
 
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -622,7 +668,7 @@
       <section id="media" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#picture"/></svg> Media</h2>
         <p>Images, videos, canvas, SVG and iframes never grow wider than their container. Set <code>width</code> and <code>height</code> on images, so the page doesn’t jump while they load.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-images-video-and-more">
           <h3>Images, video and more</h3>
           <div class="demo-example-preview">
             <figure>
@@ -662,7 +708,7 @@
             </div>
 
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -670,7 +716,7 @@
       <section id="layout" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#tower"/></svg> Layout</h2>
         <p><code>.layout</code> centers the page and limits its width. <code>.grid</code> fits as many columns as there is room for, each at least <code>--grid-min</code> wide, without a media query. For your own media queries, use the same breakpoints as princss: <code>(width &gt;= 48rem)</code> and <code>(width &gt;= 64rem)</code>.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-grid">
           <h3>Grid</h3>
           <div class="demo-example-preview">
             <div class="grid">
@@ -701,7 +747,7 @@
             </div>
 
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -709,25 +755,25 @@
       <section id="utilities" class="demo-section">
         <h2><svg class="demo-icon" aria-hidden="true"><use href="./icons.svg#key"/></svg> Utilities</h2>
         <p>A few helper classes for alignment, overflow and accessibility.</p>
-        <div class="demo-example">
+        <div class="demo-example" id="example-text-alignment">
           <h3>Text alignment</h3>
           <div class="demo-example-preview">
             <p class="text-start"><code>.text-start</code></p>
             <p class="text-center"><code>.text-center</code></p>
             <p class="text-end"><code>.text-end</code></p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-truncate">
           <h3>Truncate</h3>
           <div class="demo-example-preview">
             <p class="truncate"><code>.truncate</code> The prince searched every house in the kingdom for the girl whose foot fit the glass slipper, and he did not rest until he had found her.</p>
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
-        <div class="demo-example">
+        <div class="demo-example" id="example-visually-hidden">
           <h3>Visually hidden</h3>
           <div class="demo-example-preview">
             <p>
@@ -738,7 +784,7 @@
             </p>
 
           </div>
-          <pre class="demo-example-code" role="region" tabindex="0"><code></code></pre>
+          <details class="demo-example-code"><summary>HTML</summary><pre role="region" tabindex="0"><code></code></pre></details>
         </div>
 
       </section>
@@ -754,7 +800,7 @@
       // Show the HTML of each example in its code block, and tell screen
       // readers which example the code belongs to.
       for (const example of document.querySelectorAll('.demo-example')) {
-        const code = example.querySelector('.demo-example-code');
+        const code = example.querySelector('.demo-example-code > pre');
         const lines = example.querySelector('.demo-example-preview').innerHTML.split('\n').filter((line) => line.trim());
         // Measure the indent on tag lines only, and leave less indented lines
         // alone: they are text inside a pre and keep their own spaces.
@@ -762,9 +808,7 @@
         code.firstElementChild.textContent = lines.map((line) => (line.search(/\S/) >= indent ? line.slice(indent) : line)).join('\n');
 
         const heading = example.querySelector(':scope > h3');
-        code.ariaLabel = `HTML for ${heading.textContent.trim()}`;
-        // Longer code fades out at the bottom.
-        code.classList.toggle('demo-example-code-long', code.scrollHeight > code.clientHeight + 1);
+        for (const element of [code, code.previousElementSibling]) element.ariaLabel = `HTML for ${heading.textContent.trim()}`;
       }
 
       // Strike midnight: turn princss off and on. The styles are in demo.css.
