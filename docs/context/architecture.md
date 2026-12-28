@@ -67,9 +67,8 @@ because six browsers at once need too much memory.
 
 ## CI and release
 
-- `.github/workflows/ci.yml`: on every pull request: `npm ci`, lint,
-  `build:css`, `build` and `npm test`, see "Tests"
-  above. Its job `build` is the required status check for `master`.
+- `.github/workflows/ci.yml`: on every pull request: lint, both builds and all
+  tests. Its job `build` is the required status check for `master`.
 - `.github/workflows/deploy.yml`: on every push to `master`: builds `site/`
   and deploys it to GitHub Pages.
 - `.github/workflows/release.yml`: on a pushed tag `v*`, checks that
