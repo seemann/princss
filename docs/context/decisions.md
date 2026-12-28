@@ -389,3 +389,18 @@ row can then sit in the second column.
 
 **Why:** The sheets lie straight below each other. A stack moved sideways was
 tried and dropped: at round corners the gap got wider and looked like a lip.
+
+## Rules for the long run
+
+**Why:** Agents solve one task at a time, and the shortest change is often a
+copy or an exception. Each is reasonable alone, together they make the code
+worse. With the look of 2.0.0 the minified file grew from 2.7 to 4.6 KB with
+gzip without anyone watching it, and a cleanup at the end removed 95 lines
+without changing the look. So agents tidy up with every change, a test limits
+the size, and the structure gets a look before each release.
+The ideas come from the [skills of Matt Pocock](https://github.com/mattpocock/skills).
+Installing them was dropped: they are made for program code and too much for a
+few CSS files.
+**Trade-off:** Size says little about quality, the limit only makes growth a
+decision. There is no test for repeated code, because CSS needs some
+repetition, for example for browsers that drop selectors they don't know.

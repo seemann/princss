@@ -57,7 +57,7 @@ toggles a class, and `demo/demo.css` puts `all: revert` on everything inside
 | File              | Checks                                                              |
 | ----------------- | ------------------------------------------------------------------- |
 | `test/princss.js` | `dist/princss.min.css` on `test/elements.html`, without other styles |
-| `test/package.js` | the files in `dist/` as text                                        |
+| `test/package.js` | the files in `dist/` as text, their size, and the README            |
 | `test/demo.js`    | the built demo in `site/`                                           |
 
 `test/browsers.js` starts Chrome, Firefox and WebKit for `princss.js` and

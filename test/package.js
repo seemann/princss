@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -30,6 +31,18 @@ for (const file of ['dist/princss.css', 'dist/princss.min.css']) {
     assert.match(css, /margin-block/);
   });
 }
+
+test('princss.min.css stays below 5 KB with gzip', async () => {
+  const size = gzipSync(await read('dist/princss.min.css')).length;
+  assert.ok(size < 5000, `${size} bytes. Simplify first, only the maintainer raises the limit.`);
+});
+
+test('README lists exactly the custom properties of variables.css', async () => {
+  const names = (text, pattern) => [...new Set(Array.from(text.matchAll(pattern), (match) => match[1]))].sort();
+  const defined = names(await read('src/css/variables.css'), /^\s*(--[\w-]+):/gm);
+  assert.ok(defined.length > 0);
+  assert.deepEqual(names(await read('README.md'), /^\| *`(--[\w-]+)`/gm), defined);
+});
 
 test('princss has no runtime dependencies', async () => {
   assert.equal(JSON.parse(await read('package.json')).dependencies, undefined);
