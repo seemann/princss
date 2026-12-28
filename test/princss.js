@@ -509,6 +509,15 @@ inEveryBrowser('princss', { load: (page) => page.setContent(html), examples: 'ma
     }
   });
 
+  test('fields in paragraphs are as far apart as `--space`', async (t) => {
+    const page = await openPage(t);
+    const gap = await page.evaluate(() => {
+      document.body.insertAdjacentHTML('beforeend', '<form id="gap" style="--space: 20px"><p><label for="gap1">One</label><input id="gap1"></p><p><label for="gap2">Two</label><input id="gap2"></p></form>');
+      return document.querySelector('[for="gap2"]').getBoundingClientRect().top - document.querySelector('#gap1').getBoundingClientRect().bottom;
+    });
+    assert.ok(Math.abs(gap - 20) < 1, `${gap}px`);
+  });
+
   test('fields fill the available width', async (t) => {
     const page = await openPage(t);
     const narrow = await page.evaluate(() => [...document.querySelectorAll('main p > :is(input, select, textarea)')]

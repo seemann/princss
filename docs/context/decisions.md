@@ -373,3 +373,18 @@ the look.
 **Trade-off:** Size says little about quality, the limit only makes growth a
 decision. There is no test for repeated code, because CSS needs some
 repetition, for example for browsers that drop selectors they don't know.
+
+## The README is the guide for AI agents, too
+
+**Why:** Agents that build a page with princss should know its elements,
+classes and custom properties. In a trial with 24 pages, every agent that found
+princss in `node_modules` read the README by itself. With only the CDN link none
+of three did, and one of them wrote fixed colors and spacing instead of using
+the custom properties. With a comment above the link all three read it, with the
+link in the banner two of three. So the CDN example and the banner link the
+README on the CDN, in the same major version as the CSS.
+**Rejected:** `llms.txt`, a skill and an MCP server, which have to be found or
+set up first and would be a second guide to maintain. A block to copy into the
+`AGENTS.md` of a project and a complete example page, which nobody needed.
+**Trade-off:** The trial used one model and few runs. The banner no longer links
+the repository, but the README does.

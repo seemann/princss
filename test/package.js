@@ -48,12 +48,19 @@ test('princss has no runtime dependencies', async () => {
   assert.equal(JSON.parse(await read('package.json')).dependencies, undefined);
 });
 
-test('README and demo link the major version of package.json', async () => {
+test('README, demo and banner link the major version of package.json', async () => {
   const major = JSON.parse(await read('package.json')).version.split('.')[0];
-  for (const file of ['README.md', 'index.html']) {
+  for (const file of ['README.md', 'index.html', 'src/index.css']) {
     const text = await read(file);
     const linked = Array.from(text.matchAll(/@seemann\/princss@([\w.]+)|latest (\d+)\.x/g), (match) => match[1] ?? match[2]);
     assert.ok(linked.length > 0, file);
     assert.deepEqual(linked.filter((version) => version !== major), [], file);
+  }
+});
+
+// Whoever only sees the CDN link or the minified file finds the README there.
+test('CDN example and banner link the guide', async () => {
+  for (const file of ['README.md', 'index.html', 'dist/princss.css', 'dist/princss.min.css']) {
+    assert.match(await read(file), /princss.*guide: https:\/\/cdn\.jsdelivr\.net\/npm\/@seemann\/princss@\d+\/README\.md/i, file);
   }
 });

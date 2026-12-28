@@ -309,4 +309,11 @@ inEveryBrowser('demo', { load: (page) => page.goto(server.resolvedUrls.local[0])
       .filter((element) => !getComputedStyle(element, '::after').content.includes('counter(')).map((element) => element.id));
     assert.deepEqual(without, []);
   });
+
+  test('code blocks keep their line breaks', async (t) => {
+    const page = await openPage(t);
+    const folded = await page.evaluate(() => [...document.querySelectorAll('pre code')]
+      .filter((code) => !getComputedStyle(code).whiteSpace.startsWith('pre')).map((code) => code.textContent.slice(0, 40)));
+    assert.deepEqual(folded, []);
+  });
 });
