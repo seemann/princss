@@ -159,8 +159,6 @@ The rules in full:
 
 ## Commits and pull requests
 
-- No agent attribution in commits and pull requests: no trailers, session links
-  or "Generated with" lines.
 - Branch names without a tool prefix such as `claude/`.
 - Commit messages, pull request titles and descriptions in English.
 - `master` is protected: pull requests only, squash merge only, CI must pass.

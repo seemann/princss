@@ -89,13 +89,6 @@ grows them with the text.
 be taken back once people install a version. Agents prepare the version
 bump; the maintainer publishes and pushes the tag.
 
-## No agent attribution in commits and pull requests
-
-**Why:** `AGENTS.md` in the repository shows that agents help with this
-project. The maintainer reviews and is responsible for every commit an agent
-helps with, so attribution per commit adds nothing.
-**Trade-off:** You can't see which commits an agent helped with.
-
 ## CI and deploy are separate workflows
 
 **Why:** In one workflow, pull requests showed skipped deploy steps.
