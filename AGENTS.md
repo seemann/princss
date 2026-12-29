@@ -159,12 +159,8 @@ The rules in full:
 
 ## Commits and pull requests
 
-- Commits an agent makes for the maintainer: author and committer
-  `Manuel Seemann <265428+seemann@users.noreply.github.com>`, never the
-  agent's identity. Contributions from other people keep their own authors.
-- No agent attribution: no `Co-Authored-By` or `Assisted-by` trailers for
-  agents, no session links, no "Generated with …" lines, neither in commits
-  nor in pull request descriptions. Human co-authors are fine.
+- No agent attribution in commits and pull requests: no trailers, session links
+  or "Generated with" lines.
 - Branch names without a tool prefix such as `claude/`.
 - Commit messages, pull request titles and descriptions in English.
 - `master` is protected: pull requests only, squash merge only, CI must pass.
